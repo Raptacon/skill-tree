@@ -120,6 +120,19 @@ items:
     renews: season
     visibility: public
 
+  - id: strat-dashboard-knowledge
+    tier: 1
+    track: Drive
+    name: Dashboard Knowledge
+    description: >-
+      know how to use Raptaboard
+    roles: [student]
+    kind: check
+    requires: [base-robot-game]
+    verify: {method: signoff, by: {}}
+    renews: season # may change later
+    visibility: public
+
   # ---------------------------------------------------------------- Journeyman
   - id: strat-subjective-scouting
     tier: 2
