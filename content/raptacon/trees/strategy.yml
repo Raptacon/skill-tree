@@ -130,7 +130,7 @@ items:
     kind: check
     requires: [base-robot-game]
     verify: {method: signoff, by: {}}
-    renews: season # may change later
+    renews: season
     visibility: public
 
   # ---------------------------------------------------------------- Journeyman
