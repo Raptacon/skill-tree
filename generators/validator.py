@@ -40,6 +40,7 @@ class Item_Entry(BaseModel):
     
 class Item_Ref(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    ref: str
     tier: int | None = None
     
 class Item_Training(BaseModel):
