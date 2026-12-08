@@ -31,10 +31,10 @@ class Item_Entry(BaseModel):
     section: str | None = None
     roles: Role | list[str]
     kind: str
-    requires: dict[str, int]
+    requires: dict[str, int] | None = None
     renews: str
     verify: Verify_anyOf
-    training: Item_Training
+    training: Item_Training | None = None
     renews: str
     visibility: str
     
