@@ -25,17 +25,29 @@ class ItemEntry(BaseModel):
     name: str
     description: str
     section: str | None = None
-    roles: list[str]
+    roles: Role
     kind: str
-    requires: list[str] | None = None
-    verify: dict[str, str | dict[str, str | list[dict[str, str]]]]
+    requires: dict[str, int]
+    renews: str
+    verify: Verify_anyOf
     renews: str
     visibility: str
     
 class ItemRef(BaseModel):
-    ref: str
-    tier: int
+    tier: int | None = None
+    
+class Role(BaseModel):
+    role: str
+    when: str
+    
+class Verify_anyOf(BaseModel):
+    method: str
+    by: dict[str, Verify_anyOf_Entry]
 
+class Verify_anyOf_Entry(BaseModel):
+    role: str
+    tree: str
+    
 def validate_yaml():
     for file in glob.glob('content/raptacon/trees/*.yml', recursive=True):
         entries = yaml.safe_load(open(file))
