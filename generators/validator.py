@@ -35,6 +35,7 @@ class Item_Entry(BaseModel):
     renews: str
     verify: Verify_anyOf
     training: Item_Training | None = None
+    bonus: list[Item_Bonus] | None = None
     renews: str
     visibility: str
     
@@ -45,6 +46,10 @@ class Item_Ref(BaseModel):
     
 class Item_Training(BaseModel):
     type: str
+    label: str
+    url: HttpUrl
+    
+class Item_Bonus(BaseModel):
     label: str
     url: HttpUrl
     
