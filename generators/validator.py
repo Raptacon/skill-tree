@@ -1,14 +1,14 @@
 from datetime import date
-from typing import Any, Self
+from typing import Annotated, Any, Self
 
-from pydantic import BaseModel, ConfigDict, HttpUrl, ModelWrapValidatorHandler, ValidationError, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, HttpUrl, ModelWrapValidatorHandler, ValidationError, model_validator
 import yaml
 import glob
 
 class SkillTree(BaseModel):
     model_config = ConfigDict(extra="forbid")
     tree: Tree
-    items: list[Item_Entry | Item_Ref]
+    items: list[Item]
     
 class Tree(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -63,7 +63,14 @@ class Verify_anyOf_Entry(BaseModel):
     role: str
     tree: str
     
-def validate_yaml():
+def route_skillTree_entry(value):
+    if "id" in value:
+        return Item_Entry.model_validate(value)
+    return Item_Ref.model_validate(value)
+    
+Item = Annotated[Item_Entry | Item_Ref, BeforeValidator(route_skillTree_entry)]
+
+def validate_yaml():  
     for file in glob.glob('content/raptacon/trees/*.yml', recursive=True):
         entries = yaml.safe_load(open(file))
         print(f"validating '{file}'...")
