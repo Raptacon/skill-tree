@@ -31,10 +31,11 @@ class Item_Entry(BaseModel):
     section: str | None = None
     roles: Role | list[str]
     kind: str
-    requires: dict[str, int] | None = None
+    requires: list[str] | None = None
+    parts: list[Item_Parts] | None = None
     renews: str
     verify: Verify_anyOf
-    training: Item_Training | None = None
+    training: list[Item_Training] | None = None
     bonus: list[Item_Bonus] | None = None
     renews: str
     visibility: str
@@ -43,6 +44,11 @@ class Item_Ref(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ref: str
     tier: int | None = None
+    
+class Item_Parts(BaseModel):
+    id: str
+    name: str
+    by: dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str]
     
 class Item_Training(BaseModel):
     type: str
@@ -61,7 +67,7 @@ class Role(BaseModel):
 class Verify_anyOf(BaseModel):
     model_config = ConfigDict(extra="forbid")
     method: str
-    by: dict[str, Verify_anyOf_Entry]
+    by: dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str] | None = None
 
 class Verify_anyOf_Entry(BaseModel):
     model_config = ConfigDict(extra="forbid")
