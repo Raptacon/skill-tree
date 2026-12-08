@@ -1,15 +1,17 @@
 from datetime import date
 from typing import Any, Self
 
-from pydantic import BaseModel, ModelWrapValidatorHandler, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, ModelWrapValidatorHandler, ValidationError, model_validator
 import yaml
 import glob
 
 class SkillTree(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     tree: Tree
     items: list[ItemRef | ItemEntry]
     
 class Tree(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     id: str
     name: str
     kind: str
@@ -21,6 +23,7 @@ class Tree(BaseModel):
     description: str
     
 class ItemEntry(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     id: str
     name: str
     description: str
@@ -34,17 +37,21 @@ class ItemEntry(BaseModel):
     visibility: str
     
 class ItemRef(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     tier: int | None = None
     
 class Role(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     role: str
     when: str
     
 class Verify_anyOf(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     method: str
     by: dict[str, Verify_anyOf_Entry]
 
 class Verify_anyOf_Entry(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     role: str
     tree: str
     
