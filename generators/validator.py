@@ -8,6 +8,7 @@ import glob
 class SkillTree(BaseModel):
     model_config = ConfigDict(extra="forbid")
     tree: Tree
+    sections: list[Sections] | None = None
     items: list[Item]
     
 class Tree(BaseModel):
@@ -20,25 +21,46 @@ class Tree(BaseModel):
     authored_by: list[dict[str, str]]
     created_at: date
     updated_at: date
+    badge: Tree_Badge | None = None
     description: str
     
+class Tree_Badge(BaseModel):
+    name: str
+    description: str
+    
+class Tree_Next(BaseModel):
+    tree: str
+    text: str
+    
+class Sections(BaseModel):
+    id: str
+    name: str
+
 class Item_Entry(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
-    tier: int
+    tier: int | None = None
     name: str
-    description: str
+    description: str | None = None
     section: str | None = None
     roles: Role | list[str]
+    required: bool | None = None
+    actor: str | None = None
     kind: str
+    pass_score: int | None = None
+    target: int | None = None
     requires: list[str] | None = None
     parts: list[Item_Parts] | None = None
     renews: str
     verify: Verify_anyOf
+    notes: str | None = None
     training: list[Item_Training] | None = None
+    practical: Item_Practical | None = None
     bonus: list[Item_Bonus] | None = None
     renews: str
     visibility: str
+    status: str | None = None
+    part_of_hybrid: str | None = None
     
 class Item_Ref(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -53,7 +75,11 @@ class Item_Parts(BaseModel):
 class Item_Training(BaseModel):
     type: str
     label: str
-    url: HttpUrl
+    url: HttpUrl | None = None
+    
+class Item_Practical(BaseModel):
+    summary: str
+    steps: list[str]
     
 class Item_Bonus(BaseModel):
     label: str
@@ -67,6 +93,7 @@ class Role(BaseModel):
 class Verify_anyOf(BaseModel):
     model_config = ConfigDict(extra="forbid")
     method: str
+    claim: bool | None = None
     by: dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str] | None = None
 
 class Verify_anyOf_Entry(BaseModel):
