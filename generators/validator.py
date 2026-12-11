@@ -1,7 +1,7 @@
 from datetime import date
-from typing import Annotated, Any, Self
+from typing import Annotated, Any, Self, Union
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, HttpUrl, ModelWrapValidatorHandler, ValidationError, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, HttpUrl, ModelWrapValidatorHandler, TypeAdapter, ValidationError, model_validator
 import yaml
 import glob
 
@@ -18,10 +18,11 @@ class Tree(BaseModel):
     kind: str
     parent_trees: list[str] | None = None
     requires: list[str] | None = None
-    authored_by: list[dict[str, str]]
+    authored_by: list[Authored_by]
     created_at: date
     updated_at: date
     badge: Tree_Badge | None = None
+    next: Tree_Next | None = None
     description: str
     
 class Tree_Badge(BaseModel):
@@ -29,8 +30,12 @@ class Tree_Badge(BaseModel):
     description: str
     
 class Tree_Next(BaseModel):
-    tree: str
+    tree: str | None = None
     text: str
+    
+class Authored_by(BaseModel):
+    name: str
+    github: str
     
 class Sections(BaseModel):
     id: str
@@ -40,16 +45,19 @@ class Item_Entry(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
     tier: int | None = None
+    track: str | None = None
     name: str
     description: str | None = None
     section: str | None = None
-    roles: Role | list[str]
+    roles: Role | list[str | Role]
     required: bool | None = None
     actor: str | None = None
     kind: str
+    runs: int | None = None
     pass_score: int | None = None
     target: int | None = None
-    requires: list[str] | None = None
+    requires: list[str | dict[str, int]] | None = None
+    supervision: str | None = None
     parts: list[Item_Parts] | None = None
     renews: str
     verify: Verify_anyOf
@@ -59,12 +67,15 @@ class Item_Entry(BaseModel):
     bonus: list[Item_Bonus] | None = None
     renews: str
     visibility: str
+    authored_by: list[Authored_by] | None = None
     status: str | None = None
     part_of_hybrid: str | None = None
+    related: list[str] | None = None
     
 class Item_Ref(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ref: str
+    section: str | None = None
     tier: int | None = None
     
 class Item_Parts(BaseModel):
@@ -95,11 +106,24 @@ class Verify_anyOf(BaseModel):
     method: str
     claim: bool | None = None
     by: dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str] | None = None
+    source: Verify_Source | None = None
+    
+class Verify_Source(BaseModel):
+    tab: str | None = None
+    tabs: list[str] | None = None
+    where: str | None = None
+    version_prefix: str | None = None
+    
+    @model_validator(mode='after')
+    def check_fields(self):
+        if self.tab is None and self.tabs is None:
+            raise ValueError('Either tab field or tabs field must be provided')
+        return self
 
 class Verify_anyOf_Entry(BaseModel):
     model_config = ConfigDict(extra="forbid")
     role: str
-    tree: str
+    tree: str | None = None
     
 def route_skillTree_entry(value):
     if "id" in value:
