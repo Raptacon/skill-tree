@@ -17,6 +17,12 @@ RENEWS = {"season": "Every season", "permanent": "Once", "event": "Every trip"}
 PRIVATE = {"self": "Private", "mentors": "Mentors only"}
 
 
+def quiz_entry(q):
+    """The training entry for a skill's quiz page."""
+    what = "Safety quiz" if q["kind"] == "safety" else "Rules test"
+    return {"type": "quiz", "label": f"{what} (pass at {q['pass']}%, then a mentor signs you off)", "url": q["page"]}
+
+
 def describe_by(by, ctx):
     """verify.by -> ["Manufacturing Subteam Lead (Sasha Crouse, Snort Hirsch)", ...]"""
     if not by:
@@ -55,6 +61,13 @@ def describe_how(item, ctx):
     if verify.get("claim"):
         return f"Do it, then tell {who} - they confirm it"
     return f"Signed off by {who}"
+
+
+def describe_renews(renews):
+    if isinstance(renews, dict) and "months" in renews:
+        months = renews["months"]
+        return f"Every {months // 12} years" if months % 12 == 0 and months > 12 else f"Every {months} months"
+    return RENEWS.get(renews, renews)
 
 
 def describe_target(item):
@@ -112,7 +125,7 @@ def build_item(item, roles, conditions, ctx):
         "conditions": [ctx["conditions"].get(c, {"name": c})["name"] for c in conditions],
         "how": describe_how(item, ctx),
         "target": describe_target(item),
-        "renews": RENEWS.get(item.get("renews"), item.get("renews")),
+        "renews": describe_renews(item.get("renews")),
         "private": PRIVATE.get(item.get("visibility")),
         "after": describe_requires(item, ctx),
         "actor_note": actor_note,
@@ -120,7 +133,9 @@ def build_item(item, roles, conditions, ctx):
         "draft": item.get("status") == "draft",
         "practical": item.get("practical"),
         "bonus": item.get("bonus", []),
-        "training": [r for r in item.get("training", []) if not r.get("roles") or set(r["roles"]) & set(roles)],
+        "signoff": common.signoff_link(item, ctx["trees"], ctx["team_doc"]),
+        "training": [r for r in item.get("training", []) if not r.get("roles") or set(r["roles"]) & set(roles)] +
+                    ([quiz_entry(ctx["quizzes"][item["id"]])] if item["id"] in ctx["quizzes"] else []),
         "parts": [{"name": p["name"], "who": " or ".join(describe_by(p.get("by"), ctx))} for p in item.get("parts", [])],
     }
 
@@ -139,9 +154,10 @@ def build_next(tree, ctx):
 
 def groups(tree_doc, items):
     """[(name, key, value)]: the tree's sections, or its tiers for tiered trees."""
-    if any("tier" in i for i in items):
+    if not tree_doc.get("sections") and any("tier" in i for i in items):
         tiers = common.load_tiers()
-        return [(tiers[t]["name"], "tier", t) for t in sorted(tiers) if t > 0]
+        side = [("Side quests", "side_quest", True)] if any(i.get("side_quest") for i in items) else []
+        return [(tiers[t]["name"], "tier", t) for t in sorted(tiers) if t > 0] + side
     return [(s["name"], "section", s["id"]) for s in tree_doc.get("sections", [])]
 
 
@@ -184,8 +200,10 @@ def load_ctx():
         "all_items": common.own_items(trees),
         "member_roles": {r["id"]: r for r in roles_doc["member_roles"]},
         "signoff_roles": {r["id"]: r for r in roles_doc["signoff_roles"]},
+        "quizzes": common.quiz_pages(),
         "conditions": {c["id"]: c for c in roles_doc["conditions"]},
         "holders": common.role_holders(season),
+        "team_doc": team,
         "season": season,
         "team": team["team"],
     }

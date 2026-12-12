@@ -18,7 +18,7 @@
 #               by:     {role: x} | {person: "@github"} | {any_of: [...]}
 #               source: where `auto` reads from (Master Roster tab/column)
 #               claim:  true = person self-reports, a verifier confirms
-#   renews      season | permanent | event
+#   renews      season | permanent | event | {months: N}
 #   visibility  public | team | mentors | self
 #   requires    [item-id, {hours: N}, ...]
 #   required    default true; false = recommended, not blocking
@@ -107,7 +107,7 @@ items:
     verify:
       method: auto
       source: {tab: Balances, where: "Category = Dues and Balance Due <= 0"}
-      by: {role: treasurer}    # treasurer records plans/scholarships
+      by: {role: board-treasurer}    # treasurer records plans/scholarships
     renews: season
     visibility: self
     training:
@@ -255,21 +255,57 @@ items:
     visibility: mentors
 
   # ---------------------------------------------------------------- safety
+  - id: onb-first-safety-manual
+    name: Read the FIRST Safety Manual
+    description: >-
+      Everyone on the team - students, parents, mentors, volunteers and board -
+      reads FIRST's Safety Manual each season: how FIRST expects teams to work
+      safely in the shop, at events and when traveling.
+    section: safety
+    roles: [student, parent, mentor, volunteer, board]
+    kind: check
+    verify: {method: self}
+    training:
+      - {type: doc, label: "FIRST Safety Manual", url: "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf?hsLang=en"}
+    renews: season
+    visibility: team
+
+  - id: onb-internet-safety
+    name: Internet safety
+    description: >-
+      The internet is forever: what you post now, future colleges, employers -
+      and one day your own kids - can find. Post like a professional. Never share
+      personal details publicly (last names with school or schedule, where you
+      live). Under FIRST Youth Protection, adults and students never message
+      one-on-one in private: keep team talk in team channels. Respect everyone's
+      photo/media release. Use strong passwords and two-factor authentication,
+      especially on GitHub and team accounts, and don't fall for phishing. If
+      something online feels wrong, tell a mentor. A mentor presents it each
+      season, then signs you off.
+    section: safety
+    roles: [student, mentor]
+    kind: check
+    verify: {method: signoff, by: {any_of: [{role: lead-mentor}, {role: safety-officer}]}}
+    training:
+      - {type: session, label: Internet safety presentation (a mentor presents it), url: "https://docs.google.com/presentation/d/1KwuuPophGmFwYZWj2zUyAam0F3zoq9Hn/edit"}
+    renews: season
+    visibility: team
+
   - id: onb-safety-test
     name: Safety test passed
     description: Students and mentors take the same test.
     section: safety
     roles: [student, mentor]
     kind: score
-    pass_score: null        # TODO
+    pass_score: 100         # the general safety quiz (quizzes/general.yml); retakes are unlimited
     verify:
-      method: signoff       # v1: mentor confirms the Schoology result; v2 = auto-graded team quiz
+      method: signoff       # a mentor sees the quiz pass screen and signs off
       claim: true
       by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}
     renews: season
     visibility: team
     training:
-      - {type: link, label: Safety test (Schoology)}   # TODO link
+      - {type: doc, label: "FIRST Safety Manual", url: "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf?hsLang=en"}
 
   - id: onb-shop-orientation
     name: Shop safety orientation
@@ -280,6 +316,8 @@ items:
     roles: [student, mentor]
     kind: check
     requires: [onb-safety-test]
+    training:
+      - {type: doc, label: "FIRST Safety Manual", url: "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf?hsLang=en"}
     verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
     renews: season
     visibility: public
@@ -297,9 +335,27 @@ items:
     renews: season
     visibility: team
 
+  - id: onb-cpr-certified
+    name: CPR / First Aid / AED certified
+    description: >-
+      A current CPR, First Aid and AED certification from a recognized course
+      (American Red Cross, American Heart Association or similar). Recommended
+      for mentors and anyone chaperoning a trip; students are welcome to get it too.
+    section: safety
+    roles: [mentor, {role: parent, when: chaperone}, {role: volunteer, when: chaperone}]
+    kind: external
+    required: false
+    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    training:
+      - {type: link, label: "American Red Cross: first aid classes", url: "https://www.redcross.org/take-a-class/first-aid"}
+      - {type: link, label: "American Red Cross: CPR classes", url: "https://www.redcross.org/take-a-class/cpr"}
+    renews: {months: 24}
+    visibility: mentors
+
   # ---------------------------------------------------------------- connected
   - id: onb-discord
     name: Join the team Discord
+    description: Students and mentors - do Internet safety first; Discord is where the team talks online.
     section: connected
     roles: [student, parent, mentor, volunteer, board]
     kind: check
@@ -337,6 +393,7 @@ items:
     section: connected
     roles: [student, mentor]
     kind: check
+    requires: [onb-internet-safety]
     verify: {method: auto, source: {tab: "<role roster tab>", columns: [GitHub Username]}}
     renews: permanent
     visibility: team
@@ -387,7 +444,7 @@ items:
     section: help
     roles: [board]
     kind: check
-    verify: {method: signoff, by: {role: board-chair}}
+    verify: {method: signoff, by: {role: board-president}}
     renews: season
     visibility: team
     status: draft

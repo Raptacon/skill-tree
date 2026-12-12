@@ -1,8 +1,10 @@
 """Shared loading helpers for the generators - keeps content/<team>/*.yml as the
 one source of truth without each script re-deriving the same lookups."""
 
+import glob
 import os
 import shutil
+from urllib.parse import quote
 from datetime import date
 
 import yaml
@@ -67,6 +69,40 @@ def resolve_items(tree_doc, items_by_id, include_hidden=False):
     return resolved
 
 
+def load_quizzes():
+    """{quiz_id: quiz doc} from <team>/quizzes/*.yml (empty if there are none)."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(DATA, "quizzes", "*.yml"))):
+        with open(path) as f:
+            doc = yaml.safe_load(f)
+        out[doc["quiz"]["id"]] = doc
+    return out
+
+
+def quiz_pages():
+    """{item_id: {page, pass, kind}}: the skills that have a written quiz. kind is
+    safety (the written half of a tool sign-off) or rules (a game rules test)."""
+    return {q["quiz"]["item"]: {"page": f"quiz-{qid}.html", "pass": q["quiz"].get("pass", 100), "kind": q["quiz"].get("kind", "safety")}
+            for qid, q in load_quizzes().items()}
+
+
+def signoff_link(item, trees, team):
+    """Pre-filled sign-off form URL for an item recorded by a person, or None.
+    The form lists only `verify.method: signoff` items that aren't hidden or
+    draft, labelled "<home tree name>: <item name> (<item id>)"."""
+    url, field = team.get("signoff_form_url"), team.get("signoff_skill_field")
+    if not (url and field) or item.get("verify", {}).get("method") != "signoff":
+        return None
+    if item.get("status") in ("hidden", "draft"):
+        return None
+    home = next((d["tree"] for d in trees.values()
+                 if any(i.get("id") == item["id"] for i in d["items"] if "ref" not in i)), None)
+    if home is None:
+        return None
+    label = f"{home.get('short_name', home['name'])}: {item['name']} ({item['id']})"
+    return f"{url}?usp=pp_url&{field}={quote(label)}"
+
+
 def load_roles():
     return load_yaml("roles.yml")
 
@@ -98,7 +134,7 @@ def item_roles(item):
     return [(r, None) if isinstance(r, str) else (r["role"], r.get("when")) for r in item.get("roles", [])]
 
 
-BRAND_ASSETS = ["logo/lockup-horizontal.svg", "logo/raptor-mark.svg"]
+BRAND_ASSETS = ["logo/lockup-horizontal.svg", "logo/lockup-horizontal-dark.svg", "logo/raptor-mark.svg", "logo/raptor-mark-dark.svg"]
 
 
 def copy_brand_assets():

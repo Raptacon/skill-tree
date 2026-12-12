@@ -1,3 +1,7 @@
 [submodule "brand-kit"]
 	path = brand-kit
 	url = https://github.com/Raptacon/brand-kit.git
+[submodule "bash-game"]
+	path = bash-game
+	url = https://gitlab.com/ChrisHirsch/bash-game.git
+	branch = raptacon

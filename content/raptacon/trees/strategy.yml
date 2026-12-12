@@ -12,7 +12,7 @@ tree:
   authored_by:
     - {name: Chris Hirsch, github: ChrisHirsch}
   created_at: 2026-10-20
-  updated_at: 2026-10-21
+  updated_at: 2026-11-15
   description: >-
     Know the game better than anyone, scout every team at an event, and drive
     our robot. Three tracks - Strategy, Scouting and Drive. Drive Team seats
@@ -31,10 +31,10 @@ items:
       kickoff it covers last season's game.
     roles: [student]
     kind: score
-    pass_score: null          # TODO the team's rules test and its pass mark
+    pass_score: 100           # quizzes/game-2026.yml until the 2027 kickoff
     verify: {method: signoff, claim: true, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
     training:
-      - {type: doc, label: This season's game manual}   # TODO link after kickoff
+      - {type: doc, label: The 2026 Game Manual (REBUILT), url: "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf"}
     renews: season
     visibility: public
 
@@ -87,6 +87,24 @@ items:
     renews: season
     visibility: public
 
+  - id: strat-drive-gate
+    tier: 1
+    track: Drive
+    name: Drive team gate
+    description: >-
+      Pass the drive team gate quiz - the rules every season shares, field
+      safety, cards and how our drive team works. Together with last season's
+      game rules test, it's the way in to driving.
+    roles: [student]
+    kind: score
+    pass_score: 100
+    requires: [strat-game-rules-test]
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
+    training:
+      - {type: doc, label: The drive team checklist, url: "https://docs.google.com/document/d/1K9Gcvyovt-huFC-B3mxIss-pujtFLUHwXVgj2CyBPFY/edit"}
+    renews: season
+    visibility: public
+
   - id: strat-robot-knowledge
     tier: 1
     track: Drive
@@ -126,6 +144,8 @@ items:
     kind: check
     requires: [strat-game-rules-test]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
+    training:
+      - {type: doc, label: The drive team checklist, url: "https://docs.google.com/document/d/1K9Gcvyovt-huFC-B3mxIss-pujtFLUHwXVgj2CyBPFY/edit"}
     renews: season
     visibility: public
 
@@ -140,7 +160,7 @@ items:
     roles: [student]
     kind: timed
     runs: 3
-    requires: [strat-rc-cone-course, strat-robot-knowledge, strat-game-rules-test]
+    requires: [strat-rc-cone-course, strat-robot-knowledge, strat-drive-gate]
     verify:
       method: signoff
       by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}
@@ -150,6 +170,29 @@ items:
     visibility: public
 
   # ---------------------------------------------------------------- Expert
+  - id: strat-drive-checklist
+    tier: 3
+    track: Drive
+    name: Season drive team checklist
+    description: >-
+      Update the drive team checklist for this season's robot and game - before
+      queueing, in queue, on the field, at the driver station and after the
+      round - and get the drive team using it every match.
+    roles: [student]
+    kind: check
+    requires: [strat-robot-cone-course]
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}}
+    practical:
+      summary: Own the checklist the drive team runs every match.
+      steps:
+        - After kickoff, go through last season's checklist with the drive team and programming
+        - Add what this robot and game need (battery, code version, auto selection, game pieces)
+        - Run it in practice matches and fix what the drive team skips or trips on
+    training:
+      - {type: doc, label: The drive team checklist, url: "https://docs.google.com/document/d/1K9Gcvyovt-huFC-B3mxIss-pujtFLUHwXVgj2CyBPFY/edit"}
+    renews: season
+    visibility: public
+
   - id: strat-pick-list
     tier: 3
     track: Strategy
@@ -158,7 +201,7 @@ items:
     roles: [student]
     kind: check
     requires: [strat-subjective-scouting]
-    verify: {method: signoff, by: {role: lead-mentor}}
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}}
     bonus:
       - {label: "What does the giraffe have? - every event has an outlier", url: "https://www.youtube.com/shorts/l6zOaeBuhPA"}
     renews: season
@@ -174,7 +217,7 @@ items:
     roles: [student]
     kind: check
     requires: [strat-strategy-meetings]
-    verify: {method: signoff, by: {role: lead-mentor}}
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}}
     renews: season
     visibility: public
 
@@ -186,7 +229,7 @@ items:
     roles: [student]
     kind: check
     requires: [strat-subjective-scouting]
-    verify: {method: signoff, by: {role: lead-mentor}}
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}}
     renews: season
     visibility: public
 
@@ -199,6 +242,6 @@ items:
     roles: [student]
     kind: check
     requires: [strat-pick-list, strat-match-strategist]
-    verify: {method: signoff, by: {role: lead-mentor}}
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}}
     renews: permanent
     visibility: public
