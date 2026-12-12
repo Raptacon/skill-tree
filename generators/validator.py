@@ -3,12 +3,11 @@ import sys
 import traceback
 from typing import Annotated, Any, Self, TypedDict, Union
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, HttpUrl, ModelWrapValidatorHandler, TypeAdapter, ValidationError, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, HttpUrl, ModelWrapValidatorHandler, TypeAdapter, ValidationError, ValidationInfo, field_validator, model_validator
 import yaml
 import glob
 
 class SkillTree(BaseModel):
-    model_config = ConfigDict(extra="forbid")
     tree: Tree
     sections: list[Sections] | None = None
     items: list[Item]
@@ -71,7 +70,7 @@ class Item_Entry(BaseModel):
     updated_at: date | None = None  # updated_at overrides tree-level definition
 
 
-    # tier: int | None = None
+    tier: int | None = Field(default=None, validate_default=True) # default value may not be valid (ex: not in networking.yml)
     # branch: str | None = None
     # description: str | None = None
     # side_quest: bool | None = None
@@ -83,6 +82,18 @@ class Item_Entry(BaseModel):
     # notes: str | None = None
     # part_of_hybrid: str | None = None
     # related: list[str] | None = None
+    
+    @field_validator("tier")
+    @classmethod
+    def validate_from_filename(cls, v, info):
+        if info.context is None:
+            current = None
+        else:
+            current = info.context.get("filepath")
+        if current == "content/raptacon/trees/networking.yml":
+            if v is None:
+                raise ValueError("tier field is required if in networking.yml")
+        return v
     
 class Item_Ref(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -138,10 +149,10 @@ class Verify_anyOf_Entry(BaseModel):
     role: str
     tree: str | None = None
     
-def route_skillTree_entry(value):
+def route_skillTree_entry(value, info):
     if "id" in value:
-        return Item_Entry.model_validate(value)
-    return Item_Ref.model_validate(value)
+        return Item_Entry.model_validate(value, context=info.context)
+    return Item_Ref.model_validate(value, context=info.context)
     
 Item = Annotated[Item_Entry | Item_Ref, BeforeValidator(route_skillTree_entry)]
 
@@ -151,7 +162,7 @@ def validate_yaml():
         entries = yaml.safe_load(open(file))
         print(f"validating '{file}'...")
         try:
-            SkillTree(**entries)
+            SkillTree.model_validate(entries, context={"filepath": file})
         except ValidationError as e:
             traceback.print_exception(e, colorize=True)
             success = False
