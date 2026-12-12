@@ -1,4 +1,6 @@
 from datetime import date
+import sys
+import traceback
 from typing import Annotated, Any, Self, Union
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, HttpUrl, ModelWrapValidatorHandler, TypeAdapter, ValidationError, model_validator
@@ -132,12 +134,19 @@ def route_skillTree_entry(value):
     
 Item = Annotated[Item_Entry | Item_Ref, BeforeValidator(route_skillTree_entry)]
 
-def validate_yaml():  
+def validate_yaml(): 
+    success = True 
     for file in glob.glob('content/raptacon/trees/*.yml', recursive=True):
         entries = yaml.safe_load(open(file))
         print(f"validating '{file}'...")
-        SkillTree(**entries)
-        
+        try:
+            SkillTree(**entries)
+        except ValidationError:
+            traceback.print_exc()
+            success = False
+    if not success:
+        sys.exit(1)
+    
     print('all yaml valid')
 
 if __name__ == "__main__":
