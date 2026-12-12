@@ -20,12 +20,13 @@ class Tree(BaseModel):
     kind: str
     parent_trees: list[str] | None = None
     requires: list[str] | None = None
-    authored_by: list[Authored_by]
+    authored_by: list[AuthoredBy]
     created_at: date
     updated_at: date
     badge: Tree_Badge | None = None
     next: Tree_Next | None = None
     description: str
+    branches: list[Tree_Branches] | None = None
     
 class Tree_Badge(BaseModel):
     name: str
@@ -35,9 +36,13 @@ class Tree_Next(BaseModel):
     tree: str | None = None
     text: str
     
-class Authored_by(BaseModel):
+class AuthoredBy(BaseModel):
     name: str
     github: str
+    
+class Tree_Branches(BaseModel):
+    id: str
+    name: str
     
 class Sections(BaseModel):
     id: str
@@ -47,11 +52,13 @@ class Item_Entry(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
     tier: int | None = None
+    branch: str | None = None
     track: str | None = None
     name: str
     description: str | None = None
     section: str | None = None
     roles: Role | list[str | Role]
+    side_quest: bool | None = None
     required: bool | None = None
     actor: str | None = None
     kind: str
@@ -61,15 +68,14 @@ class Item_Entry(BaseModel):
     requires: list[str | dict[str, int]] | None = None
     supervision: str | None = None
     parts: list[Item_Parts] | None = None
-    renews: str
     verify: Verify_anyOf
     notes: str | None = None
     training: list[Item_Training] | None = None
     practical: Item_Practical | None = None
     bonus: list[Item_Bonus] | None = None
-    renews: str
+    renews: str | dict[str, int]
     visibility: str
-    authored_by: list[Authored_by] | None = None
+    authored_by: list[AuthoredBy] | None = None
     status: str | None = None
     part_of_hybrid: str | None = None
     related: list[str] | None = None
