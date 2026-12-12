@@ -51,6 +51,7 @@ class Item_Entry(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
     name: str
+    description: str | None = None
     section: str | None = None
     roles: list[str | RoleConditional]
     kind: str
@@ -72,7 +73,6 @@ class Item_Entry(BaseModel):
 
     tier: int | None = Field(default=None, validate_default=True) # default value may not be valid (ex: not in networking.yml)
     # branch: str | None = None
-    # description: str | None = None
     # side_quest: bool | None = None
     # actor: str | None = None
     # runs: int | None = None
