@@ -72,16 +72,16 @@ class Item_Entry(BaseModel):
 
 
     tier: int | None = Field(default=None, validate_default=True)
-    # branch: str | None = None
-    # side_quest: bool | None = None
-    # actor: str | None = None
-    # runs: int | None = None
-    # pass_score: int | None = None
-    # supervision: str | None = None
-    # parts: list[Item_Parts] | None = None
-    # notes: str | None = None
-    # part_of_hybrid: str | None = None
-    # related: list[str] | None = None
+    branch: str | None = None
+    side_quest: bool | None = None
+    actor: str | None = None
+    runs: int | None = None
+    pass_score: int | None = None
+    supervision: str | None = None
+    parts: list[Item_Parts] | None = None
+    notes: str | None = None
+    part_of_hybrid: str | None = None
+    related: list[str] | None = None
     
     @field_validator("tier")
     @classmethod
@@ -90,12 +90,9 @@ class Item_Entry(BaseModel):
             current = None
         else:
             current = info.context.get("filepath")
-        if current in ["content/raptacon/trees/networking.yml", "content/raptacon/trees/design.yml", "content/raptacon/trees/electronics.yml", 
+        if current not in ["content/raptacon/trees/networking.yml", "content/raptacon/trees/design.yml", "content/raptacon/trees/electronics.yml", 
                        "content/raptacon/trees/leds.yml", "content/raptacon/trees/manufacturing.yml", "content/raptacon/trees/marketing.yml", 
                        "content/raptacon/trees/outreach.yml", "content/raptacon/trees/programming.yml", "content/raptacon/trees/strategy.yml"]: # trees where 'tier' is used instead of 'section'
-            if v is None:
-                raise ValueError("field 'tier' is required")
-        else:
             if v is not None:
                 raise ValueError("extra field 'tier' is not permitted in this tree - use field 'section' instead")
         return v
