@@ -141,8 +141,8 @@ def validate_yaml():
         print(f"validating '{file}'...")
         try:
             SkillTree(**entries)
-        except ValidationError:
-            traceback.print_exc()
+        except ValidationError as e:
+            traceback.print_exception(e, colorize=True)
             success = False
     if not success:
         sys.exit(1)
