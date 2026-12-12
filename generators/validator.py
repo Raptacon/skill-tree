@@ -1,7 +1,7 @@
 from datetime import date
 import sys
 import traceback
-from typing import Annotated, Any, Self, Union
+from typing import Annotated, Any, Self, TypedDict, Union
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, HttpUrl, ModelWrapValidatorHandler, TypeAdapter, ValidationError, model_validator
 import yaml
@@ -51,34 +51,38 @@ class Sections(BaseModel):
 class Item_Entry(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
-    tier: int | None = None
-    branch: str | None = None
-    track: str | None = None
     name: str
-    description: str | None = None
     section: str | None = None
-    roles: Role | list[str | Role]
-    side_quest: bool | None = None
-    required: bool | None = None
-    actor: str | None = None
+    roles: list[str | RoleConditional]
     kind: str
-    runs: int | None = None
-    pass_score: int | None = None
     target: int | None = None
-    requires: list[str | dict[str, int]] | None = None
-    supervision: str | None = None
-    parts: list[Item_Parts] | None = None
+    track: str | None = None
     verify: Verify_anyOf
-    notes: str | None = None
-    training: list[Item_Training] | None = None
-    practical: Item_Practical | None = None
-    bonus: list[Item_Bonus] | None = None
-    renews: str | dict[str, int]
+    renews: str | TypedDict("StrictDict", {"months": int}) # type: ignore
     visibility: str
-    authored_by: list[AuthoredBy] | None = None
+    requires: list[str | TypedDict("StrictDict", {"hours": int})] | None = None # type: ignore
+    required: bool | None = None
     status: str | None = None
-    part_of_hybrid: str | None = None
-    related: list[str] | None = None
+    training: list[Item_Training] | None = None
+    bonus: list[Item_Bonus] | None = None
+    practical: Item_Practical | None = None
+    authored_by: list[AuthoredBy] | None = None
+    created_at: date | None = None  # note: definition of created_at or 
+    updated_at: date | None = None  # updated_at overrides tree-level definition
+
+
+    # tier: int | None = None
+    # branch: str | None = None
+    # description: str | None = None
+    # side_quest: bool | None = None
+    # actor: str | None = None
+    # runs: int | None = None
+    # pass_score: int | None = None
+    # supervision: str | None = None
+    # parts: list[Item_Parts] | None = None
+    # notes: str | None = None
+    # part_of_hybrid: str | None = None
+    # related: list[str] | None = None
     
 class Item_Ref(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -95,6 +99,7 @@ class Item_Training(BaseModel):
     type: str
     label: str
     url: HttpUrl | None = None
+    roles: list[str] | None = None
     
 class Item_Practical(BaseModel):
     summary: str
@@ -104,7 +109,7 @@ class Item_Bonus(BaseModel):
     label: str
     url: HttpUrl
     
-class Role(BaseModel):
+class RoleConditional(BaseModel):
     model_config = ConfigDict(extra="forbid")
     role: str
     when: str
