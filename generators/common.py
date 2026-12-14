@@ -103,6 +103,15 @@ def signoff_link(item, trees, team):
     return f"{url}?usp=pp_url&{field}={quote(label)}"
 
 
+def portal_link(item, team):
+    """The skill's row in the members portal (<portal_url>#skill-<id>), or None.
+    The portal has every skill that isn't hidden or draft."""
+    url = team.get("portal_url")
+    if not url or item.get("status") in ("hidden", "draft"):
+        return None
+    return f"{url}#skill-{item['id']}"
+
+
 def load_roles():
     return load_yaml("roles.yml")
 

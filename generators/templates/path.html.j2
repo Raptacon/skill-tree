@@ -90,7 +90,7 @@
       ${s.training.length ? `<h3>Learn</h3><ul>${s.training.map((t) => `<li>${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.label)}</a>` : esc(t.label)}</li>`).join('')}</ul>` : ''}
       ${s.requires.length ? `<h3>After</h3><p>${s.requires.map(esc).join(', ')}</p>` : ''}
       ${sides.length ? `<h3>Side quests from here</h3><ul>${sides.map((q) => `<li><a href="#" onclick="show('${q.id}');return false">${esc(q.name)}</a></li>`).join('')}</ul>` : ''}
-      <div class="actions">${s.signoff ? `<a class="signoff" href="${esc(s.signoff)}" target="_blank" rel="noopener">✅ Sign off this skill</a>` : ''}${s.details ? `<a href="${esc(s.details)}">Full details →</a>` : ''}</div>`;
+      <div class="actions">${s.progress ? `<a href="${esc(s.progress)}">My progress →</a>` : ''}${s.signoff ? `<a class="signoff" href="${esc(s.signoff)}" target="_blank" rel="noopener">✅ Sign off this skill</a>` : ''}${s.details ? `<a href="${esc(s.details)}">Full details →</a>` : ''}</div>`;
     document.querySelectorAll('.sel').forEach((n) => n.classList.remove('sel'));
     document.querySelectorAll(`[data-id="${id}"]`).forEach((n) => n.classList.add('sel'));
   }

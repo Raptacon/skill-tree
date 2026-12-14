@@ -130,7 +130,7 @@
         <ol>{% for step in item.practical.steps %}<li>{{ step }}</li>{% endfor %}</ol>
       </div>
       {% endif %}
-      <div class="how">&#10148; {{ item.how }}{% if item.signoff %} &middot; <a class="signoff" href="{{ item.signoff }}">sign off this skill</a>{% endif %}</div>
+      <div class="how">&#10148; {{ item.how }}{% if item.progress %} &middot; <a href="{{ item.progress }}">my progress</a>{% endif %}{% if item.signoff %} &middot; <a class="signoff" href="{{ item.signoff }}">sign off this skill</a>{% endif %}</div>
       <div class="tags">
         {% if item.mentor_only %}<span class="tag private">Mentor supervision - always</span>{% endif %}
         {% if item.track %}<span class="tag">{{ item.track }}</span>{% endif %}

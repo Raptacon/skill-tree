@@ -134,6 +134,7 @@ def build_item(item, roles, conditions, ctx):
         "practical": item.get("practical"),
         "bonus": item.get("bonus", []),
         "signoff": common.signoff_link(item, ctx["trees"], ctx["team_doc"]),
+        "progress": common.portal_link(item, ctx["team_doc"]),
         "training": [r for r in item.get("training", []) if not r.get("roles") or set(r["roles"]) & set(roles)] +
                     ([quiz_entry(ctx["quizzes"][item["id"]])] if item["id"] in ctx["quizzes"] else []),
         "parts": [{"name": p["name"], "who": " or ".join(describe_by(p.get("by"), ctx))} for p in item.get("parts", [])],

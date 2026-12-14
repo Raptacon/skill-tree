@@ -15,6 +15,11 @@ slides: [onboarding, baseline, core-knowledge]
 signoff_form_url: https://docs.google.com/forms/d/e/1FAIpQLSf5ospvdUOAtcpeWTBVrxYsOacsLkkMoWtRViqr0-n4oBAfjg/viewform
 signoff_skill_field: entry.1249674057
 
+# Members portal (raptacon-onboarding-system ADR 0006): a person's own
+# progress, signed in. Pages link here for "My progress", and each skill to
+# its row at <portal_url>#skill-<id>. This site never signs anyone in.
+portal_url: https://my.raptacon.com/members/
+
 # When annual (`renews: season`) items reset. Provisional: start of the CCSD
 # school year. Kept here, in one place, so it can change without touching any tree.
 season:
