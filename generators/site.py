@@ -52,6 +52,7 @@ def main():
                                key=lambda t: t["name"]),
         signoff_url=team.get("signoff_form_url"),
         signoff_qr=overview.qr_data_uri(team["signoff_form_url"]) if team.get("signoff_form_url") else None,
+        portal_url=team.get("portal_url"),
         slides=[{"id": t, "name": v2[t]["tree"]["name"]} for t in slides if t in v2],
         subteams=sorted([d["tree"] for d in v2.values() if d["tree"].get("kind") == "subteam"],
                         key=lambda t: t["name"]),

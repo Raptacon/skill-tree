@@ -69,6 +69,7 @@ def v2_card(item, tree_id, home, ctx):
         "bonus": item.get("bonus", []),
         "quiz": common.quiz_pages().get(item["id"]),
         "signoff": common.signoff_link(item, ctx["trees"], ctx["team_doc"]),
+        "progress": common.portal_link(item, ctx["team_doc"]),
     }
 
 
@@ -146,6 +147,7 @@ def load_ctx():
         "signoff_url": team.get("signoff_form_url"),
         "signoff_qr": qr_data_uri(team["signoff_form_url"]) if team.get("signoff_form_url") else None,
         "team_doc": team,
+        "portal_url": team.get("portal_url"),
         "core_ids": {i.get("ref") for i in trees.get("core-knowledge", {}).get("items", [])},
         "team": team["team"],
         "season": common.current_season(team),
@@ -161,7 +163,8 @@ def render(tree_id, ctx, env):
         page["next"]["label"] = ctx["tree_names"].get(page["next"]["tree"], page["next"]["tree"])
     return common.write_html(env, "overview.html.j2", f"{tree_id}.html",
                              page=page, team=ctx["team"], season=ctx["season"],
-                             signoff_url=ctx["signoff_url"], signoff_qr=ctx["signoff_qr"])
+                             signoff_url=ctx["signoff_url"], signoff_qr=ctx["signoff_qr"],
+                             portal_url=ctx["portal_url"])
 
 
 def main():
