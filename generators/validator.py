@@ -13,6 +13,21 @@ class SkillTree(BaseModel):
     sections: list[Sections] | None = None
     items: list[Item]
     
+    @model_validator(mode="after")
+    def resolve_section(self, info: ValidationInfo):
+        if self.sections is None or info.context.get("second_pass"):
+            return self
+        id_sections = []
+        for section in self.sections:
+            id_sections.append(section.id)
+            
+        for item in self.items:
+            if isinstance(item, Item_Ref):
+                continue
+            if item.section not in id_sections:
+                raise ValueError(f"section '{item.section}' does not exist")
+        return self
+    
 class Tree(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
