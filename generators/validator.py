@@ -7,6 +7,7 @@ from typing import Annotated, Any, Self, TypedDict, Union
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, HttpUrl, ModelWrapValidatorHandler, TypeAdapter, ValidationError, ValidationInfo, field_validator, model_validator
 import yaml
 import glob
+import common
 
 class SkillTree(BaseModel):
     tree: Tree
@@ -113,7 +114,7 @@ class Item_Entry(BaseModel):
     
     @field_validator("requires")
     @classmethod
-    def second_pass(cls, v, info):
+    def validate_requires(cls, v, info):
         if not info.context.get("second_pass"):
             return v
         for requirement in v:
@@ -122,6 +123,23 @@ class Item_Entry(BaseModel):
             exists = ids.get(requirement, None)
             if exists is None:
                 raise ValueError(f"given input requirement does not exist as an id")
+        return v
+    
+    @field_validator("roles")
+    @classmethod
+    def validate_roles(cls, v, info):
+        if info.context.get("second_pass"):
+            return v
+        valid_roles = []
+        for valid_role in common.load_roles().get("member_roles"):
+            valid_roles.append(valid_role["id"])
+        for role in v:
+            if isinstance(role, str):
+                if role not in valid_roles:
+                    raise ValueError(f"role '{role}' does not exist")
+            else:
+                if role.role not in valid_roles:
+                    raise ValueError(f"role '{role.role}' does not exist")
         return v
     
 class Item_Ref(BaseModel):
