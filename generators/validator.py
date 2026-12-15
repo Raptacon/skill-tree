@@ -88,6 +88,8 @@ class Item_Entry(BaseModel):
     @field_validator("id")
     @classmethod
     def validate_unique_ids(cls, v, info):
+        if info.context.get("second_pass"):
+            return v
         exists = ids.get(v, None)
         if exists is not None:
             raise ValueError(f"ids must be unique - id already exists in {exists}")
@@ -96,7 +98,9 @@ class Item_Entry(BaseModel):
     
     @field_validator("requires")
     @classmethod
-    def resolve_requires(cls, v, info):
+    def second_pass(cls, v, info):
+        if not info.context.get("second_pass"):
+            return v
         for requirement in v:
             if isinstance(requirement, dict):
                 continue
@@ -173,10 +177,24 @@ def validate_yaml():
         entries = yaml.safe_load(open(file))
         print(f"validating '{file}'...")
         try:
-            SkillTree.model_validate(entries, context={"filename": Path(file).name})
+            SkillTree.model_validate(entries, context={"filename": Path(file).name, "second_pass": False})
         except ValidationError as e:
             traceback.print_exception(e, colorize=True)
             success = False
+            
+    # validation occurs twice because we need to know ids before we can resolve the requires field
+    # this is also why we filter out other validation errors except for resolve requires errors
+    print("validating requirements...")
+    for file in glob.glob('content/raptacon/trees/*.yml', recursive=True):
+        entries = yaml.safe_load(open(file))
+        try:
+            SkillTree.model_validate(entries, context={"filename": Path(file).name, "second_pass": True})
+        except ValidationError as e:
+            for error in e.errors():
+                if error["loc"][-1] == "requires":
+                    traceback.print_exception(e, colorize=True)
+                    success = False
+                
     if not success:
         sys.exit(1)
     
