@@ -36,6 +36,7 @@ class Tree_Next(BaseModel):
     text: str
     
 class AuthoredBy(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     name: str
     github: str
     
@@ -71,7 +72,7 @@ class Item_Entry(BaseModel):
     updated_at: date | None = None  # updated_at overrides tree-level definition
 
 
-    tier: int | None = Field(default=None, validate_default=True)
+    tier: int | None = None
     branch: str | None = None
     side_quest: bool | None = None
     actor: str | None = None
@@ -82,20 +83,6 @@ class Item_Entry(BaseModel):
     notes: str | None = None
     part_of_hybrid: str | None = None
     related: list[str] | None = None
-    
-    @field_validator("tier")
-    @classmethod
-    def validate_tier_from_filename(cls, v, info):
-        if info.context is None:
-            current = None
-        else:
-            current = info.context.get("filepath")
-        if current not in ["content/raptacon/trees/networking.yml", "content/raptacon/trees/design.yml", "content/raptacon/trees/electronics.yml", 
-                       "content/raptacon/trees/leds.yml", "content/raptacon/trees/manufacturing.yml", "content/raptacon/trees/marketing.yml", 
-                       "content/raptacon/trees/outreach.yml", "content/raptacon/trees/programming.yml", "content/raptacon/trees/strategy.yml"]: # trees where 'tier' is used instead of 'section'
-            if v is not None:
-                raise ValueError("extra field 'tier' is not permitted in this tree - use field 'section' instead")
-        return v
     
 class Item_Ref(BaseModel):
     model_config = ConfigDict(extra="forbid")
