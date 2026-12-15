@@ -190,10 +190,14 @@ def validate_yaml():
         try:
             SkillTree.model_validate(entries, context={"filename": Path(file).name, "second_pass": True})
         except ValidationError as e:
-            for error in e.errors():
-                if error["loc"][-1] == "requires":
-                    traceback.print_exception(e, colorize=True)
-                    success = False
+            errors = [error for error in e.errors() if error["loc"][-1] == "requires"]
+            if errors:
+                validation_error = ValidationError.from_exception_data(
+                    title="SkillTree",
+                    line_errors=errors,
+                )
+                traceback.print_exception(validation_error, colorize=True)
+                success = False
                 
     if not success:
         sys.exit(1)

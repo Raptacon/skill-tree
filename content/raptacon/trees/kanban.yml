@@ -51,7 +51,7 @@ items:
     section: board
     roles: [student, mentor]
     kind: check
-    requires: [kanban-intro]
+    requires: [kanban-into]
     verify:
       method: signoff
       by: {any_of: [{role: subteam-lead}, {role: lead-mentor}]}
