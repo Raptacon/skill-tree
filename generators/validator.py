@@ -94,6 +94,17 @@ class Item_Entry(BaseModel):
         ids[v] = info.context.get("filename")
         return v
     
+    @field_validator("requires")
+    @classmethod
+    def resolve_requires(cls, v, info):
+        for requirement in v:
+            if isinstance(requirement, dict):
+                continue
+            exists = ids.get(requirement, None)
+            if exists is None:
+                raise ValueError(f"given input requirement does not exist as an id")
+        return v
+    
 class Item_Ref(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ref: str
