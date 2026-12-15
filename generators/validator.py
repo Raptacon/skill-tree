@@ -175,11 +175,16 @@ def validate_yaml():
     success = True 
     for file in glob.glob('content/raptacon/trees/*.yml', recursive=True):
         entries = yaml.safe_load(open(file))
+        filename = Path(file).name
         print(f"validating '{file}'...")
         try:
-            SkillTree.model_validate(entries, context={"filename": Path(file).name, "second_pass": False})
+            SkillTree.model_validate(entries, context={"filename": filename, "second_pass": False})
         except ValidationError as e:
-            traceback.print_exception(e, colorize=True)
+            validation_error = ValidationError.from_exception_data(
+                title=filename,
+                line_errors=e.errors()
+            )
+            traceback.print_exception(validation_error, colorize=True)
             success = False
             
     # validation occurs twice because we need to know ids before we can resolve the requires field
@@ -187,13 +192,14 @@ def validate_yaml():
     print("validating requirements...")
     for file in glob.glob('content/raptacon/trees/*.yml', recursive=True):
         entries = yaml.safe_load(open(file))
+        filename = Path(file).name
         try:
-            SkillTree.model_validate(entries, context={"filename": Path(file).name, "second_pass": True})
+            SkillTree.model_validate(entries, context={"filename": filename, "second_pass": True})
         except ValidationError as e:
             errors = [error for error in e.errors() if error["loc"][-1] == "requires"]
             if errors:
                 validation_error = ValidationError.from_exception_data(
-                    title="SkillTree",
+                    title=filename,
                     line_errors=errors,
                 )
                 traceback.print_exception(validation_error, colorize=True)
