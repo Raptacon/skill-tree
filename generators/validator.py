@@ -1,4 +1,5 @@
 from datetime import date
+from pathlib import Path
 import sys
 import traceback
 from typing import Annotated, Any, Self, TypedDict, Union
@@ -84,6 +85,15 @@ class Item_Entry(BaseModel):
     part_of_hybrid: str | None = None
     related: list[str] | None = None
     
+    @field_validator("id")
+    @classmethod
+    def validate_unique_ids(cls, v, info):
+        exists = ids.get(v, None)
+        if exists is not None:
+            raise ValueError(f"ids must be unique - id already exists in {exists}")
+        ids[v] = info.context.get("filename")
+        return v
+    
 class Item_Ref(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ref: str
@@ -144,6 +154,7 @@ def route_skillTree_entry(value, info):
     return Item_Ref.model_validate(value, context=info.context)
     
 Item = Annotated[Item_Entry | Item_Ref, BeforeValidator(route_skillTree_entry)]
+ids = {}
 
 def validate_yaml(): 
     success = True 
@@ -151,7 +162,7 @@ def validate_yaml():
         entries = yaml.safe_load(open(file))
         print(f"validating '{file}'...")
         try:
-            SkillTree.model_validate(entries, context={"filepath": file})
+            SkillTree.model_validate(entries, context={"filename": Path(file).name})
         except ValidationError as e:
             traceback.print_exception(e, colorize=True)
             success = False
