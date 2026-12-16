@@ -19,6 +19,19 @@ class SkillTree(BaseModel):
     sections: list[Sections] | None = None
     items: list[Item]
     
+    @model_validator(mode="before")
+    @classmethod
+    def add_to_all_items(cls, data, info):
+        if info.context.get("second_pass"):
+            return data
+        items = data["items"]
+        for item in items:
+            if "id" in item:
+                all_items[item["id"]] = item.copy()
+                all_items[item["id"]].pop("id")
+        return data
+        
+    
     @model_validator(mode="after")
     def resolve_section(self, info: ValidationInfo):
         if self.sections is None or info.context.get("second_pass"):
@@ -127,7 +140,8 @@ class Item_Entry(BaseModel):
                 continue
             exists = ids.get(requirement, None)
             if exists is None:
-                raise ValueError(f"given input requirement does not exist as an id")
+                raise ValueError(f"given requirement does not exist as an id")
+        validate_requirements(v)
         return v
     
     @field_validator("roles")
@@ -227,7 +241,19 @@ def route_skillTree_entry(value, info):
     
 Item = Annotated[Item_Entry | Item_Ref, BeforeValidator(route_skillTree_entry)]
 ids = {}
+all_items = {}
 
+def validate_requirements(requirements):
+    if requirements is None:
+        return
+    for requirement in requirements:
+        if not isinstance(requirement, str):
+            return
+        required_item = all_items[requirement]
+        item_requirement = required_item.get("requires", None)
+        validate_requirements(item_requirement)
+    
+    
 def validate_yaml(): 
     success = True 
     for file in glob.glob('content/raptacon/trees/*.yml', recursive=True):
@@ -246,7 +272,7 @@ def validate_yaml():
             
     # validation occurs twice because we need to know ids before we can resolve the requires field
     # this is also why we filter out other validation errors except for resolve requires errors
-    print("validating requirements...")
+    print("resolving requirements...")
     for file in glob.glob('content/raptacon/trees/*.yml', recursive=True):
         entries = yaml.safe_load(open(file))
         filename = Path(file).name
@@ -261,7 +287,6 @@ def validate_yaml():
                 )
                 traceback.print_exception(validation_error, colorize=True)
                 success = False
-                
     if not success:
         sys.exit(1)
     
