@@ -184,6 +184,29 @@ class Verify_anyOf(BaseModel):
     by: dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str] | None = None
     source: Verify_Source | None = None
     
+    @field_validator("by")
+    @classmethod
+    def validate_signoff_source(cls, v, info):
+        if info.context.get("second_pass"):
+            return v
+        valid_signoff_roles = []
+        for valid_role in common.load_roles().get("signoff_roles"):
+            valid_signoff_roles.append(valid_role["id"])
+        if v.get("any_of", None) is None:
+            return v
+        for role in v["any_of"]:
+            if isinstance(role, str):
+                if role not in valid_signoff_roles:
+                    raise ValueError(f"signoff role '{role}' does not exist")
+            elif isinstance(role, Verify_anyOf_Entry):
+                if role.role not in valid_signoff_roles:
+                    raise ValueError(f"signoff role '{role.role}' does not exist")
+            else:
+                for entry in role:
+                    if entry.role not in valid_signoff_roles:
+                        raise ValueError(f"signoff role '{entry.role}' does not exist")
+        return v
+    
 class Verify_Source(BaseModel):
     tab: str | None = None
     tabs: list[str] | None = None
