@@ -141,7 +141,10 @@ class Item_Entry(BaseModel):
             exists = ids.get(requirement, None)
             if exists is None:
                 raise ValueError(f"given requirement does not exist as an id")
-        validate_requirements(v)
+        try:
+            validate_requirements(v)
+        except RecursionError as e:
+            raise ValueError(f"requirement {v} cannot cycle")
         return v
     
     @field_validator("roles")

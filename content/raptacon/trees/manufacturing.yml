@@ -258,6 +258,7 @@ items:
       machines still need a mentor present).
     roles: [student]
     kind: check
+    requires: [mfg-pit-repairs]
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: manufacturing}, {role: lead-mentor}]}}
     renews: season
     visibility: public
@@ -268,6 +269,7 @@ items:
     description: Spot and report defects in stock and finished parts - cracks, warping, bad cuts or holes - before they go on the robot.
     roles: [student]
     kind: check
+    requires: [mfg-unsupervised]
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: manufacturing}, {role: lead-mentor}]}}
     bonus:
       - {label: "Feynman's O-ring demonstration - when a material fails in the cold", url: "https://www.youtube.com/watch?v=6TInWPDJhjU"}
@@ -282,7 +284,7 @@ items:
       including chains, belts, gearboxes and bent or broken parts - fast and safely.
     roles: [student]
     kind: check
-    requires: [mfg-gears-gearboxes, mfg-chain-sprockets, mfg-belts-pulleys]
+    requires: [mfg-gears-gearboxes, mfg-chain-sprockets, mfg-belts-pulleys, mfg-report-defects]
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: manufacturing}, {role: lead-mentor}]}}
     renews: season
     visibility: public
