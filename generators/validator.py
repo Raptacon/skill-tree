@@ -11,7 +11,8 @@ import common
 
 
 VALID_ROLES = [valid_role["id"] for valid_role in common.load_roles().get("member_roles")]
-VALID_ROLE_CONDITIONALS = []
+VALID_ROLE_CONDITIONALS = [valid_role["id"] for valid_role in common.load_roles().get("conditions")]
+VALID_SIGNOFF_ROLES = [valid_role["id"] for valid_role in common.load_roles().get("signoff_roles")]
 
 class SkillTree(BaseModel):
     tree: Tree
@@ -134,9 +135,6 @@ class Item_Entry(BaseModel):
     def validate_roles(cls, v, info):
         if info.context.get("second_pass"):
             return v
-        valid_conditionals = []
-        for valid_role in common.load_roles().get("conditions"):
-            valid_conditionals.append(valid_role["id"])
         for role in v:
             if isinstance(role, str):
                 if role not in VALID_ROLES:
@@ -144,7 +142,7 @@ class Item_Entry(BaseModel):
             else:
                 if role.role not in VALID_ROLES:
                     raise ValueError(f"role '{role.role}' does not exist")
-                if role.when not in valid_conditionals:
+                if role.when not in VALID_ROLE_CONDITIONALS:
                     raise ValueError(f"conditional '{role.when}' does not exist")
         return v
     
@@ -190,21 +188,18 @@ class Verify_anyOf(BaseModel):
     def validate_signoff_source(cls, v, info):
         if info.context.get("second_pass"):
             return v
-        valid_signoff_roles = []
-        for valid_role in common.load_roles().get("signoff_roles"):
-            valid_signoff_roles.append(valid_role["id"])
         if v.get("any_of", None) is None:
             return v
         for role in v["any_of"]:
             if isinstance(role, str):
-                if role not in valid_signoff_roles:
+                if role not in VALID_SIGNOFF_ROLES:
                     raise ValueError(f"signoff role '{role}' does not exist")
             elif isinstance(role, Verify_anyOf_Entry):
-                if role.role not in valid_signoff_roles:
+                if role.role not in VALID_SIGNOFF_ROLES:
                     raise ValueError(f"signoff role '{role.role}' does not exist")
             else:
                 for entry in role:
-                    if entry.role not in valid_signoff_roles:
+                    if entry.role not in VALID_SIGNOFF_ROLES:
                         raise ValueError(f"signoff role '{entry.role}' does not exist")
         return v
     
