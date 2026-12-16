@@ -9,6 +9,10 @@ import yaml
 import glob
 import common
 
+
+VALID_ROLES = [valid_role["id"] for valid_role in common.load_roles().get("member_roles")]
+VALID_ROLE_CONDITIONALS = []
+
 class SkillTree(BaseModel):
     tree: Tree
     sections: list[Sections] | None = None
@@ -130,18 +134,15 @@ class Item_Entry(BaseModel):
     def validate_roles(cls, v, info):
         if info.context.get("second_pass"):
             return v
-        valid_roles = []
-        for valid_role in common.load_roles().get("member_roles"):
-            valid_roles.append(valid_role["id"])
         valid_conditionals = []
         for valid_role in common.load_roles().get("conditions"):
             valid_conditionals.append(valid_role["id"])
         for role in v:
             if isinstance(role, str):
-                if role not in valid_roles:
+                if role not in VALID_ROLES:
                     raise ValueError(f"role '{role}' does not exist")
             else:
-                if role.role not in valid_roles:
+                if role.role not in VALID_ROLES:
                     raise ValueError(f"role '{role.role}' does not exist")
                 if role.when not in valid_conditionals:
                     raise ValueError(f"conditional '{role.when}' does not exist")
