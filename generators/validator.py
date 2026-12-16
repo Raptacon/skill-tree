@@ -141,10 +141,9 @@ class Item_Entry(BaseModel):
             exists = ids.get(requirement, None)
             if exists is None:
                 raise ValueError(f"given requirement does not exist as an id")
-        try:
-            validate_requirements(v)
-        except RecursionError as e:
-            raise ValueError(f"requirement {v} cannot cycle")
+        cycling_requirements = validate_requirements(v)
+        if cycling_requirements is not None:
+            raise ValueError(f"requirement '{cycling_requirements}' cannot have cycles")
         return v
     
     @field_validator("roles")
@@ -248,13 +247,17 @@ all_items = {}
 
 def validate_requirements(requirements):
     if requirements is None:
-        return
+        return None
     for requirement in requirements:
         if not isinstance(requirement, str):
-            return
+            return None
         required_item = all_items[requirement]
         item_requirement = required_item.get("requires", None)
-        validate_requirements(item_requirement)
+        try:
+            if validate_requirements(item_requirement) is not None:
+                return requirement
+        except RecursionError:
+            return requirement
     
     
 def validate_yaml(): 
