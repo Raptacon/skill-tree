@@ -133,6 +133,9 @@ class Item_Entry(BaseModel):
         valid_roles = []
         for valid_role in common.load_roles().get("member_roles"):
             valid_roles.append(valid_role["id"])
+        valid_conditionals = []
+        for valid_role in common.load_roles().get("conditions"):
+            valid_conditionals.append(valid_role["id"])
         for role in v:
             if isinstance(role, str):
                 if role not in valid_roles:
@@ -140,6 +143,8 @@ class Item_Entry(BaseModel):
             else:
                 if role.role not in valid_roles:
                     raise ValueError(f"role '{role.role}' does not exist")
+                if role.when not in valid_conditionals:
+                    raise ValueError(f"conditional '{role.when}' does not exist")
         return v
     
 class Item_Ref(BaseModel):
