@@ -29,6 +29,7 @@ class SkillTree(BaseModel):
             if "id" in item:
                 all_items[item["id"]] = item.copy()
                 all_items[item["id"]].pop("id")
+                all_items[item["id"]]["location"] = info.context.get("filename")
         return data
         
     
@@ -124,10 +125,11 @@ class Item_Entry(BaseModel):
     def validate_unique_ids(cls, v, info):
         if info.context.get("second_pass"):
             return v
-        exists = ids.get(v, None)
-        if exists is not None:
-            raise ValueError(f"ids must be unique - id already exists in {exists}")
-        ids[v] = info.context.get("filename")
+        already_exists = v in all_ids
+        all_items[v]["location"] = info.context.get("filename")
+        if already_exists is True:
+            raise ValueError(f"ids must be unique - id already exists in {all_items[v]["location"]}")
+        all_ids.append(v)
         return v
     
     @field_validator("requires")
@@ -138,7 +140,7 @@ class Item_Entry(BaseModel):
         for requirement in v:
             if isinstance(requirement, dict):
                 continue
-            exists = ids.get(requirement, None)
+            exists = all_items.get(requirement, None)
             if exists is None:
                 raise ValueError(f"given requirement does not exist as an id")
         cycling_requirements = validate_requirements(v)
@@ -242,8 +244,8 @@ def route_skillTree_entry(value, info):
     return Item_Ref.model_validate(value, context=info.context)
     
 Item = Annotated[Item_Entry | Item_Ref, BeforeValidator(route_skillTree_entry)]
-ids = {}
 all_items = {}
+all_ids = []
 
 def validate_requirements(requirements):
     if requirements is None:
