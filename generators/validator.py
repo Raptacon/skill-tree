@@ -4,7 +4,7 @@ import sys
 import traceback
 from typing import Annotated, Any, Self, TypedDict, Union
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, HttpUrl, ModelWrapValidatorHandler, TypeAdapter, ValidationError, ValidationInfo, field_validator, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field, HttpUrl, ModelWrapValidatorHandler, TypeAdapter, ValidationError, ValidationInfo, field_validator, model_validator
 import yaml
 import glob
 import common
@@ -30,6 +30,22 @@ class SkillTree(BaseModel):
                 all_items[item["id"]] = item.copy()
                 all_items[item["id"]].pop("id")
                 all_items[item["id"]]["location"] = info.context.get("filename")
+        return data
+    
+    @model_validator(mode="before")
+    @classmethod
+    def verify_no_personal_information(cls, data, info):
+        if info.context.get("second_pass"):
+            return data
+        for entry in data:
+            try:
+                TypeAdapter(EmailStr).validate_python(entry)
+            except:
+                # not an email
+                print(type(entry))
+                pass
+            else:
+                raise ValueError("emails are not allowed")
         return data
         
     
