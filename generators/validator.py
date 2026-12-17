@@ -5,7 +5,7 @@ import traceback
 from typing import Annotated, Any, Self, TypedDict, Union
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field, HttpUrl, ModelWrapValidatorHandler, TypeAdapter, ValidationError, ValidationInfo, field_validator, model_validator
-from pydantic_extra_types.phone_numbers import PhoneNumber
+from pydantic_extra_types.phone_numbers import PhoneNumber, PhoneNumberValidator
 import yaml
 import glob
 import common
@@ -49,7 +49,7 @@ class SkillTree(BaseModel):
                     else:
                         raise ValueError(f"'{item}' is an email - people data goes in the roster, not the repo")
                     try:
-                        TypeAdapter(PhoneNumber).validate_python(item)
+                        TypeAdapter(PhoneNumberValidator(default_region="US")).validate_python(item)
                     except ValidationError:
                         # not a phone number
                         pass
@@ -65,7 +65,7 @@ class SkillTree(BaseModel):
                     else:
                         raise ValueError(f"'{item}' is an email - people data goes in the roster, not the repo")
                     try:
-                        TypeAdapter(PhoneNumber).validate_python(item)
+                        TypeAdapter(PhoneNumberValidator(default_region="US")).validate_python(item)
                     except ValidationError:
                         # not a phone number
                         pass
@@ -80,7 +80,7 @@ class SkillTree(BaseModel):
                 else:
                     raise ValueError(f"'{value}' is an email - people data goes in the roster, not the repo")
                 try:
-                    TypeAdapter(PhoneNumber).validate_python(value)
+                    TypeAdapter(PhoneNumberValidator(default_region="US")).validate_python(value)
                 except ValidationError:
                     # not a phone number
                     pass
