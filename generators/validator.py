@@ -37,15 +37,33 @@ class SkillTree(BaseModel):
     def verify_no_personal_information(cls, data, info):
         if info.context.get("second_pass"):
             return data
-        for entry in data:
-            try:
-                TypeAdapter(EmailStr).validate_python(entry)
-            except:
-                # not an email
-                print(type(entry))
-                pass
+        for value in data["tree"].values():
+            if isinstance(value, dict):
+                for item in value.values():
+                    try:
+                        TypeAdapter(EmailStr).validate_python(item)
+                    except ValidationError:
+                        # not an email
+                        pass
+                    else:
+                        raise ValueError(f"'{item}' is an email - emails are not allowed in the skill tree")
+            elif isinstance(value, list):
+                for item in value:
+                    try:
+                        TypeAdapter(EmailStr).validate_python(item)
+                    except ValidationError:
+                        # not an email
+                        pass
+                    else:
+                        raise ValueError(f"'{item}' is an email - emails are not allowed in the skill tree")
             else:
-                raise ValueError("emails are not allowed")
+                try:
+                    TypeAdapter(EmailStr).validate_python(value)
+                except ValidationError:
+                    # not an email
+                    pass
+                else:
+                    raise ValueError(f"'{value}' is an email - emails are not allowed in the skill tree")
         return data
         
     
