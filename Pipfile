@@ -9,6 +9,8 @@ jinja2 = "*"
 qrcode = "*"
 pillow = "*"
 pydantic = {extras = ["email"], version = "*"}
+pydantic-extra-types = "*"
+phonenumbers = "*"
 
 [dev-packages]
 

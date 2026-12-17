@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "bfd49399a83e83a037a292e48f24b6a3890dc95eb728aec303fc47ac15c294c9"
+            "sha256": "5e43a6d7de817e2112e2fe185fe43eb0fb30df317c9c6c97c3f019bca9aeabdb"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -151,6 +151,15 @@
             ],
             "markers": "python_version >= '3.9'",
             "version": "==3.0.3"
+        },
+        "phonenumbers": {
+            "hashes": [
+                "sha256:2bfce602d4256317daedaf54749d09c37dca6013f2d35b6c640b763206f93b80",
+                "sha256:965de6fdf10f5f6f2278154ad461713204f75e197f9fa8244710c52808a48794"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '2.5'",
+            "version": "==9.0.45"
         },
         "pillow": {
             "hashes": [
@@ -402,6 +411,15 @@
             ],
             "markers": "python_version >= '3.10'",
             "version": "==2.50.5"
+        },
+        "pydantic-extra-types": {
+            "hashes": [
+                "sha256:1722ea2bddae5628ace25f2aa685b69978ef533123e5638cfbddb999e0100ec1",
+                "sha256:46792d2307383859e923d8fcefa82108b1a141f8a9c0198982b3832ab5ef1049"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '3.9'",
+            "version": "==2.11.1"
         },
         "pyyaml": {
             "hashes": [

@@ -5,6 +5,7 @@ import traceback
 from typing import Annotated, Any, Self, TypedDict, Union
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field, HttpUrl, ModelWrapValidatorHandler, TypeAdapter, ValidationError, ValidationInfo, field_validator, model_validator
+from pydantic_extra_types.phone_numbers import PhoneNumber
 import yaml
 import glob
 import common
@@ -47,6 +48,13 @@ class SkillTree(BaseModel):
                         pass
                     else:
                         raise ValueError(f"'{item}' is an email - emails are not allowed in the skill tree")
+                    try:
+                        TypeAdapter(PhoneNumber).validate_python(item)
+                    except ValidationError:
+                        # not a phone number
+                        pass
+                    else:
+                        raise ValueError(f"'{item}' is a phone number - phone numbers are not allowed in the skill tree")
             elif isinstance(value, list):
                 for item in value:
                     try:
@@ -56,6 +64,13 @@ class SkillTree(BaseModel):
                         pass
                     else:
                         raise ValueError(f"'{item}' is an email - emails are not allowed in the skill tree")
+                    try:
+                        TypeAdapter(PhoneNumber).validate_python(item)
+                    except ValidationError:
+                        # not a phone number
+                        pass
+                    else:
+                        raise ValueError(f"'{item}' is a phone number - phone numbers are not allowed in the skill tree")
             else:
                 try:
                     TypeAdapter(EmailStr).validate_python(value)
@@ -64,6 +79,13 @@ class SkillTree(BaseModel):
                     pass
                 else:
                     raise ValueError(f"'{value}' is an email - emails are not allowed in the skill tree")
+                try:
+                    TypeAdapter(PhoneNumber).validate_python(value)
+                except ValidationError:
+                    # not a phone number
+                    pass
+                else:
+                    raise ValueError(f"'{value}' is a phone number - phone numbers are not allowed in the skill tree")
         return data
         
     
