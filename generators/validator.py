@@ -47,14 +47,14 @@ class SkillTree(BaseModel):
                         # not an email
                         pass
                     else:
-                        raise ValueError(f"'{item}' is an email - emails are not allowed in the skill tree")
+                        raise ValueError(f"'{item}' is an email - people data goes in the roster, not the repo")
                     try:
                         TypeAdapter(PhoneNumber).validate_python(item)
                     except ValidationError:
                         # not a phone number
                         pass
                     else:
-                        raise ValueError(f"'{item}' is a phone number - phone numbers are not allowed in the skill tree")
+                        raise ValueError(f"'{item}' is a phone number - people data goes in the roster, not the repo")
             elif isinstance(value, list):
                 for item in value:
                     try:
@@ -63,14 +63,14 @@ class SkillTree(BaseModel):
                         # not an email
                         pass
                     else:
-                        raise ValueError(f"'{item}' is an email - emails are not allowed in the skill tree")
+                        raise ValueError(f"'{item}' is an email - people data goes in the roster, not the repo")
                     try:
                         TypeAdapter(PhoneNumber).validate_python(item)
                     except ValidationError:
                         # not a phone number
                         pass
                     else:
-                        raise ValueError(f"'{item}' is a phone number - phone numbers are not allowed in the skill tree")
+                        raise ValueError(f"'{item}' is a phone number - people data goes in the roster, not the repo")
             else:
                 try:
                     TypeAdapter(EmailStr).validate_python(value)
@@ -78,14 +78,14 @@ class SkillTree(BaseModel):
                     # not an email
                     pass
                 else:
-                    raise ValueError(f"'{value}' is an email - emails are not allowed in the skill tree")
+                    raise ValueError(f"'{value}' is an email - people data goes in the roster, not the repo")
                 try:
                     TypeAdapter(PhoneNumber).validate_python(value)
                 except ValidationError:
                     # not a phone number
                     pass
                 else:
-                    raise ValueError(f"'{value}' is a phone number - phone numbers are not allowed in the skill tree")
+                    raise ValueError(f"'{value}' is a phone number - people data goes in the roster, not the repo")
         return data
         
     
