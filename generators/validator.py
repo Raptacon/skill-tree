@@ -17,6 +17,7 @@ VALID_SIGNOFF_ROLES = [valid_role["id"] for valid_role in common.load_roles().ge
 
 
 class SkillTree(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     tree: Tree
     sections: list[Sections] | None = None
     items: list[Item]
@@ -74,11 +75,13 @@ class Tree(BaseModel):
 
 
 class Tree_Badge(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     name: str
     description: str
 
 
 class Tree_Next(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     tree: str | None = None
     text: str
 
@@ -90,11 +93,13 @@ class AuthoredBy(BaseModel):
 
 
 class Tree_Branches(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     id: str
     name: str
 
 
 class Sections(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     id: str
     name: str
 
@@ -187,12 +192,14 @@ class Item_Ref(BaseModel):
 
 
 class Item_Parts(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     id: str
     name: str
     by: dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str]
 
 
 class Item_Training(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     type: str
     label: str
     url: HttpUrl | None = None
@@ -200,11 +207,13 @@ class Item_Training(BaseModel):
 
 
 class Item_Practical(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     summary: str
     steps: list[str]
 
 
 class Item_Bonus(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     label: str
     url: HttpUrl
 
@@ -244,10 +253,14 @@ class Verify_anyOf(BaseModel):
 
 
 class Verify_Source(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     tab: str | None = None
     tabs: list[str] | None = None
     where: str | None = None
     version_prefix: str | None = None
+    columns: list[str] | None = None
+    sum: str | None = None
+    scope: str | None = None
 
     @model_validator(mode='after')
     def check_fields(self):
