@@ -2,10 +2,10 @@ from datetime import date
 from pathlib import Path
 import sys
 import traceback
-from typing import Annotated, Any, Self, TypedDict, Union
+from typing import Annotated, TypedDict
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field, HttpUrl, ModelWrapValidatorHandler, TypeAdapter, ValidationError, ValidationInfo, field_validator, model_validator
-from pydantic_extra_types.phone_numbers import PhoneNumber, PhoneNumberValidator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field, HttpUrl, TypeAdapter, ValidationError, ValidationInfo, field_validator, model_validator
+from pydantic_extra_types.phone_numbers import PhoneNumberValidator
 import yaml
 import glob
 import common
@@ -15,11 +15,12 @@ VALID_ROLES = [valid_role["id"] for valid_role in common.load_roles().get("membe
 VALID_ROLE_CONDITIONALS = [valid_role["id"] for valid_role in common.load_roles().get("conditions")]
 VALID_SIGNOFF_ROLES = [valid_role["id"] for valid_role in common.load_roles().get("signoff_roles")]
 
+
 class SkillTree(BaseModel):
     tree: Tree
     sections: list[Sections] | None = None
     items: list[Item]
-    
+
     @model_validator(mode="before")
     @classmethod
     def add_to_all_items(cls, data, info):
@@ -32,15 +33,14 @@ class SkillTree(BaseModel):
                 all_items[item["id"]].pop("id")
                 all_items[item["id"]]["location"] = info.context.get("filename")
         return data
-    
+
     @model_validator(mode="before")
     @classmethod
     def verify_no_personal_information(cls, data, info):
         if not info.context.get("second_pass"):
             lint_fields(data)
         return data
-        
-    
+
     @model_validator(mode="after")
     def resolve_section(self, info: ValidationInfo):
         if self.sections is None or info.context.get("second_pass"):
@@ -48,14 +48,15 @@ class SkillTree(BaseModel):
         id_sections = []
         for section in self.sections:
             id_sections.append(section.id)
-            
+
         for item in self.items:
             if isinstance(item, Item_Ref):
                 continue
             if item.section not in id_sections:
                 raise ValueError(f"section '{item.section}' does not exist")
         return self
-    
+
+
 class Tree(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
@@ -70,27 +71,33 @@ class Tree(BaseModel):
     next: Tree_Next | None = None
     description: str
     branches: list[Tree_Branches] | None = None
-    
+
+
 class Tree_Badge(BaseModel):
     name: str
     description: str
-    
+
+
 class Tree_Next(BaseModel):
     tree: str | None = None
     text: str
-    
+
+
 class AuthoredBy(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str
     github: str
-    
+
+
 class Tree_Branches(BaseModel):
     id: str
     name: str
-    
+
+
 class Sections(BaseModel):
     id: str
     name: str
+
 
 class Item_Entry(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -103,18 +110,17 @@ class Item_Entry(BaseModel):
     target: int | None = None
     track: str | None = None
     verify: Verify_anyOf
-    renews: str | TypedDict("StrictDict", {"months": int}) # type: ignore
+    renews: str | TypedDict("StrictDict", {"months": int})  # type: ignore
     visibility: str
-    requires: list[str | TypedDict("StrictDict", {"hours": int})] | None = None # type: ignore
+    requires: list[str | TypedDict("StrictDict", {"hours": int})] | None = None  # type: ignore
     required: bool | None = None
     status: str | None = None
     training: list[Item_Training] | None = None
     bonus: list[Item_Bonus] | None = None
     practical: Item_Practical | None = None
     authored_by: list[AuthoredBy] | None = None
-    created_at: date | None = None  # note: definition of created_at or 
+    created_at: date | None = None  # note: definition of created_at or
     updated_at: date | None = None  # updated_at overrides tree-level definition
-
 
     tier: int | None = None
     branch: str | None = None
@@ -127,7 +133,7 @@ class Item_Entry(BaseModel):
     notes: str | None = None
     part_of_hybrid: str | None = None
     related: list[str] | None = None
-    
+
     @field_validator("id")
     @classmethod
     def validate_unique_ids(cls, v, info):
@@ -139,7 +145,7 @@ class Item_Entry(BaseModel):
             raise ValueError(f"ids must be unique - id already exists in {all_items[v]["location"]}")
         all_ids.append(v)
         return v
-    
+
     @field_validator("requires")
     @classmethod
     def validate_requires(cls, v, info):
@@ -150,12 +156,12 @@ class Item_Entry(BaseModel):
                 continue
             exists = all_items.get(requirement, None)
             if exists is None:
-                raise ValueError(f"given requirement does not exist as an id")
+                raise ValueError("given requirement does not exist as an id")
         cycling_requirements = validate_requirements(v)
         if cycling_requirements is not None:
             raise ValueError(f"requirement '{cycling_requirements}' cannot have cycles")
         return v
-    
+
     @field_validator("roles")
     @classmethod
     def validate_roles(cls, v, info):
@@ -171,44 +177,51 @@ class Item_Entry(BaseModel):
                 if role.when not in VALID_ROLE_CONDITIONALS:
                     raise ValueError(f"conditional '{role.when}' does not exist")
         return v
-    
+
+
 class Item_Ref(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ref: str
     section: str | None = None
     tier: int | None = None
-    
+
+
 class Item_Parts(BaseModel):
     id: str
     name: str
     by: dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str]
-    
+
+
 class Item_Training(BaseModel):
     type: str
     label: str
     url: HttpUrl | None = None
     roles: list[str] | None = None
-    
+
+
 class Item_Practical(BaseModel):
     summary: str
     steps: list[str]
-    
+
+
 class Item_Bonus(BaseModel):
     label: str
     url: HttpUrl
-    
+
+
 class RoleConditional(BaseModel):
     model_config = ConfigDict(extra="forbid")
     role: str
     when: str
-    
+
+
 class Verify_anyOf(BaseModel):
     model_config = ConfigDict(extra="forbid")
     method: str
     claim: bool | None = None
     by: dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str] | None = None
     source: Verify_Source | None = None
-    
+
     @field_validator("by")
     @classmethod
     def validate_signoff_source(cls, v, info):
@@ -228,32 +241,37 @@ class Verify_anyOf(BaseModel):
                     if entry.role not in VALID_SIGNOFF_ROLES:
                         raise ValueError(f"signoff role '{entry.role}' does not exist")
         return v
-    
+
+
 class Verify_Source(BaseModel):
     tab: str | None = None
     tabs: list[str] | None = None
     where: str | None = None
     version_prefix: str | None = None
-    
+
     @model_validator(mode='after')
     def check_fields(self):
         if self.tab is None and self.tabs is None:
-            raise ValueError('Either tab field or tabs field must be provided')
+            raise ValueError('either tab field or tabs field must be provided')
         return self
+
 
 class Verify_anyOf_Entry(BaseModel):
     model_config = ConfigDict(extra="forbid")
     role: str
     tree: str | None = None
-    
+
+
 def route_skillTree_entry(value, info):
     if "id" in value:
         return Item_Entry.model_validate(value, context=info.context)
     return Item_Ref.model_validate(value, context=info.context)
-    
+
+
 Item = Annotated[Item_Entry | Item_Ref, BeforeValidator(route_skillTree_entry)]
 all_items = {}
 all_ids = []
+
 
 def lint_fields(field):
     if isinstance(field, str):
@@ -279,13 +297,14 @@ def lint_fields(field):
         else:
             raise ValueError(f"'{field}' is a possible school district ID - people data goes in the roster, not the repo")
         return
-    
+
     if isinstance(field, dict):
         for value in field.values():
             lint_fields(value)
     elif isinstance(field, list):
         for value in field:
             lint_fields(value)
+
 
 def validate_requirements(requirements):
     if requirements is None:
@@ -300,10 +319,10 @@ def validate_requirements(requirements):
                 return requirement
         except RecursionError:
             return requirement
-    
-    
-def validate_yaml(): 
-    success = True 
+
+
+def validate_yaml():
+    success = True
     for file in glob.glob('content/raptacon/trees/*.yml', recursive=True):
         entries = yaml.safe_load(open(file))
         filename = Path(file).name
@@ -317,7 +336,7 @@ def validate_yaml():
             )
             traceback.print_exception(validation_error, colorize=True)
             success = False
-            
+
     # validation occurs twice because we need to know ids before we can resolve the requires field
     # this is also why we filter out other validation errors except for resolve requires errors
     print("resolving requirements...")
@@ -337,8 +356,9 @@ def validate_yaml():
                 success = False
     if not success:
         sys.exit(1)
-    
+
     print('all yaml valid')
+
 
 if __name__ == "__main__":
     validate_yaml()
