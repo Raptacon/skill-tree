@@ -55,6 +55,13 @@ class SkillTree(BaseModel):
                         pass
                     else:
                         raise ValueError(f"'{item}' is a phone number - people data goes in the roster, not the repo")
+                    try:
+                        TypeAdapter(Annotated[int, Field(gt=1000000, lt=99999999)]).validate_python(item)
+                    except ValidationError:
+                        # not an 8 digit number (school id)
+                        pass
+                    else:
+                        raise ValueError(f"'{item}' is a possible school district ID - people data goes in the roster, not the repo")
             elif isinstance(value, list):
                 for item in value:
                     try:
@@ -71,6 +78,13 @@ class SkillTree(BaseModel):
                         pass
                     else:
                         raise ValueError(f"'{item}' is a phone number - people data goes in the roster, not the repo")
+                    try:
+                        TypeAdapter(Annotated[int, Field(gt=1000000, lt=99999999)]).validate_python(item)
+                    except ValidationError:
+                        # not an 8 digit number (school id)
+                        pass
+                    else:
+                        raise ValueError(f"'{item}' is a possible school district ID - people data goes in the roster, not the repo")
             else:
                 try:
                     TypeAdapter(EmailStr).validate_python(value)
@@ -86,6 +100,13 @@ class SkillTree(BaseModel):
                     pass
                 else:
                     raise ValueError(f"'{value}' is a phone number - people data goes in the roster, not the repo")
+                try:
+                    TypeAdapter(Annotated[int, Field(gt=1000000, lt=99999999)]).validate_python(value)
+                except ValidationError:
+                    # not an 8 digit number (school id)
+                    pass
+                else:
+                    raise ValueError(f"'{item}' is a possible school district ID - people data goes in the roster, not the repo")
         return data
         
     
