@@ -11,7 +11,7 @@ import glob
 import common
 
 
-VALID_ROLES = [valid_role["id"] for valid_role in common.load_roles().get("member_roles")]
+VALID_MEMBER_ROLES = [valid_role["id"] for valid_role in common.load_roles().get("member_roles")]
 VALID_ROLE_CONDITIONALS = [valid_role["id"] for valid_role in common.load_roles().get("conditions")]
 VALID_SIGNOFF_ROLES = [valid_role["id"] for valid_role in common.load_roles().get("signoff_roles")]
 
@@ -174,10 +174,10 @@ class Item_Entry(BaseModel):
             return v
         for role in v:
             if isinstance(role, str):
-                if role not in VALID_ROLES:
+                if role not in VALID_MEMBER_ROLES:
                     raise ValueError(f"role '{role}' does not exist")
             else:
-                if role.role not in VALID_ROLES:
+                if role.role not in VALID_MEMBER_ROLES:
                     raise ValueError(f"role '{role.role}' does not exist")
                 if role.when not in VALID_ROLE_CONDITIONALS:
                     raise ValueError(f"conditional '{role.when}' does not exist")
