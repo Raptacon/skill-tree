@@ -36,77 +36,8 @@ class SkillTree(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def verify_no_personal_information(cls, data, info):
-        if info.context.get("second_pass"):
-            return data
-        for value in data["tree"].values():
-            if isinstance(value, dict):
-                for item in value.values():
-                    try:
-                        TypeAdapter(EmailStr).validate_python(item)
-                    except ValidationError:
-                        # not an email
-                        pass
-                    else:
-                        raise ValueError(f"'{item}' is an email - people data goes in the roster, not the repo")
-                    try:
-                        TypeAdapter(PhoneNumberValidator(default_region="US")).validate_python(item)
-                    except ValidationError:
-                        # not a phone number
-                        pass
-                    else:
-                        raise ValueError(f"'{item}' is a phone number - people data goes in the roster, not the repo")
-                    try:
-                        TypeAdapter(Annotated[int, Field(gt=1000000, lt=99999999)]).validate_python(item)
-                    except ValidationError:
-                        # not an 8 digit number (school id)
-                        pass
-                    else:
-                        raise ValueError(f"'{item}' is a possible school district ID - people data goes in the roster, not the repo")
-            elif isinstance(value, list):
-                for item in value:
-                    try:
-                        TypeAdapter(EmailStr).validate_python(item)
-                    except ValidationError:
-                        # not an email
-                        pass
-                    else:
-                        raise ValueError(f"'{item}' is an email - people data goes in the roster, not the repo")
-                    try:
-                        TypeAdapter(PhoneNumberValidator(default_region="US")).validate_python(item)
-                    except ValidationError:
-                        # not a phone number
-                        pass
-                    else:
-                        raise ValueError(f"'{item}' is a phone number - people data goes in the roster, not the repo")
-                    try:
-                        TypeAdapter(Annotated[int, Field(gt=1000000, lt=99999999)]).validate_python(item)
-                    except ValidationError:
-                        # not an 8 digit number (school id)
-                        pass
-                    else:
-                        raise ValueError(f"'{item}' is a possible school district ID - people data goes in the roster, not the repo")
-            else:
-                try:
-                    TypeAdapter(EmailStr).validate_python(value)
-                except ValidationError:
-                    # not an email
-                    pass
-                else:
-                    raise ValueError(f"'{value}' is an email - people data goes in the roster, not the repo")
-                try:
-                    TypeAdapter(PhoneNumberValidator(default_region="US")).validate_python(value)
-                except ValidationError:
-                    # not a phone number
-                    pass
-                else:
-                    raise ValueError(f"'{value}' is a phone number - people data goes in the roster, not the repo")
-                try:
-                    TypeAdapter(Annotated[int, Field(gt=1000000, lt=99999999)]).validate_python(value)
-                except ValidationError:
-                    # not an 8 digit number (school id)
-                    pass
-                else:
-                    raise ValueError(f"'{item}' is a possible school district ID - people data goes in the roster, not the repo")
+        if not info.context.get("second_pass"):
+            lint_fields(data)
         return data
         
     
@@ -323,6 +254,38 @@ def route_skillTree_entry(value, info):
 Item = Annotated[Item_Entry | Item_Ref, BeforeValidator(route_skillTree_entry)]
 all_items = {}
 all_ids = []
+
+def lint_fields(field):
+    if isinstance(field, str):
+        try:
+            TypeAdapter(EmailStr).validate_python(field)
+        except ValidationError:
+            # not an email
+            pass
+        else:
+            raise ValueError(f"'{field}' is an email - people data goes in the roster, not the repo")
+        try:
+            TypeAdapter(PhoneNumberValidator(default_region="US")).validate_python(field)
+        except ValidationError:
+            # not a phone number
+            pass
+        else:
+            raise ValueError(f"'{field}' is a phone number - people data goes in the roster, not the repo")
+        try:
+            TypeAdapter(Annotated[int, Field(gt=1000000, lt=99999999)]).validate_python(field)
+        except ValidationError:
+            # not an 8 digit number (school id)
+            pass
+        else:
+            raise ValueError(f"'{field}' is a possible school district ID - people data goes in the roster, not the repo")
+        return
+    
+    if isinstance(field, dict):
+        for value in field.values():
+            lint_fields(value)
+    elif isinstance(field, list):
+        for value in field:
+            lint_fields(value)
 
 def validate_requirements(requirements):
     if requirements is None:
