@@ -1,4 +1,17 @@
 #!/usr/bin/env python3
+"""Validates skill tree definitions; Checks all models against a predefined
+schema and reports any fields which don't match. Only trees defined in
+content/<team>/trees/<tree>.yml are audited - and roles.yml determines
+whether inputted roles within the skill tree are valid.
+
+In addition to the required schema, the validator also:
+    - Checks for unique item ids across all tree files
+    - Resolves references created by the `section`, `roles`, `requires`, and
+    `verify.by` fields as well as `when:` conditionals
+    - Ensures that the references created by `requires` does not loop
+    - lints for personal data such as emails, phone numbers and school IDs
+
+"""
 
 from datetime import date
 from pathlib import Path
