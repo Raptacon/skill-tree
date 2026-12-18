@@ -24,7 +24,7 @@ class SkillTree(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def add_to_all_items(cls, data, info):
+    def add_to_all_items(cls, data: dict, info: ValidationInfo) -> dict:
         if info.context.get("second_pass"):
             return data
         items = data["items"]
@@ -37,7 +37,7 @@ class SkillTree(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def verify_no_personal_information(cls, data, info):
+    def verify_no_personal_information(cls, data: dict, info: ValidationInfo) -> dict:
         if not info.context.get("second_pass"):
             lint_fields(data)
         return data
@@ -141,7 +141,7 @@ class Item_Entry(BaseModel):
 
     @field_validator("id")
     @classmethod
-    def validate_unique_ids(cls, v, info):
+    def validate_unique_ids(cls, v: str, info: ValidationInfo) -> str:
         if info.context.get("second_pass"):
             return v
         already_exists = v in all_ids
@@ -153,7 +153,7 @@ class Item_Entry(BaseModel):
 
     @field_validator("requires")
     @classmethod
-    def validate_requires(cls, v, info):
+    def validate_requires(cls, v: list[str | dict] | None, info: ValidationInfo) -> list[str | dict] | None:
         if not info.context.get("second_pass"):
             return v
         for requirement in v:
@@ -169,7 +169,7 @@ class Item_Entry(BaseModel):
 
     @field_validator("roles")
     @classmethod
-    def validate_roles(cls, v, info):
+    def validate_roles(cls, v: str, info: ValidationInfo) -> str:
         if info.context.get("second_pass"):
             return v
         for role in v:
@@ -233,7 +233,7 @@ class Verify_anyOf(BaseModel):
 
     @field_validator("by")
     @classmethod
-    def validate_signoff_source(cls, v, info):
+    def validate_signoff_source(cls, v, info: ValidationInfo) -> dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str] | None:
         if info.context.get("second_pass"):
             return v
         if v.get("any_of", None) is None:
@@ -275,7 +275,7 @@ class Verify_anyOf_Entry(BaseModel):
     tree: str | None = None
 
 
-def route_skillTree_entry(value, info):
+def route_skillTree_entry(value: dict, info: ValidationInfo) -> Item_Entry | Item_Ref:
     if "id" in value:
         return Item_Entry.model_validate(value, context=info.context)
     return Item_Ref.model_validate(value, context=info.context)
@@ -286,7 +286,7 @@ all_items = {}
 all_ids = []
 
 
-def lint_fields(field):
+def lint_fields(field: dict | list | str):
     if isinstance(field, str):
         try:
             TypeAdapter(EmailStr).validate_python(field)
@@ -319,7 +319,7 @@ def lint_fields(field):
             lint_fields(value)
 
 
-def validate_requirements(requirements):
+def validate_requirements(requirements: list[str] | str | None) -> str | None:
     if requirements is None:
         return None
     for requirement in requirements:
