@@ -355,7 +355,6 @@ def validate_yaml():
         sys.exit(1)
 
     # validation occurs twice because we need to know ids before we can resolve the requires field
-    # this is also why we filter out other validation errors except for resolve requires errors
     print("resolving requirements...")
     for file in glob.glob('content/raptacon/trees/*.yml', recursive=True):
         entries = yaml.safe_load(open(file))
@@ -363,6 +362,7 @@ def validate_yaml():
         try:
             SkillTree.model_validate(entries, context={"filename": filename, "second_pass": True})
         except ValidationError as e:
+            # filter out other validation errors that have already been printed
             errors = [error for error in e.errors() if error["loc"][-1] == "requires"]
             if errors:
                 validation_error = ValidationError.from_exception_data(
