@@ -32,6 +32,11 @@ VALID_SIGNOFF_ROLES = [valid_role["id"] for valid_role in common.load_roles().ge
 
 
 class SkillTree(BaseModel):
+    """
+    Payload representing the root skill tree; contains the contents of the
+    entire .yml file it validates.
+    """
+
     model_config = ConfigDict(extra="forbid")
     tree: Tree
     sections: list[Sections] | None = None
@@ -40,6 +45,7 @@ class SkillTree(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def add_to_all_items(cls, data: dict, info: ValidationInfo) -> dict:
+        """Adds all fields to the global `all_items` dict for requirements & unique id verifications"""
         if info.context.get("second_pass"):
             return data
         items = data["items"]
@@ -53,12 +59,14 @@ class SkillTree(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def verify_no_personal_information(cls, data: dict, info: ValidationInfo) -> dict:
+        """Lints the model in it's entirety for people data - if any is found, a `ValueError` is raised"""
         if not info.context.get("second_pass"):
             lint_fields(data)
         return data
 
     @model_validator(mode="after")
     def resolve_section(self, info: ValidationInfo):
+        """Verifies that values in the `section` field are valid - otherwise a `ValueError` is raised"""
         if self.sections is None or info.context.get("second_pass"):
             return self
         id_sections = []
@@ -74,6 +82,11 @@ class SkillTree(BaseModel):
 
 
 class Tree(BaseModel):
+    """
+    Payload representing the `tree` field in the SkillTree model; contains
+    metadata about the skill tree it represents
+    """
+
     model_config = ConfigDict(extra="forbid")
     id: str
     name: str
@@ -90,36 +103,66 @@ class Tree(BaseModel):
 
 
 class Tree_Badge(BaseModel):
+    """
+    Payload representing the `badge` field in a SkillTree's `tree` field;
+    contains information about the badge it represents
+    """
+
     model_config = ConfigDict(extra="forbid")
     name: str
     description: str
 
 
 class Tree_Next(BaseModel):
+    """
+    Payload representing the `next` field in a SkillTree's `tree` field;
+    contains information about the 'next' skill tree it represents
+    """
+
     model_config = ConfigDict(extra="forbid")
     tree: str | None = None
     text: str
 
 
 class AuthoredBy(BaseModel):
+    """
+    Payload representing the `authored_by` field in either a SkillTree's
+    `tree` field or among an item entry within a SkillTree's `item` field;
+    contains information about the authors of the tree/item it represents
+    """
+
     model_config = ConfigDict(extra="forbid")
     name: str
     github: str
 
 
 class Tree_Branches(BaseModel):
+    """
+    Payload representing the `branches` field in a SkillTree's `tree` field;
+    contains information about the branching trees which it represents
+    """
+
     model_config = ConfigDict(extra="forbid")
     id: str
     name: str
 
 
 class Sections(BaseModel):
+    """
+    Payload representing the `sections` field in the SkillTree model;
+    contains information of a section in the skill tree it represents
+    """
+
     model_config = ConfigDict(extra="forbid")
     id: str
     name: str
 
 
 class Item_Entry(BaseModel):
+    """
+    Payload representing the `items` field in the SkillTree model;
+    contains information of every item in the skill tree it represents
+    """
     model_config = ConfigDict(extra="forbid")
     id: str
     name: str
@@ -157,6 +200,7 @@ class Item_Entry(BaseModel):
     @field_validator("id")
     @classmethod
     def validate_unique_ids(cls, v: str, info: ValidationInfo) -> str:
+        """Verify that all item ids are unique - a `ValueError` is raised if one isn't"""
         if info.context.get("second_pass"):
             return v
         already_exists = v in all_ids
@@ -169,6 +213,9 @@ class Item_Entry(BaseModel):
     @field_validator("requires")
     @classmethod
     def validate_requires(cls, v: list[str | dict] | None, info: ValidationInfo) -> list[str | dict] | None:
+        """Verify that all items required by the item currently being validated
+        are valid -  A `ValueError` is raised if the id refrenced by a
+        requirement does not exist, or if they create cycles."""
         if not info.context.get("second_pass"):
             return v
         for requirement in v:
@@ -185,6 +232,8 @@ class Item_Entry(BaseModel):
     @field_validator("roles")
     @classmethod
     def validate_roles(cls, v: str, info: ValidationInfo) -> str:
+        """Verify member roles and role conditionals exist - A `ValueError`
+        is raised if a member role or role conditional does not exist"""
         if info.context.get("second_pass"):
             return v
         for role in v:
@@ -200,6 +249,11 @@ class Item_Entry(BaseModel):
 
 
 class Item_Ref(BaseModel):
+    """
+    Payload representing possible references to other trees in a SkillTree's
+    `items` field; contains information about the tree it represents
+    """
+
     model_config = ConfigDict(extra="forbid")
     ref: str
     section: str | None = None
@@ -207,6 +261,11 @@ class Item_Ref(BaseModel):
 
 
 class Item_Parts(BaseModel):
+    """
+    Payload representing a possible `parts` field in a SkillTree's item entry;
+    contains information about the parts of the entry it represents.
+    """
+
     model_config = ConfigDict(extra="forbid")
     id: str
     name: str
@@ -214,6 +273,11 @@ class Item_Parts(BaseModel):
 
 
 class Item_Training(BaseModel):
+    """
+    Payload representing a possible `training` field in a SkillTree's item
+    entry; contains information about training for the entry it represents
+    """
+
     model_config = ConfigDict(extra="forbid")
     type: str
     label: str
@@ -222,24 +286,46 @@ class Item_Training(BaseModel):
 
 
 class Item_Practical(BaseModel):
+    """
+    Payload representing a possible `practical` field in a SkillTree's item
+    entry; contains information about a practical for the entry it represents
+    """
+
     model_config = ConfigDict(extra="forbid")
     summary: str
     steps: list[str]
 
 
 class Item_Bonus(BaseModel):
+    """
+    Payload representing possible `bonus` fields in a SkillTree's item
+    entry; contains information about bonuses for the entry it represents
+    """
+
     model_config = ConfigDict(extra="forbid")
     label: str
     url: HttpUrl
 
 
 class RoleConditional(BaseModel):
+    """
+    Payload representing additional roles and their `when` fields for the
+    `roles` field in a SkillTree's item entry; contains information about
+    roles and when they are applicable for the entry it represents.
+    """
+
     model_config = ConfigDict(extra="forbid")
     role: str
     when: str
 
 
 class Verify_anyOf(BaseModel):
+    """
+    Payload representing the `verify` field in a SkillTree's item entry should
+    there be a provided `by` field; contains information about verification
+    for the entry it represents.
+    """
+
     model_config = ConfigDict(extra="forbid")
     method: str
     claim: bool | None = None
@@ -249,6 +335,7 @@ class Verify_anyOf(BaseModel):
     @field_validator("by")
     @classmethod
     def validate_signoff_source(cls, v, info: ValidationInfo) -> dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str] | None:
+        """Ensures that the provided signoff source exists in roles.yml"""
         if info.context.get("second_pass"):
             return v
         if v.get("any_of", None) is None:
@@ -268,6 +355,12 @@ class Verify_anyOf(BaseModel):
 
 
 class Verify_Source(BaseModel):
+    """
+    Payload representing the `source` field in a SkillTree's item entry should
+    it be provided in the entry's `source` field; contains information about
+    verification for the entry it represents.
+    """
+
     model_config = ConfigDict(extra="forbid")
     tab: str | None = None
     tabs: list[str] | None = None
@@ -279,18 +372,34 @@ class Verify_Source(BaseModel):
 
     @model_validator(mode='after')
     def check_fields(self):
+        """Verifies if `tab` or `tabs` is provided - a `ValueError` is raised if neither are"""
         if self.tab is None and self.tabs is None:
             raise ValueError('either tab field or tabs field must be provided')
         return self
 
 
 class Verify_anyOf_Entry(BaseModel):
+    """Payload representing an entry in `Verify_anyOf`'s `by` field within a
+    SkillTree's item entry should it be provided in the entry's `source`
+    field; contains information about verification for the entry it represents.
+    """
+
     model_config = ConfigDict(extra="forbid")
     role: str
     tree: str | None = None
 
 
 def route_skillTree_entry(value: dict, info: ValidationInfo) -> Item_Entry | Item_Ref:
+    """Returns the best model to validate against based off provided value
+
+    Args:
+        value (dict): The value to validate
+        info (ValidationInfo): Validation information to pass on
+
+    Returns:
+        Item_Entry | Item_Ref: The best model to validate against
+    """
+
     if "id" in value:
         return Item_Entry.model_validate(value, context=info.context)
     return Item_Ref.model_validate(value, context=info.context)
@@ -302,6 +411,21 @@ all_ids = []
 
 
 def lint_fields(field: dict | list | str):
+    """Recursively checks the provided field for personal data
+
+    People data goes in the roster, not the repo. If any is detected
+    (emails, phone numbers or 8-digit numbers like school IDs), a
+    `ValueError` is raised.
+
+    Args:
+        field (dict | list | str): The field to lint
+
+    Raises:
+        ValueError: If an email is detected
+        ValueError: If a phone number is detected
+        ValueError: If an 8-digit number (School ID) is detected
+    """
+
     if isinstance(field, str):
         try:
             TypeAdapter(EmailStr).validate_python(field)
@@ -335,6 +459,20 @@ def lint_fields(field: dict | list | str):
 
 
 def validate_requirements(requirements: list[str] | str | None) -> str | None:
+    """Checks whether the provided requirements cycle.
+
+    All requirements reference a tree ID. If two trees require
+    each other, then it is considered 'cycling' and a string
+    of the offender (provided in the `requirements` field)
+    is returned. If no requirements cycle, then None is returned.
+
+    Args:
+        requirements (list[str] | str | None): The fields to check
+
+    Returns:
+        str | None: The offender or None if none is found
+    """
+
     if requirements is None:
         return None
     for requirement in requirements:
@@ -350,6 +488,10 @@ def validate_requirements(requirements: list[str] | str | None) -> str | None:
 
 
 def validate_yaml():
+    """Validates skill tree definitions - if a `ValidationError` occurs during
+    validation, the exception is printed along with it's location, what went
+    wrong, and the input value."""
+
     success = True
     for file in glob.glob('content/raptacon/trees/*.yml', recursive=True):
         entries = yaml.safe_load(open(file))
