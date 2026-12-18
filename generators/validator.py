@@ -168,11 +168,11 @@ class Item_Entry(BaseModel):
     name: str
     description: str | None = None
     section: str | None = None
-    roles: list[str | RoleConditional]
+    roles: list[str | Item_RoleConditional]
     kind: str
     target: int | None = None
     track: str | None = None
-    verify: Verify_anyOf
+    verify: Item_Verify
     renews: str | TypedDict("StrictDict", {"months": int})  # type: ignore
     visibility: str
     requires: list[str | TypedDict("StrictDict", {"hours": int})] | None = None  # type: ignore
@@ -269,7 +269,7 @@ class Item_Parts(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
     name: str
-    by: dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str]
+    by: dict[str, list[Item_Verify_anyOf] | Item_Verify_anyOf | str]
 
 
 class Item_Training(BaseModel):
@@ -307,7 +307,7 @@ class Item_Bonus(BaseModel):
     url: HttpUrl
 
 
-class RoleConditional(BaseModel):
+class Item_RoleConditional(BaseModel):
     """
     Payload representing additional roles and their `when` fields for the
     `roles` field in a SkillTree's item entry; contains information about
@@ -319,7 +319,7 @@ class RoleConditional(BaseModel):
     when: str
 
 
-class Verify_anyOf(BaseModel):
+class Item_Verify(BaseModel):
     """
     Payload representing the `verify` field in a SkillTree's item entry should
     there be a provided `by` field; contains information about verification
@@ -329,12 +329,12 @@ class Verify_anyOf(BaseModel):
     model_config = ConfigDict(extra="forbid")
     method: str
     claim: bool | None = None
-    by: dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str] | None = None
-    source: Verify_Source | None = None
+    by: dict[str, list[Item_Verify_anyOf] | Item_Verify_anyOf | str] | None = None
+    source: Item_Verify_Source | None = None
 
     @field_validator("by")
     @classmethod
-    def validate_signoff_source(cls, v, info: ValidationInfo) -> dict[str, list[Verify_anyOf_Entry] | Verify_anyOf_Entry | str] | None:
+    def validate_signoff_source(cls, v, info: ValidationInfo) -> dict[str, list[Item_Verify_anyOf] | Item_Verify_anyOf | str] | None:
         """Ensures that the provided signoff source exists in roles.yml"""
         if info.context.get("second_pass"):
             return v
@@ -344,7 +344,7 @@ class Verify_anyOf(BaseModel):
             if isinstance(role, str):
                 if role not in VALID_SIGNOFF_ROLES:
                     raise ValueError(f"signoff role '{role}' does not exist")
-            elif isinstance(role, Verify_anyOf_Entry):
+            elif isinstance(role, Item_Verify_anyOf):
                 if role.role not in VALID_SIGNOFF_ROLES:
                     raise ValueError(f"signoff role '{role.role}' does not exist")
             else:
@@ -354,7 +354,7 @@ class Verify_anyOf(BaseModel):
         return v
 
 
-class Verify_Source(BaseModel):
+class Item_Verify_Source(BaseModel):
     """
     Payload representing the `source` field in a SkillTree's item entry should
     it be provided in the entry's `source` field; contains information about
@@ -378,8 +378,8 @@ class Verify_Source(BaseModel):
         return self
 
 
-class Verify_anyOf_Entry(BaseModel):
-    """Payload representing an entry in `Verify_anyOf`'s `by` field within a
+class Item_Verify_anyOf(BaseModel):
+    """Payload representing an entry in `Item_Verify`'s `by` field within a
     SkillTree's item entry should it be provided in the entry's `source`
     field; contains information about verification for the entry it represents.
     """
