@@ -321,9 +321,8 @@ class Item_RoleConditional(BaseModel):
 
 class Item_Verify(BaseModel):
     """
-    Payload representing the `verify` field in a SkillTree's item entry should
-    there be a provided `by` field; contains information about verification
-    for the entry it represents.
+    Payload representing the `verify` field in a SkillTree's item entry;
+    contains information about verification for the entry it represents.
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -357,7 +356,7 @@ class Item_Verify(BaseModel):
 class Item_Verify_Source(BaseModel):
     """
     Payload representing the `source` field in a SkillTree's item entry should
-    it be provided in the entry's `source` field; contains information about
+    it be provided in the entry's `verify` field; contains information about
     verification for the entry it represents.
     """
 
@@ -380,8 +379,8 @@ class Item_Verify_Source(BaseModel):
 
 class Item_Verify_anyOf(BaseModel):
     """Payload representing an entry in `Item_Verify`'s `by` field within a
-    SkillTree's item entry should it be provided in the entry's `source`
-    field; contains information about verification for the entry it represents.
+    SkillTree's item entry should the `by` field be provided` field;
+    contains information about verification for the entry it represents.
     """
 
     model_config = ConfigDict(extra="forbid")
