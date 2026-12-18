@@ -350,6 +350,10 @@ def validate_yaml():
             traceback.print_exception(validation_error, colorize=True)
             success = False
 
+    if not success:
+        print("validation failed - fix the errors then try again")
+        sys.exit(1)
+
     # validation occurs twice because we need to know ids before we can resolve the requires field
     # this is also why we filter out other validation errors except for resolve requires errors
     print("resolving requirements...")
@@ -367,7 +371,9 @@ def validate_yaml():
                 )
                 traceback.print_exception(validation_error, colorize=True)
                 success = False
+
     if not success:
+        print("resolving requirements failed - fix the errors then try again")
         sys.exit(1)
 
     print('all yaml valid')
