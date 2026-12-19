@@ -29,6 +29,7 @@ def stops(doc, items, ctx):
                 "training": [{"label": t.get("label"), "url": t.get("url")} for t in i.get("training") or []],
                 "requires": [ctx["all_items"][r]["name"] for r in i.get("requires", []) if r in ctx["all_items"]],
                 "signoff": None if i.get("status") == "draft" else common.signoff_link(i, ctx["trees"], ctx["team"]),
+                "progress": common.portal_link(i, ctx["team"]),
                 "details": slide.detail_link(i, ctx["home"].get(i["id"], doc["tree"]["id"])),
             }
             if i.get("side_quest"):

@@ -93,6 +93,7 @@
     <a href="index.html"><img class="logo-l" src="assets/lockup-horizontal.svg" alt="Raptacon 3200"><img class="logo-d" src="assets/lockup-horizontal-dark.svg" alt="Raptacon 3200"></a>
     <span class="topright">
       {% if signoff_url %}<a class="signoff" href="{{ signoff_url }}"><img src="{{ signoff_qr }}" alt="QR code to the sign-off form"><span>&#9989; Leads &amp; mentors:<br>sign off a skill</span></a>{% endif %}
+      {% if portal_url %}<a href="{{ portal_url }}">My progress</a>{% endif %}
       <a href="index.html">&larr; All skill trees</a>
     </span>
   </div>
@@ -147,6 +148,7 @@
           {% for b in c.bonus %}<p class="bonus">&#127871; Bonus: <a href="{{ b.url }}">{{ b.label }}</a></p>{% endfor %}
           {% if c.quiz %}<p><a href="{{ c.quiz.page }}">&#128221; Take the {{ 'safety quiz' if c.quiz.kind == 'safety' else 'rules test' }} &rarr;</a></p>{% endif %}
           {% if c.detail %}<p><a href="{{ c.detail }}">Full details, training and test &rarr;</a></p>{% endif %}
+          {% if c.progress %}<p><a href="{{ c.progress }}">My progress on this skill &rarr;</a></p>{% endif %}
           {% if c.signoff %}<p class="signoff"><a href="{{ c.signoff }}">&#9989; Leads &amp; mentors: sign off this skill</a></p>{% endif %}
         </div>
       </details>

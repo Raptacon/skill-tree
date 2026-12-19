@@ -54,7 +54,8 @@ def build_context():
 def main():
     env = Environment(loader=FileSystemLoader(common.TEMPLATES))
     common.copy_brand_assets()
-    common.write_html(env, "techmap.html.j2", "techmap.html", **build_context())
+    common.write_html(env, "techmap.html.j2", "techmap.html", **build_context(),
+                      portal_url=common.load_team().get("portal_url"))
 
 
 if __name__ == "__main__":

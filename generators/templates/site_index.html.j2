@@ -41,6 +41,12 @@
     <div class="name">The Tech Map</div>
     <div class="desc">Every tree and every tier on one page - from your first day to Master, and the hybrids in between.</div>
   </a>
+  {% if portal_url %}
+  <a class="hero" href="{{ portal_url }}">
+    <div class="name">My progress</div>
+    <div class="desc">Sign in with GitHub to see what you've done, your hours and what's left in onboarding. Parents see their students.</div>
+  </a>
+  {% endif %}
 
   {% if signoff_url %}
   <a class="signoff" href="{{ signoff_url }}">
