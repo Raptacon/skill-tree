@@ -19,7 +19,8 @@ import sys
 import traceback
 from typing import Annotated, TypedDict
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field, HttpUrl, TypeAdapter, ValidationError, ValidationInfo, field_validator, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field, HttpUrl, ModelWrapValidatorHandler, TypeAdapter, ValidationError, ValidationInfo, field_validator, model_validator
+from pydantic_core import InitErrorDetails
 from pydantic_extra_types.phone_numbers import PhoneNumberValidator
 import yaml
 import glob
@@ -63,6 +64,23 @@ class SkillTree(BaseModel):
         if not info.context.get("second_pass"):
             lint_fields(data)
         return data
+
+    @model_validator(mode="wrap")
+    @classmethod
+    def show_item_id(cls, data: dict, handler: ModelWrapValidatorHandler):
+        """Shows the id of an item within the printed traceback should validation of that item fail"""
+        try:
+            return handler(data)
+        except ValidationError as e:
+            items = data.get("items", [])
+            new_errors = []
+            for err in e.errors():
+                location = list(err["loc"])
+                if location[0] == "items":
+                    idx = location[1]
+                    location[1] = items[idx].get("id", idx)
+                new_errors.append(InitErrorDetails(type=err["type"], loc=location, input=err["input"], ctx=err.get("ctx", {})))
+            raise ValidationError.from_exception_data(title=e.title, line_errors=new_errors)
 
     @model_validator(mode="after")
     def resolve_section(self, info: ValidationInfo):
@@ -463,7 +481,7 @@ def get_cycling_requirements(requirements: list[str] | str | None) -> str | None
     All requirements reference a tree ID. If two trees require
     each other, then it is considered 'cycling' and a string
     of the invalid one (only the ones provided in the `
-    requirements` field) is returned. If no requirements cycle, 
+    requirements` field) is returned. If no requirements cycle,
     then None is returned.
 
     Args:
