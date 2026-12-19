@@ -224,7 +224,7 @@ class Item_Entry(BaseModel):
             exists = all_items.get(requirement, None)
             if exists is None:
                 raise ValueError("given requirement does not exist as an id")
-        cycling_requirements = validate_requirements(v)
+        cycling_requirements = get_cycling_requirements(v)
         if cycling_requirements is not None:
             raise ValueError(f"requirement '{cycling_requirements}' cannot have cycles")
         return v
@@ -457,19 +457,20 @@ def lint_fields(field: dict | list | str):
             lint_fields(value)
 
 
-def validate_requirements(requirements: list[str] | str | None) -> str | None:
+def get_cycling_requirements(requirements: list[str] | str | None) -> str | None:
     """Checks whether the provided requirements cycle.
 
     All requirements reference a tree ID. If two trees require
     each other, then it is considered 'cycling' and a string
-    of the offender (provided in the `requirements` field)
-    is returned. If no requirements cycle, then None is returned.
+    of the invalid one (only the ones provided in the `
+    requirements` field) is returned. If no requirements cycle, 
+    then None is returned.
 
     Args:
         requirements (list[str] | str | None): The fields to check
 
     Returns:
-        str | None: The offender or None if none is found
+        str | None: The cycling requirement or None if none is found
     """
 
     if requirements is None:
@@ -480,7 +481,7 @@ def validate_requirements(requirements: list[str] | str | None) -> str | None:
         required_item = all_items[requirement]
         item_requirement = required_item.get("requires", None)
         try:
-            if validate_requirements(item_requirement) is not None:
+            if get_cycling_requirements(item_requirement) is not None:
                 return requirement
         except RecursionError:
             return requirement
@@ -510,7 +511,10 @@ def validate_yaml():
         print("validation failed - fix the errors then try again")
         sys.exit(1)
 
-    # validation occurs twice because we need to know ids before we can resolve the requires field
+    # validation occurs twice because we need to know ids before we can resolve
+    # the requires field. the validator does not know ALL of the ids the first
+    # time it goes through the tree, which is why it has to be iterated through
+    # twice so it knows all valid ids to resolve requirements to
     print("resolving requirements...")
     for file in glob.glob('content/raptacon/trees/*.yml', recursive=True):
         entries = yaml.safe_load(open(file))
