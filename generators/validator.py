@@ -184,6 +184,7 @@ class Item_Entry(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
     name: str
+    safety: bool | None = None
     description: str | None = None
     section: str | None = None
     roles: list[str | Item_RoleConditional]
