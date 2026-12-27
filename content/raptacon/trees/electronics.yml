@@ -15,10 +15,10 @@ tree:
   kind: subteam
   requires: [base-choose-track]
   authored_by:
-    - {name: Stefan Sell}    # TODO github username
+    - {name: Stefan Sell, github: TODO}
     - {name: Chris Hirsch, github: ChrisHirsch}
   created_at: 2026-10-21
-  updated_at: 2026-11-14
+  updated_at: 2026-12-27
   description: >-
     Wire the robot so Programming can control every mechanism: power, CAN,
     sensors and pneumatics - built safely, neatly and to survive a match - then
@@ -57,6 +57,30 @@ items:
     renews: season
     visibility: public
 
+  - id: elec-battery-safety
+    tier: 1
+    branch: components
+    name: Battery 101
+    safety: true
+    description: >-
+      The robot battery: what it is, how to charge it, check it and label it - and how to carry, connect and store it safely.
+    roles: [student]
+    kind: check
+    requires: [elec-robot-tour]
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: electronics}, {role: subteam-mentor, tree: electronics}]}}
+    training:
+      - {type: doc, label: "WPILib: Robot battery basics", url: "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html"}
+    practical:
+      summary: Show a lead or mentor you can explain or do each of these.
+      steps:
+        - "Type: lead vs. lithium"
+        - Properties of the FRC lead-acid battery
+        - Charge and charger
+        - Battery check
+        - Labeling
+    renews: season
+    visibility: public
+
   - id: elec-electric-know-how
     tier: 1
     branch: know-how
@@ -76,8 +100,30 @@ items:
         - Signals
         - Fuses
         - Insulation
-        - Tools, including the multimeter: check a battery's voltage and find a broken wire with the continuity test
-        - ESD: ground yourself before touching boards
+        - "Tools, including the multimeter: check a battery's voltage and find a broken wire with the continuity test"
+        - "ESD: ground yourself before touching boards"
+    renews: permanent
+    visibility: public
+
+  - id: elec-safe-wiring
+    tier: 1
+    branch: know-how
+    name: Basic wiring knowledge
+    safety: true
+    description: >-
+      Choose the right wire for the job.
+    roles: [student]
+    kind: check
+    requires: [elec-electric-know-how]
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: electronics}, {role: subteam-mentor, tree: electronics}]}}
+    training:
+      - {type: doc, label: "WPILib: Wiring best practices", url: "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/wiring-best-practices.html"}
+    practical:
+      summary: Show a lead or mentor you can explain or do each of these.
+      steps:
+        - "Types of wire: power, signal, CAN"
+        - Wire gauges
+        - Wire colors
     renews: permanent
     visibility: public
 
@@ -137,35 +183,11 @@ items:
     practical:
       summary: Show a lead or mentor you can explain or do each of these.
       steps:
-        - Type A: the drive team camera
-        - Type B: AprilTags
+        - "Type A: the drive team camera"
+        - "Type B: AprilTags"
         - Type C
         - AI camera
     renews: permanent
-    visibility: public
-
-  - id: elec-battery-safety
-    tier: 2
-    branch: components
-    name: Battery 101
-    safety: true
-    description: >-
-      The robot battery: what it is, how to charge it, check it and label it - and how to carry, connect and store it safely.
-    roles: [student]
-    kind: check
-    requires: [elec-robot-tour]
-    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: electronics}, {role: subteam-mentor, tree: electronics}]}}
-    training:
-      - {type: doc, label: "WPILib: Robot battery basics", url: "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html"}
-    practical:
-      summary: Show a lead or mentor you can explain or do each of these.
-      steps:
-        - Type: lead vs. lithium
-        - Properties of the FRC lead-acid battery
-        - Charge and charger
-        - Battery check
-        - Labeling
-    renews: season
     visibility: public
 
   - id: elec-controllers-overview
@@ -190,27 +212,28 @@ items:
     renews: permanent
     visibility: public
 
-  - id: elec-safe-wiring
+  - id: elec-battery-testing
     tier: 2
-    branch: know-how
-    name: Basic wiring knowledge
+    branch: components
+    name: Battery healthcare
     safety: true
     description: >-
-      Choose the right wire for the job.
+      Keep every battery match-ready: read discharge curves, test with the battery analyzer, log results and age, and retire weak batteries before they cost a match.
     roles: [student]
     kind: check
-    requires: [elec-electric-know-how]
-    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: electronics}, {role: subteam-mentor, tree: electronics}]}}
+    requires: [elec-battery-safety]
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: electronics}, {role: lead-mentor}]}}
     training:
-      - {type: doc, label: "WPILib: Wiring best practices", url: "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/wiring-best-practices.html"}
+      - {type: doc, label: "WPILib: Robot battery basics", url: "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html"}
     practical:
       summary: Show a lead or mentor you can explain or do each of these.
       steps:
-        - Types of wire: power, signal, CAN
-        - Wire gauges
-        - Wire colors
-    renews: permanent
+        - Discharge curve (lead batteries, C-rating)
+        - Test capacity and internal resistance with the battery analyzer
+        - Log each battery's results and age
+    renews: season
     visibility: public
+    notes: Nathan Beasley had an idea for NFC tags on batteries to log them automatically - fold it in when it exists.
 
   - id: elec-connectors-overview
     tier: 2
@@ -272,9 +295,9 @@ items:
       summary: Solder in front of a lead or mentor, then set the iron back in its stand and turn it off.
       steps:
         - Principles of soldering
-        - Samples: good and bad joints
-        - Practice 1: wire on connector
-        - Practice 2: wire on wire
+        - "Samples: good and bad joints"
+        - "Practice 1: wire on connector"
+        - "Practice 2: wire on wire"
     renews: permanent
     visibility: public
 
@@ -335,7 +358,7 @@ items:
     practical:
       summary: Show a lead or mentor you can explain or do each of these.
       steps:
-        - Switches: normally open / normally closed
+        - "Switches: normally open / normally closed"
         - Voltage-based sensors and switches
         - Current-based sensors and switches
         - Digital sensors and switches
@@ -356,29 +379,6 @@ items:
     notes: TODO(Stefan) contents.
     renews: permanent
     visibility: public
-
-  - id: elec-battery-testing
-    tier: 3
-    branch: components
-    name: Battery healthcare
-    safety: true
-    description: >-
-      Keep every battery match-ready: read discharge curves, test with the battery analyzer, log results and age, and retire weak batteries before they cost a match.
-    roles: [student]
-    kind: check
-    requires: [elec-battery-safety]
-    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: electronics}, {role: lead-mentor}]}}
-    training:
-      - {type: doc, label: "WPILib: Robot battery basics", url: "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html"}
-    practical:
-      summary: Show a lead or mentor you can explain or do each of these.
-      steps:
-        - Discharge curve (lead batteries, C-rating)
-        - Test capacity and internal resistance with the battery analyzer
-        - Log each battery's results and age
-    renews: season
-    visibility: public
-    notes: Nathan Beasley had an idea for NFC tags on batteries to log them automatically - fold it in when it exists.
 
   - id: elec-circuit-101
     tier: 3
@@ -430,7 +430,7 @@ items:
       steps:
         - Principles of advanced soldering
         - Desoldering
-        - Samples: terminals and PCBs
+        - "Samples: terminals and PCBs"
         - Practice 3
         - Practice 4
     renews: permanent
