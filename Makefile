@@ -3,7 +3,11 @@ PYTHON := pipenv run python
 
 TREE ?= manufacturing
 
-.PHONY: techmap checklist overview slide validate lint site ci clean
+.PHONY: install techmap checklist overview slide validate lint site ci clean
+
+# Install the locked Python dependencies; rerun after Pipfile.lock changes.
+install:
+	pipenv sync
 
 techmap:
 	$(PYTHON) generators/techmap.py
