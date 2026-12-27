@@ -34,6 +34,7 @@ sections:
 items:
   - id: tool-hand-tools
     name: Hand Tools
+    safety: true
     description: >-
       The everyday shop hand tools - what each is for, using it safely, and
       putting it back: tape measure and steel rule, combination square, digital
@@ -67,6 +68,7 @@ items:
 
   - id: tool-drill-driver
     name: Drills & Drivers
+    safety: true
     description: >-
       Cordless drill and impact driver: when to use which, picking and seating
       bits, clutch/torque and speed settings, pilot holes, clamping the work
@@ -98,6 +100,7 @@ items:
 
   - id: tool-sander
     name: Belt and disc sander
+    safety: true
     description: >-
       Shaping and deburring on the belt/disc sander. Keep aluminum and wood sanding separate and empty the dust collector.
     section: power
@@ -126,6 +129,7 @@ items:
 
   - id: tool-jigsaw
     name: Jigsaw
+    safety: true
     description: >-
       Curved and straight cuts in sheet material with a jigsaw.
     section: power
@@ -154,6 +158,7 @@ items:
 
   - id: tool-dremel
     name: Rotary tool (Dremel)
+    safety: true
     description: >-
       Grinding, cutting and cleanup with a rotary tool. Cut-off wheels can shatter - glasses always, and stand out of line with the wheel.
     section: power
@@ -181,6 +186,7 @@ items:
 
   - id: tool-band-saw
     name: Band saw
+    safety: true
     description: >-
       Straight and curved cuts on the vertical band saw.
     section: machines
@@ -211,6 +217,7 @@ items:
 
   - id: tool-drill-press
     name: Drill press
+    safety: true
     description: >-
       Accurate holes on the drill press.
     section: machines
@@ -240,6 +247,7 @@ items:
 
   - id: tool-chop-saw
     name: Chop / miter saw
+    safety: true
     description: >-
       Cutting tube and bar stock to length on the chop or miter saw. Hearing protection on.
     section: machines
@@ -269,6 +277,7 @@ items:
 
   - id: tool-lathe
     name: Lathe
+    safety: true
     description: >-
       Turning round parts - spacers, shafts, bushings - on the lathe.
     section: machines
@@ -298,6 +307,7 @@ items:
 
   - id: tool-mill
     name: Milling machine
+    safety: true
     description: >-
       Pockets, slots and precise holes on the milling machine.
     section: machines
@@ -327,6 +337,7 @@ items:
 
   - id: tool-cnc-router
     name: CNC router
+    safety: true
     description: >-
       Running a job on the team's CNC router. Hearing protection on, dust collection running, and you stay with the machine for the whole job.
     section: machines

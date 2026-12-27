@@ -151,6 +151,7 @@ items:
   - id: prog-cone-drill-1-2
     tier: 1
     name: Cone drill 1-2
+    safety: true
     description: >-
       Drive one side of a robot (motor groups, an Xbox controller, reading a
       joystick axis), then organize it into a drivetrain subsystem with tank drive.

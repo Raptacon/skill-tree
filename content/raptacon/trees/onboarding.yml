@@ -22,6 +22,8 @@
 #   visibility  public | team | mentors | self
 #   requires    [item-id, {hours: N}, ...]
 #   required    default true; false = recommended, not blocking
+#   safety      true = a safety item: besides whoever `verify.by` names, any mentor,
+#               the safety captain and the lead mentor can revoke it on the spot
 #   status      active (default) | draft = not live, shown greyed for review
 #   training    [{type: video|doc|form|link|session|repo, label, url?, roles?}] -
 #               how to learn it (`session` = hands-on with a mentor); roles limits
@@ -272,6 +274,7 @@ items:
 
   - id: onb-internet-safety
     name: Internet safety
+    safety: true
     description: >-
       The internet is forever: what you post now, future colleges, employers -
       and one day your own kids - can find. Post like a professional. Never share
@@ -293,6 +296,7 @@ items:
 
   - id: onb-safety-test
     name: Safety test passed
+    safety: true
     description: Students and mentors take the same test.
     section: safety
     roles: [student, mentor]
@@ -309,6 +313,7 @@ items:
 
   - id: onb-shop-orientation
     name: Shop safety orientation
+    safety: true
     description: >-
       Walkthrough with a mentor: PPE, e-stops, fire extinguisher, first aid, hair and
       loose clothing, shop rules.
@@ -324,6 +329,7 @@ items:
 
   - id: onb-safety-glasses
     name: Your safety glasses
+    safety: true
     description: >-
       The team gives you one pair of safety glasses. Label them clearly with your
       name and keep them in the safety glasses pocket. Grab them from the pocket at

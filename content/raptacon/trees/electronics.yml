@@ -148,6 +148,7 @@ items:
     tier: 2
     branch: components
     name: Battery 101
+    safety: true
     description: >-
       The robot battery: what it is, how to charge it, check it and label it - and how to carry, connect and store it safely.
     roles: [student]
@@ -193,6 +194,7 @@ items:
     tier: 2
     branch: know-how
     name: Basic wiring knowledge
+    safety: true
     description: >-
       Choose the right wire for the job.
     roles: [student]
@@ -257,6 +259,7 @@ items:
     tier: 2
     branch: know-how
     name: Basic soldering
+    safety: true
     description: >-
       Solder safely and well: tin, join and heat-shrink.
     roles: [student]
@@ -358,6 +361,7 @@ items:
     tier: 3
     branch: components
     name: Battery healthcare
+    safety: true
     description: >-
       Keep every battery match-ready: read discharge curves, test with the battery analyzer, log results and age, and retire weak batteries before they cost a match.
     roles: [student]
@@ -412,6 +416,7 @@ items:
     tier: 3
     branch: know-how
     name: Advanced soldering
+    safety: true
     description: >-
       Desolder and rework without lifting pads; solder terminals and boards.
     roles: [student]
@@ -449,6 +454,7 @@ items:
     tier: 4
     branch: components
     name: Pneumatics
+    safety: true
     roles: [student]
     kind: check
     requires: [elec-sensors-deep-dive]
@@ -581,6 +587,7 @@ items:
 
   - id: elec-pneumatics-control
     name: Pneumatics control
+    safety: true
     description: >-
       Wire the compressor, Pneumatic Hub, solenoid valves and pressure
       switch/sensor. Pairs with Manufacturing's "Pneumatics plumbing and

@@ -91,6 +91,7 @@ items:
     tier: 1
     track: Drive
     name: Drive team gate
+    safety: true
     description: >-
       Pass the drive team gate quiz - the rules every season shares, field
       safety, cards and how our drive team works. Together with last season's
@@ -153,6 +154,7 @@ items:
     tier: 2
     track: Drive
     name: Robot cone course
+    safety: true
     description: >-
       Drive the robot through the cone course three times with a drive coach or
       mentor watching. Your best time is recorded - this makes you eligible to
