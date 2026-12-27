@@ -221,37 +221,9 @@ items:
     training:
       - {type: link, label: FIRST training catalog, url: "https://training.firstinspires.org/catalog"}
 
-  # ---------------------------------------------------------------- district
-  - id: onb-ccsd-volunteer-forms
-    name: CCSD volunteer forms
-    section: district
-    roles:
-      - {role: mentor, when: ccsd-volunteer}
-      - {role: volunteer, when: ccsd-volunteer}
-      - {role: parent, when: ccsd-volunteer}
-      - {role: board, when: ccsd-volunteer}
-    kind: external
-    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
-    renews: season
-    visibility: mentors
-
-  - id: onb-ccsd-fingerprinting
-    name: CCSD fingerprinting
-    description: Becomes available after 150 volunteer hours.
-    section: district
-    roles:
-      - {role: mentor, when: ccsd-volunteer}
-      - {role: volunteer, when: ccsd-volunteer}
-      - {role: parent, when: ccsd-volunteer}
-    kind: external
-    requires: [onb-ccsd-volunteer-forms, {hours: 150}]
-    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
-    renews: permanent       # TODO confirm with CCSD
-    visibility: mentors
-
   - id: onb-background-check
     name: FIRST mentor background check
-    section: district
+    section: first
     roles: [mentor]
     kind: check
     verify: {method: auto, source: {tab: MentorsVolunteers_Active, where: "Background Check Status = Completed"}}
@@ -259,6 +231,96 @@ items:
       Chaperoning parents and volunteers register with the district instead (the
       onb-ccsd-* items).
     renews: season          # TODO confirm policy; FIRST rescreens every four years
+    visibility: mentors
+
+  # ---------------------------------------------------------------- district
+  # Registering with the district is by invitation: after a season or more with the
+  # team, a lead mentor (or the board) asks an adult to apply and adds a
+  # ccsd-applicant Roles row. When the district accepts them, the lead mentor signs
+  # off onb-ccsd-volunteer and a ccsd-volunteer row replaces the applicant row
+  # (remove it, so the application items drop off). Everyone sees only the
+  # onb-ccsd-volunteer summary; the steps are `by_invitation` (roles.yml), so they
+  # show only to holders, in the members portal.
+  - id: onb-ccsd-volunteer-forms
+    name: CCSD volunteer application
+    description: >-
+      By invitation: once you've been with the team a season or more, a lead mentor
+      or the board may ask you to register as a school district volunteer. Start
+      by filling in the CCSD volunteer forms.
+    section: district
+    roles:
+      - {role: mentor, when: ccsd-applicant}
+      - {role: volunteer, when: ccsd-applicant}
+      - {role: parent, when: ccsd-applicant}
+      - {role: board, when: ccsd-applicant}
+    kind: external
+    requires: [{hours: 250}]   # a guide for whoever invites; prerequisites warn, not block
+    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    renews: permanent
+    visibility: mentors
+
+  - id: onb-ccsd-fingerprinting
+    name: CCSD fingerprinting
+    section: district
+    roles:
+      - {role: mentor, when: ccsd-applicant}
+      - {role: volunteer, when: ccsd-applicant}
+      - {role: parent, when: ccsd-applicant}
+      - {role: board, when: ccsd-applicant}
+    kind: external
+    requires: [onb-ccsd-volunteer-forms]
+    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    renews: permanent       # TODO confirm with CCSD
+    visibility: mentors
+
+  - id: onb-ccsd-volunteer
+    name: CCSD school volunteer (by invitation)
+    description: >-
+      Once you've been with the team a season or more (around 250 hours), a lead
+      mentor or the board may invite you to register as a school district
+      volunteer. The district has its own application and approval; after that
+      come a volunteer badge and the district's training each fall. If you're
+      invited, the steps show up on your list in the members portal.
+    section: district
+    roles: [mentor, volunteer, board, {role: parent, when: ccsd-applicant}]
+    kind: external
+    required: false
+    verify: {method: signoff, by: {role: lead-mentor}}   # when the district accepts
+    renews: permanent
+    visibility: team
+    notes: TODO the district's other application steps (Chris doesn't have the full list yet).
+
+  - id: onb-ccsd-badge
+    name: CCSD volunteer badge
+    description: Get your district volunteer badge once you're accepted.
+    section: district
+    roles:
+      - {role: mentor, when: ccsd-volunteer}
+      - {role: volunteer, when: ccsd-volunteer}
+      - {role: parent, when: ccsd-volunteer}
+      - {role: board, when: ccsd-volunteer}
+    kind: external
+    requires: [onb-ccsd-volunteer]
+    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    renews: permanent       # TODO confirm whether badges expire
+    visibility: mentors
+
+  - id: onb-ccsd-annual-training
+    name: CCSD annual volunteer training
+    description: >-
+      The district's own training, required every school year after you're
+      onboarded. CCSD emails your CCSD account when it's assigned; it's due in the
+      early fall when school starts.
+    section: district
+    roles:
+      - {role: mentor, when: ccsd-volunteer}
+      - {role: volunteer, when: ccsd-volunteer}
+      - {role: parent, when: ccsd-volunteer}
+      - {role: board, when: ccsd-volunteer}
+    kind: external
+    requires: [onb-ccsd-volunteer]
+    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    renews: season
     visibility: mentors
 
   # ---------------------------------------------------------------- safety
