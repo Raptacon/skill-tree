@@ -58,6 +58,7 @@ Mentors and students are encouraged to add and improve skills.
   description: What it is and what "done" looks like.
   section: hand-power              # one of the tree's `sections` - or `tier: 1..4` in tiered trees
   supervision: mentor              # optional: a mentor must always be present (big machines)
+  safety: true                     # optional: any mentor or the safety captain can revoke it
   roles: [student, mentor]         # who it applies to; {role: parent, when: chaperone} for conditional
   kind: check                      # check | count | hours | score | signature | external | timed
   requires: [onb-safety-test]      # items (any tree) or {hours: N} that must come first

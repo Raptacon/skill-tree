@@ -34,6 +34,7 @@ items:
   - {ref: onb-shop-orientation, section: shop}
   - id: base-first-aid
     name: First aid basics
+    safety: true
     description: >-
       Know what to do when someone gets hurt in the shop: where the first aid
       kit, eyewash station, AED and fire extinguisher are; how to handle a
