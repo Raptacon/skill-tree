@@ -1,0 +1,11 @@
+# The trees and roles.yml decide who may sign off what in the members portal
+# (through catalog.json), so changes to them, to what builds the catalog and to
+# CI need the lead mentor's review.
+/content/raptacon/trees/    @ChrisHirsch
+/content/raptacon/roles.yml @ChrisHirsch
+/generators/catalog.py      @ChrisHirsch
+/generators/common.py       @ChrisHirsch
+/.github/                   @ChrisHirsch
+/Makefile                   @ChrisHirsch
+/Pipfile                    @ChrisHirsch
+/Pipfile.lock               @ChrisHirsch
