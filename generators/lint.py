@@ -4,6 +4,11 @@ public, so people data belongs in the team roster (Google Sheets), never here.
 
 Flags emails, phone numbers and 8-digit numbers (school IDs). People in YAML are
 `{name, github}` only (docs/adr/0004).
+
+Also fails on sign-off rules the members portal would refuse: a `signoff` item
+or part with no `by`, or a `by` naming anyone but a mentor, the board or a
+sign-off role from roles.yml (never a student, parent, volunteer or condition).
+An item signed off part by part needs a `by` on each part.
 """
 
 import os
@@ -32,7 +37,51 @@ def lint_file(path):
     return problems
 
 
+SIGNER_MEMBER_ROLES = {"mentor", "board"}
+
+
+def by_roles(by):
+    """Every role a `verify.by` rule names, through any_of / all_of."""
+    if isinstance(by, list):
+        return [r for b in by for r in by_roles(b)]
+    if not isinstance(by, dict):
+        return [str(by)]
+    roles = [by["role"]] if "role" in by else []
+    for key in ("any_of", "all_of"):
+        roles += by_roles(by.get(key, []))
+    return roles
+
+
+def lint_signers():
+    """Sign-off rules that name no signer, or a signer the portal refuses."""
+    allowed = SIGNER_MEMBER_ROLES | {r["id"] for r in common.load_roles()["signoff_roles"]}
+    problems = []
+    for tree_id, doc in common.load_v2_trees().items():
+        for item in doc["items"]:
+            verify = item.get("verify") or {}
+            if "ref" in item or verify.get("method") != "signoff":
+                continue
+            parts = item.get("parts", [])
+            # an item signed off part by part needs a `by` on every part instead
+            rules = [(f" part {p['id']}", p.get("by")) for p in parts]
+            if not parts or "by" in verify:
+                rules.insert(0, ("", verify.get("by")))
+            for where, by in rules:
+                if by is None:
+                    problems.append(f"{tree_id}: {item['id']}{where}: signoff with no `by` - nobody can sign it off")
+                    continue
+                for role in by_roles(by):
+                    if role not in allowed:
+                        problems.append(f"{tree_id}: {item['id']}{where}: '{role}' can't sign off - use mentor, board or a signoff role")
+    return problems
+
+
 def main():
+    signers = lint_signers()
+    for p in signers:
+        print(p)
+    if signers:
+        sys.exit(f"{len(signers)} sign-off rule problem(s)")
     problems = []
     for dirpath, _, files in os.walk(common.DATA):
         for name in sorted(files):
