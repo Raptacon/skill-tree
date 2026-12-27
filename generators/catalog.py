@@ -14,7 +14,7 @@ import common
 
 ITEM_FIELDS = ["name", "description", "kind", "target", "runs", "pass_score", "actor", "verify", "parts",
                "requires", "required", "renews", "visibility", "supervision", "status", "tier", "section", "track",
-               "side_quest", "branch"]
+               "side_quest", "branch", "safety"]
 
 
 def commit():

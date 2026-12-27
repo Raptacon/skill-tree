@@ -168,6 +168,7 @@ items:
   - id: mfg-pneumatics-plumbing
     tier: 2
     name: Pneumatics plumbing and mounting
+    safety: true
     description: >-
       Mount cylinders, tanks and the regulator, run tubing with push-to-connect
       fittings, and leak-check the system. Pairs with Electronics' "Pneumatics
@@ -253,6 +254,7 @@ items:
   - id: mfg-unsupervised
     tier: 3
     name: Working unsupervised
+    safety: true
     description: >-
       Carry out your certified skills without direct supervision (mentor-supervised
       machines still need a mentor present).
@@ -291,6 +293,7 @@ items:
   - id: mfg-runs-shop
     tier: 4
     name: Runs the shop
+    safety: true
     description: Plan the build schedule, keep shop standards and safety, and keep stock and tools ready.
     roles: [student]
     kind: check
