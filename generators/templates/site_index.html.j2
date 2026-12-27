@@ -16,6 +16,8 @@
   a.card .desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
   a.signoff { display: flex; gap: 16px; align-items: center; margin: 12px 0; padding: 14px 18px; border-radius: 12px; border: 3px solid var(--ok); background: var(--ok-bg); color: var(--fg-strong); text-decoration: none; }
   a.signoff img { width: 120px; height: 120px; flex: none; }
+  p.formalt { margin: -4px 0 12px; font-size: 13px; color: var(--text2); }
+  p.formalt a { color: var(--link); }
   a.signoff .name { font-size: 20px; font-weight: 800; color: var(--ok); }
   a.signoff .desc { font-size: 15px; color: var(--text2); margin-top: 4px; }
   a.hero { display: block; margin: 18px 0 6px; padding: 18px 20px; border-radius: 12px; background: var(--block); color: var(--on-block); text-decoration: none; }
@@ -50,10 +52,11 @@
 
   {% if signoff_url %}
   <a class="signoff" href="{{ signoff_url }}">
-    <img src="{{ signoff_qr }}" alt="QR code to the sign-off form">
+    <img src="{{ signoff_qr }}" alt="QR code to the sign-off page">
     <div><div class="name">&#9989; Leads &amp; mentors: sign off a skill</div>
-    <div class="desc">Watched someone pass a skill's test? Scan or click to record it - on your phone, in about 15 seconds. Use the email or School ID you check in with.</div></div>
+    <div class="desc">Watched someone pass a skill's test? Scan or click to record it in the members portal - sign in, pick the skill and the person.</div></div>
   </a>
+  {% if form_url %}<p class="formalt">Or use the <a href="{{ form_url }}">sign-off form</a> - with the email or School ID you check in with.</p>{% endif %}
   {% endif %}
 
   <div class="cards side">

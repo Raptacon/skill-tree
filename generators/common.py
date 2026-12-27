@@ -96,7 +96,23 @@ def quiz_pages():
 
 
 def signoff_link(item, trees, team):
-    """Pre-filled sign-off form URL for an item recorded by a person, or None.
+    """Where a lead or mentor signs off an item: the members portal's sign-off
+    screen with the skill chosen (<portal_url>#signoff-<id>), or the Google Form
+    when there's no portal. None for items nobody signs off."""
+    form = form_link(item, trees, team)
+    url = team.get("portal_url")
+    return f"{url}#signoff-{item['id']}" if form and url else form
+
+
+def signoff_page(team):
+    """The general sign-off page: the portal's sign-off screen, else the form."""
+    url = team.get("portal_url")
+    return f"{url}signoff/" if url else team.get("signoff_form_url")
+
+
+def form_link(item, trees, team):
+    """Pre-filled Google Form URL for signing off an item, or None. The form
+    stays open alongside the portal (onboarding ADR 0008).
     The form lists only `verify.method: signoff` items that aren't hidden or
     draft, labelled "<home tree name>: <item name> (<item id>)"."""
     url, field = team.get("signoff_form_url"), team.get("signoff_skill_field")
