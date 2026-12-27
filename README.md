@@ -99,8 +99,8 @@ Mentors and students are encouraged to add and improve skills.
 
 ```bash
 git submodule update --init               # brand-kit (logo); or clone with --recurse-submodules
-pipenv install
-make ci                                   # validate YAML, lint for personal data, build site/ (incl. catalog.json)
+make install                              # Python dependencies from Pipfile.lock; rerun when it changes
+make ci                                   # validate the trees, lint (personal data, sign-off rules), build site/ (incl. catalog.json)
 make overview TREE=programming            # a tree's main page: tiers as rows, skills as cards
 make checklist TREE=onboarding            # per-role checklists + index into tmp/
 make checklist TREE=onboarding ROLES=parent,mentor   # one page for someone with both roles
