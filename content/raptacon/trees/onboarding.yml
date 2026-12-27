@@ -53,7 +53,7 @@ tree:
   authored_by:
     - {name: Chris Hirsch, github: ChrisHirsch}
   created_at: 2026-10-13
-  updated_at: 2026-10-20
+  updated_at: 2026-12-27
   badge:
     name: Rookie
     description: Signed up, paid, handbook signed, safety done - you're on the team.
@@ -176,10 +176,11 @@ items:
   - id: onb-first-consent
     name: FIRST Consent & Release form signed
     description: >-
-      Required by FIRST every season. A parent/guardian signs it for the student in
-      the FIRST Dashboard - students, remind your parent; parents, this one's yours.
+      Required by FIRST every season, in the FIRST Dashboard. A parent/guardian signs
+      it for the student - students, remind your parent; parents, this one's yours.
+      Mentors sign their own.
     section: first
-    roles: [student, parent]
+    roles: [student, parent, mentor]
     actor: parent
     kind: external
     requires: [onb-first-dashboard]
@@ -188,29 +189,37 @@ items:
     visibility: team
 
   - id: onb-first-ypp
-    name: FIRST Youth Protection screening
-    description: FIRST's Youth Protection Program screening for adults working with students.
+    name: FIRST Youth Protection (YPP) clearance
+    description: >-
+      FIRST's Youth Protection Program clearance, required for every mentor: agree to
+      the Youth Protection Policy, complete the annual Youth Protection Training and
+      complete screening, all in the FIRST Dashboard.
     section: first
     roles: [mentor]
     kind: external
     requires: [onb-first-dashboard]
     verify: {method: signoff, claim: true, by: {role: lead-mentor}}
-    renews: season          # TODO confirm FIRST's screening validity period
+    renews: season          # the Youth Protection Training is annual
     visibility: mentors
-    notes: >-
-      FIRST requires it for Lead Mentor 1/2 (condition first-lead-mentor). TODO decide
-      whether Raptacon requires it for all mentors - drafted as all mentors.
+    training:
+      - {type: link, label: FIRST Dashboard, url: "https://my.firstinspires.org/"}
+    notes: FRC Mentor Guide (rev. July 2026) - all mentors and lead coaches need YPP clearance.
 
   - id: onb-first-mentor-training
-    name: FIRST mentor training
+    name: FIRST Mentor Ready training path
+    description: >-
+      FIRST's four introductory trainings for mentors - Welcome to FIRST, Youth
+      Protection Training, Data Privacy for Mentors and Role of a Mentor - on the
+      FIRST training site. Once you have the Mentor Ready badge, you keep it.
     section: first
     roles: [mentor]
     kind: external
+    requires: [onb-first-dashboard]
     verify: {method: signoff, claim: true, by: {role: lead-mentor}}
-    renews: season
+    renews: permanent
     visibility: team
-    status: draft
-    notes: TODO which FIRST trainings exactly.
+    training:
+      - {type: link, label: FIRST training catalog, url: "https://training.firstinspires.org/catalog"}
 
   # ---------------------------------------------------------------- district
   - id: onb-ccsd-volunteer-forms
@@ -241,19 +250,15 @@ items:
     visibility: mentors
 
   - id: onb-background-check
-    name: Background check complete
+    name: FIRST mentor background check
     section: district
-    roles:
-      - mentor
-      - {role: parent, when: chaperone}
-      - {role: volunteer, when: chaperone}
+    roles: [mentor]
     kind: check
     verify: {method: auto, source: {tab: MentorsVolunteers_Active, where: "Background Check Status = Completed"}}
     notes: >-
-      TODO parents/volunteers who chaperone - background check status belongs in the
-      roster but isn't designed yet (Parents_Active has no such column). Needs a
-      raptacon-onboarding-system change.
-    renews: season          # TODO confirm policy; may be the same thing as CCSD forms
+      Chaperoning parents and volunteers register with the district instead (the
+      onb-ccsd-* items).
+    renews: season          # TODO confirm policy; FIRST rescreens every four years
     visibility: mentors
 
   # ---------------------------------------------------------------- safety

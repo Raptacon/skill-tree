@@ -112,7 +112,7 @@ def build_item(item, roles, conditions, ctx):
     actor = item.get("actor")
     tagged = {r for r, _ in common.item_roles(item)}
     actor_note = None
-    if actor and actor not in roles:
+    if actor and actor not in roles and "student" in roles:   # adults do their own
         actor_note = f"Your {ctx['member_roles'][actor]['name'].lower()} does this one"
     elif actor and actor in roles and not (tagged & set(roles) - {actor}) and tagged - {actor}:
         actor_note = "You do this one for your student"
