@@ -61,6 +61,7 @@
   .mark.shared { background: var(--link-bg); color: var(--link); }
   .mark.track { background: var(--green); color: var(--on-green); }
   .mark.core { background: var(--block); color: var(--on-block); }
+  .mark.safety { background: var(--danger-bg); color: var(--danger); }
   .mark.sup-mark { background: var(--danger-strong); color: #fff; text-transform: uppercase; }
   details.card .body { padding: 0 12px 12px; font-size: 15px; line-height: 1.45; color: var(--text2); }
   details.card .body a { color: var(--link); font-weight: 700; text-decoration: none; }
@@ -132,7 +133,8 @@
       {% for c in r.cards %}
       <details class="card{% if c.draft %} draft{% endif %}">
         <summary>{{ c.name }}
-          {% if c.test or c.timed or c.parts or c.renews or c.shared or c.track or c.mentor_only or c.core %}<span class="marks">
+          {% if c.test or c.timed or c.parts or c.renews or c.shared or c.track or c.mentor_only or c.core or c.safety %}<span class="marks">
+            {% if c.safety %}<span class="mark safety">&#9888; safety</span>{% endif %}
             {% if c.core %}<span class="mark core">core knowledge</span>{% endif %}
             {% if c.mentor_only %}<span class="mark sup-mark">mentor supervision</span>{% endif %}
             {% if c.track %}<span class="mark track">{{ c.track }}</span>{% endif %}

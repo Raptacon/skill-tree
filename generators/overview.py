@@ -61,6 +61,7 @@ def v2_card(item, tree_id, home, ctx):
         "track": item.get("track"),
         "parts": len(item.get("parts", [])),
         "mentor_only": item.get("supervision") == "mentor",
+        "safety": bool(item.get("safety")),
         "core": item["id"] in ctx["core_ids"] and tree_id != "core-knowledge",
         "renews": renew_label(item.get("renews")),
         "shared": ctx["tree_names"].get(origin) if origin and origin != tree_id else None,
