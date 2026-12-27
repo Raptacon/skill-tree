@@ -53,10 +53,19 @@ def own_items(trees):
     return {i["id"]: i for d in trees.values() for i in d["items"] if "ref" not in i}
 
 
+def invitation_only(item, gated):
+    """True when every role entry is gated by one of the `gated` conditions."""
+    roles = item_roles(item)
+    return bool(roles) and all(when in gated for _, when in roles)
+
+
 def resolve_items(tree_doc, items_by_id, include_hidden=False):
     """A tree's items with `{ref: id, section?, tier?}` entries replaced by the
     referenced item (placement overridable), so shared items are defined once
-    (docs/adr/0003)."""
+    (docs/adr/0003). Unless `include_hidden`, leaves out `status: hidden` items
+    and items only for a `by_invitation` condition (roles.yml): those show only
+    to the people who hold it, in the members portal."""
+    gated = {c["id"] for c in load_roles().get("conditions", []) if c.get("by_invitation")}
     resolved = []
     for item in tree_doc["items"]:
         if "ref" in item:
@@ -64,7 +73,7 @@ def resolve_items(tree_doc, items_by_id, include_hidden=False):
             if target is None:
                 raise SystemExit(f"{tree_doc['tree']['id']}: ref to unknown item '{item['ref']}'")
             item = {**target, **{k: v for k, v in item.items() if k in ("section", "tier")}}
-        if include_hidden or item.get("status") != "hidden":
+        if include_hidden or (item.get("status") != "hidden" and not invitation_only(item, gated)):
             resolved.append(item)
     return resolved
 

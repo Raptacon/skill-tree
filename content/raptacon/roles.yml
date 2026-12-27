@@ -56,10 +56,16 @@ conditions:
     name: Attending a trip/event
     applies_to: [student, parent, mentor, volunteer]
     source: {tab: Travel_Paperwork}
+  - id: ccsd-applicant
+    by_invitation: true   # its items stay off the public pages; the portal shows them to holders
+    name: Applying to be a CCSD school volunteer
+    applies_to: [parent, mentor, volunteer, board]
+    source: {tab: Roles, role: ccsd-applicant}   # a lead mentor or the board adds it when they invite someone
   - id: ccsd-volunteer
+    by_invitation: true   # its items stay off the public pages; the portal shows them to holders
     name: Registered as a CCSD school volunteer
     applies_to: [parent, mentor, volunteer, board]
-    source: TODO
+    source: {tab: Roles, role: ccsd-volunteer}   # added once the district accepts; replaces ccsd-applicant; re-entered each season
   - id: first-lead-mentor
     name: FIRST Lead Mentor 1 or 2 for the team
     applies_to: [mentor]
