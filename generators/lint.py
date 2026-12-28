@@ -38,6 +38,10 @@ def lint_file(path):
 
 
 SIGNER_MEMBER_ROLES = {"mentor", "board"}
+MENTOR_SIGNERS = {"mentor", "lead-mentor", "subteam-mentor", "safety-officer"}
+# signers who own items no mentor needs to sign: board business and the food sign-up
+NON_MENTOR_OWNERS = {"board", "board-president", "board-president-elect", "board-treasurer", "board-secretary",
+                     "board-at-large", "food-coordinator"}
 
 
 def by_roles(by):
@@ -70,9 +74,14 @@ def lint_signers():
                 if by is None:
                     problems.append(f"{tree_id}: {item['id']}{where}: signoff with no `by` - nobody can sign it off")
                     continue
-                for role in by_roles(by):
+                roles = set(by_roles(by))
+                for role in sorted(roles):
                     if role not in allowed:
                         problems.append(f"{tree_id}: {item['id']}{where}: '{role}' can't sign off - use mentor, board or a signoff role")
+                if not roles & MENTOR_SIGNERS and not roles <= NON_MENTOR_OWNERS:
+                    problems.append(f"{tree_id}: {item['id']}{where}: no mentor can sign it off - add the subteam mentor")
+                elif "subteam-lead" in roles and not roles & {"mentor", "subteam-mentor"}:
+                    problems.append(f"{tree_id}: {item['id']}{where}: a subteam lead can sign it but no subteam mentor can")
     return problems
 
 

@@ -75,7 +75,7 @@ items:
     requires: [onb-github]
     verify:
       method: signoff
-      by: {any_of: [{role: subteam-lead}, {role: lead-mentor}]}
+      by: {any_of: [{role: subteam-lead}, {role: subteam-mentor}, {role: lead-mentor}]}
     training:
       - {type: video, label: "What is version control? (Git Basics #1, 6 min)", url: "https://git-scm.com/video/what-is-version-control"}
       - {type: link, label: "Bibbidi-Bobbidi-Bash: Git, Beginner track", url: "https://skills.raptacon.com/bash/#git/beginner"}
@@ -175,6 +175,6 @@ items:
     roles: [student, mentor]
     kind: check
     status: hidden
-    verify: {method: signoff, by: {any_of: [{role: subteam-lead}, {role: lead-mentor}]}}
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead}, {role: subteam-mentor}, {role: lead-mentor}]}}
     renews: permanent
     visibility: public
