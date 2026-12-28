@@ -1,6 +1,6 @@
 # Baseline - what every Rookie (student or mentor) finishes before joining a
 # subteam: the shop tools, git and the team board, how the team works, the robot
-# and the game, then shadowing every subteam and choosing a track. Finished
+# and the game, then choosing a track (shadowing every subteam first is optional). Finished
 # alongside mock build season. Fields as documented in onboarding.yml.
 
 tree:
@@ -13,7 +13,7 @@ tree:
   updated_at: 2026-11-02
   badge:
     name: Raptor
-    description: Tools, git, the team and every subteam - you're ready for a subteam tree.
+    description: Tools, git, the team and your track - you're ready for a subteam tree.
   next:
     tree: core-knowledge
     text: >-
@@ -21,7 +21,7 @@ tree:
       everyone, before you specialize.
   description: >-
     Your first real skills: shop safety and first aid, the shop tools, git and our board, how the team works,
-    the robot and the game - then shadow every subteam and choose your track.
+    the robot and the game - then choose your track.
     Mentors do it too, so you know exactly what students go through.
 
 sections:
@@ -138,9 +138,12 @@ items:
     name: Shadow every subteam
     description: >-
       Spend a meeting with each of the six subteams and do real work with them.
-      That subteam's lead or mentor marks you off.
+      That subteam's lead or mentor marks you off. Optional: a good way to
+      choose your track, but you can choose without it.
     section: track
     roles: [student, mentor]
+    side_quest: true
+    required: false
     kind: check
     parts:
       - {id: strategy, name: Strategy/Scouting/Drive, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}}
@@ -161,10 +164,7 @@ items:
     section: track
     roles: [student]
     kind: check
-    requires: [base-shadow-subteams]
-    verify:
-      method: signoff
-      by: {any_of: [{role: subteam-lead}, {role: lead-mentor}]}
+    verify: {method: self}
     renews: season
     visibility: public
 
