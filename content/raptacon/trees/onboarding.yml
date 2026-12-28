@@ -167,7 +167,7 @@ items:
     section: first
     roles: [student, mentor]
     kind: external
-    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    verify: {method: signoff, by: {role: lead-mentor}}
     renews: season
     visibility: team
     training:
@@ -184,7 +184,7 @@ items:
     actor: parent
     kind: external
     requires: [onb-first-dashboard]
-    verify: {method: signoff, claim: true, by: {role: lead-mentor}}   # lead mentor sees consent status in the Dashboard
+    verify: {method: signoff, by: {role: lead-mentor}}   # lead mentor sees consent status in the Dashboard
     renews: season
     visibility: team
 
@@ -198,7 +198,7 @@ items:
     roles: [mentor]
     kind: external
     requires: [onb-first-dashboard]
-    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    verify: {method: signoff, by: {role: lead-mentor}}
     renews: season          # the Youth Protection Training is annual
     visibility: mentors
     training:
@@ -215,7 +215,7 @@ items:
     roles: [mentor]
     kind: external
     requires: [onb-first-dashboard]
-    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    verify: {method: signoff, by: {role: lead-mentor}}
     renews: permanent
     visibility: team
     training:
@@ -255,7 +255,7 @@ items:
       - {role: board, when: ccsd-applicant}
     kind: external
     requires: [{hours: 250}]   # a guide for whoever invites; prerequisites warn, not block
-    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    verify: {method: self}
     renews: permanent
     visibility: mentors
 
@@ -269,7 +269,7 @@ items:
       - {role: board, when: ccsd-applicant}
     kind: external
     requires: [onb-ccsd-volunteer-forms]
-    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    verify: {method: self}
     renews: permanent       # TODO confirm with CCSD
     visibility: mentors
 
@@ -301,12 +301,12 @@ items:
       - {role: board, when: ccsd-volunteer}
     kind: external
     requires: [onb-ccsd-volunteer]
-    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    verify: {method: self}
     renews: permanent       # TODO confirm whether badges expire
     visibility: mentors
 
   - id: onb-ccsd-annual-training
-    name: CCSD annual volunteer training
+    name: CCSD annual training
     description: >-
       The district's own training, required every school year after you're
       onboarded. CCSD emails your CCSD account when it's assigned; it's due in the
@@ -319,7 +319,7 @@ items:
       - {role: board, when: ccsd-volunteer}
     kind: external
     requires: [onb-ccsd-volunteer]
-    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    verify: {method: self}
     renews: season
     visibility: mentors
 
@@ -371,7 +371,6 @@ items:
     pass_score: 100         # the general safety quiz (quizzes/general.yml); retakes are unlimited
     verify:
       method: signoff       # a mentor sees the quiz pass screen and signs off
-      claim: true
       by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}
     renews: season
     visibility: team
@@ -418,7 +417,7 @@ items:
     roles: [mentor, {role: parent, when: chaperone}, {role: volunteer, when: chaperone}]
     kind: external
     required: false
-    verify: {method: signoff, claim: true, by: {role: lead-mentor}}
+    verify: {method: self}
     training:
       - {type: link, label: "American Red Cross: first aid classes", url: "https://www.redcross.org/take-a-class/first-aid"}
       - {type: link, label: "American Red Cross: CPR classes", url: "https://www.redcross.org/take-a-class/cpr"}
@@ -533,6 +532,6 @@ items:
     roles: [student]
     actor: parent
     kind: check
-    verify: {method: signoff, claim: true, by: {role: lead-mentor}}   # TODO auto-derive once tracked in the roster
+    verify: {method: signoff, by: {role: lead-mentor}}   # TODO auto-derive once tracked in the roster
     renews: season
     visibility: mentors
