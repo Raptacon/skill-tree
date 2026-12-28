@@ -77,6 +77,7 @@ items:
       method: signoff
       by: {any_of: [{role: subteam-lead}, {role: lead-mentor}]}
     training:
+      - {type: video, label: "What is version control? (Git Basics #1, 6 min)", url: "https://git-scm.com/video/what-is-version-control"}
       - {type: link, label: "Bibbidi-Bobbidi-Bash: Git, Beginner track", url: "https://skills.raptacon.com/bash/#git/beginner"}
       - {type: doc, label: "GitHub Docs: Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world"}
       - {type: repo, label: "GitHub Skills: Introduction to GitHub", url: "https://github.com/skills/introduction-to-github"}
