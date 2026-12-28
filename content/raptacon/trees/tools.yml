@@ -47,7 +47,7 @@ items:
     requires: [onb-safety-test, onb-shop-orientation]
     verify:
       method: signoff
-      by: {role: subteam-lead, tree: manufacturing}
+      by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}
     training:
       - {type: session, label: Hand tools walkthrough with a Manufacturing co-lead}
       - {type: video, label: Hand tools intro}          # TODO pick a video
@@ -80,7 +80,7 @@ items:
     requires: [onb-safety-test, onb-shop-orientation]
     verify:
       method: signoff
-      by: {role: subteam-lead, tree: manufacturing}   # the manufacturing co-leads - see assignments.yml
+      by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}
     practical:
       summary: >-
         Done in front of a manufacturing co-lead, start to finish, with no help -
@@ -107,11 +107,12 @@ items:
     roles: [student, mentor]
     kind: check
     requires: [onb-safety-test, onb-shop-orientation]
+    supervision: mentor
     verify:
       method: signoff
-      by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}
+      by: {role: subteam-mentor, tree: manufacturing}
     training:
-      - {type: session, label: Belt and disc sander walkthrough with a Manufacturing co-lead}
+      - {type: session, label: Belt and disc sander walkthrough with a Manufacturing mentor}
     practical:
       summary: >-
         Done in front of the person signing you off - PPE on (safety glasses,
@@ -136,11 +137,12 @@ items:
     roles: [student, mentor]
     kind: check
     requires: [onb-safety-test, onb-shop-orientation]
+    supervision: mentor
     verify:
       method: signoff
-      by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}
+      by: {role: subteam-mentor, tree: manufacturing}
     training:
-      - {type: session, label: Jigsaw walkthrough with a Manufacturing co-lead}
+      - {type: session, label: Jigsaw walkthrough with a Manufacturing mentor}
     practical:
       summary: >-
         Done in front of the person signing you off - PPE on (safety glasses,

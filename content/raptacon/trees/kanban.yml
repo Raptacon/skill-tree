@@ -54,7 +54,7 @@ items:
     requires: [kanban-intro]
     verify:
       method: signoff
-      by: {any_of: [{role: subteam-lead}, {role: lead-mentor}]}
+      by: {any_of: [{role: subteam-lead}, {role: subteam-mentor}, {role: lead-mentor}]}
     practical:
       summary: Walk through a real card with a subteam lead watching.
       steps:
