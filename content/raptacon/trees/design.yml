@@ -11,6 +11,9 @@ tree:
   name: CAD/Design
   kind: subteam
   requires: [base-choose-track]
+  # Total team hours (all seasons) before a pass in that tier; the members portal
+  # blocks on a tier set here. Novice uses the tiers.yml default, as a warning only.
+  tier_hours: {2: 60, 3: 150, 4: 300}
   authored_by:
     - {name: TODO, github: TODO}          # Design whiteboard session author(s)
     - {name: Chris Hirsch, github: ChrisHirsch}
