@@ -281,6 +281,7 @@ items:
     name: Teach
     description: Take a Novice from their first strip to a working matrix.
     roles: [student]
+    requires: [leds-pong]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: electronics}, {role: subteam-mentor, tree: programming}, {role: lead-mentor}]}}
     renews: permanent

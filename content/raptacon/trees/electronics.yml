@@ -509,6 +509,7 @@ items:
     description: Own the robot's electrical design and layout for the season, from first wiring plan to competition.
     branch: master
     roles: [student]
+    requires: [elec-motors-deep-dive, elec-circuit-101, elec-advanced-can-1]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: electronics}, {role: lead-mentor}]}}
     renews: permanent
@@ -520,6 +521,7 @@ items:
     description: Train others - take a Novice through the basic robot component overview and basic electric know-how.
     branch: master
     roles: [student]
+    requires: [elec-circuit-101, elec-advanced-can-1]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: electronics}, {role: lead-mentor}]}}
     renews: permanent
@@ -727,6 +729,7 @@ items:
     description: >-
       Keep the driver station laptops and team PCs running - diagnose hardware, swap RAM or storage, reinstall the OS.
     roles: [student]
+    requires: [elec-electric-know-how]
     side_quest: true
     required: false
     kind: check

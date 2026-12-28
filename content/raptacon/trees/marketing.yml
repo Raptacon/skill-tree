@@ -78,6 +78,7 @@ items:
     name: Content calendar
     description: Plan and run the social content calendar across a build season or a competition weekend.
     roles: [student]
+    requires: [mkt-social-basics]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}]}}
     renews: permanent
@@ -99,6 +100,7 @@ items:
     name: Pit display
     description: Design, build and maintain the competition pit display.
     roles: [student]
+    requires: [mkt-social-basics]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}]}}
     renews: permanent
@@ -112,6 +114,7 @@ items:
       logo, Raptacon Green, fonts - and get it to the printer on time: the shirt
       design is due two weeks before Thanksgiving.
     roles: [student]
+    requires: [mkt-social-basics]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}]}}
     training:
@@ -125,6 +128,7 @@ items:
     name: Media strategy and analytics
     description: Set the team's social strategy and use engagement analytics to adjust it.
     roles: [student]
+    requires: [mkt-content-calendar]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}}
     renews: permanent
@@ -136,6 +140,7 @@ items:
     name: Owns brand and media strategy
     description: Own the team's brand and media strategy season to season, and train new members in it.
     roles: [student]
+    requires: [mkt-media-analytics, mkt-shirt-brand-design]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}}
     renews: permanent

@@ -174,6 +174,7 @@ items:
       fittings, and leak-check the system. Pairs with Electronics' "Pneumatics
       control" (compressor, hub, solenoids).
     roles: [student]
+    requires: [mfg-fasteners-rivets]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
     renews: permanent
@@ -184,6 +185,7 @@ items:
     name: 3D printing and slicing
     description: Slice a part for our 3D printers - orientation, supports, infill and material - and run the print.
     roles: [student]
+    requires: [mfg-materials, mfg-read-drawings]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
     renews: permanent
@@ -219,6 +221,7 @@ items:
     name: Mounting electronic components
     description: Mount motors, the power distribution hub and other electronics securely and where Electronics can wire them.
     roles: [student]
+    requires: [mfg-fasteners-rivets, elec-robot-tour]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
     renews: permanent
@@ -230,6 +233,7 @@ items:
     name: Sensor placement and mounting
     description: Place and mount sensors (encoders, limit switches, breakbeams) where they'll read reliably and survive a match.
     roles: [student]
+    requires: [mfg-component-mounting]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
     renews: permanent
@@ -259,6 +263,7 @@ items:
       Carry out your certified skills without direct supervision (mentor-supervised
       machines still need a mentor present).
     roles: [student]
+    requires: [mfg-measure-layout, mfg-tapping]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: manufacturing}, {role: lead-mentor}]}}
     renews: season
@@ -269,6 +274,7 @@ items:
     name: Recognizing material defects
     description: Spot and report defects in stock and finished parts - cracks, warping, bad cuts or holes - before they go on the robot.
     roles: [student]
+    requires: [mfg-materials, mfg-update-measurements]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: manufacturing}, {role: lead-mentor}]}}
     bonus:
@@ -296,6 +302,7 @@ items:
     safety: true
     description: Plan the build schedule, keep shop standards and safety, and keep stock and tools ready.
     roles: [student]
+    requires: [mfg-unsupervised, mfg-report-defects, mfg-pit-repairs]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: manufacturing}, {role: lead-mentor}]}}
     renews: permanent
@@ -306,6 +313,7 @@ items:
     name: Teach
     description: Take a Novice through Hand Tools and Drills & Drivers to their first machine certification.
     roles: [student]
+    requires: [mfg-unsupervised]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: manufacturing}, {role: lead-mentor}]}}
     renews: permanent

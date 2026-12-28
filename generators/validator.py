@@ -111,6 +111,7 @@ class Tree(BaseModel):
     kind: str
     parent_trees: list[str] | None = None
     requires: list[str] | None = None
+    tier_hours: dict[int, int] | None = None
     authored_by: list[AuthoredBy]
     created_at: date
     updated_at: date

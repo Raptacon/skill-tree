@@ -182,6 +182,7 @@ items:
     name: Owns the team network
     description: Design and document the team's networks - shop, robot, driver stations and scouting - and keep them running.
     roles: [student]
+    requires: [net-security, net-event-troubleshooting]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: electronics}, {role: subteam-mentor, tree: programming}, {role: lead-mentor}]}}
     renews: permanent
@@ -192,6 +193,7 @@ items:
     name: Teach
     description: Take a Novice from networking basics to getting a driver station talking to the robot.
     roles: [student]
+    requires: [net-event-troubleshooting]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: electronics}, {role: subteam-mentor, tree: programming}, {role: lead-mentor}]}}
     renews: permanent
