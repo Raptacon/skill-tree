@@ -76,13 +76,13 @@ items:
       environment, and run robot code in the simulator.
     roles: [student]
     kind: check
-    requires: [prog-python-basics]
+    requires: [prog-python-basics, prog-command-line]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}}
     training:
       - {type: link, label: "Bibbidi-Bobbidi-Bash: Terminal, Intermediate track", url: "https://skills.raptacon.com/bash/#terminal/intermediate"}
       - {type: doc, label: RobotPy documentation, url: "https://robotpy.readthedocs.io/en/stable/index.html"}
       - {type: doc, label: "Python virtual environments (venv)", url: "https://docs.python.org/3/library/venv.html"}
-      - {type: doc, label: "RobotPy: the robot simulator", url: "https://robotpy.readthedocs.io/en/stable/guide/simulator.html"}
+      - {type: doc, label: "WPILib: robot simulation", url: "https://docs.wpilib.org/en/stable/docs/software/wpilib-tools/robot-simulation/introduction.html"}
     bonus:
       - {label: "What is rubber duck debugging? (MIT OpenCourseWare)", url: "https://www.youtube.com/shorts/jB085P7ktMc"}
     renews: permanent
@@ -148,16 +148,70 @@ items:
     renews: permanent
     visibility: public
 
+  - id: prog-ds-basics
+    tier: 1
+    name: Driver Station basics
+    safety: true
+    description: >-
+      Run a robot safely from the Driver Station: connect, pick the mode, call out
+      "Enabling!" and check the area is clear before you enable, disable, and use
+      the e-stop (Enter disables, the space bar is the e-stop).
+    roles: [student]
+    kind: check
+    requires: [onb-safety-test, elec-battery-safety]
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}}
+    training:
+      - {type: doc, label: "WPILib: The Driver Station", url: "https://docs.wpilib.org/en/stable/docs/software/firstdriverstation/first-driver-station-introduction.html"}
+      - {type: doc, label: "WPILib: Driver Station best practices", url: "https://docs.wpilib.org/en/stable/docs/software/firstdriverstation/first-driver-station-best-practices.html"}
+    practical:
+      summary: Run a robot on blocks or in a clear area with a lead or mentor next to you.
+      steps:
+        - Check the battery is charged and strapped in, and the robot is on blocks or the area is clear.
+        - Connect the Driver Station and read the status lights - communications, robot code, joysticks.
+        - Pick the mode (Teleop, Auto or Test) and say out loud "Enabling!" before you enable.
+        - "Enable with [ ] \\ together, disable with Enter, then enable again and stop it with the e-stop (space bar)."
+        - Explain what the e-stop does that disable doesn't, and what has to happen before you can enable again.
+    renews: season
+    visibility: public
+
+  - id: prog-deploy
+    tier: 1
+    name: Deploy robot code
+    description: >-
+      Get your code onto the robot: set the team number, connect to the robot
+      controller (roboRIO, or Systemcore on newer robots), deploy, and read the
+      robot's console when it doesn't start.
+    roles: [student]
+    kind: check
+    requires: [prog-debugging, prog-ds-basics]
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}}
+    training:
+      - {type: doc, label: "WPILib: deploying Python robot code", url: "https://docs.wpilib.org/en/stable/docs/software/python/subcommands/deploy.html"}
+      - {type: doc, label: "WPILib: Driver Station log viewer", url: "https://docs.wpilib.org/en/stable/docs/software/firstdriverstation/first-driver-station-log-viewer.html"}
+    practical:
+      summary: Deploy a small change to a real robot and show it running.
+      steps:
+        - Run `robotpy sync` once so the robot's Python packages are downloaded.
+        - Connect your laptop to the robot (USB, Ethernet or the robot's Wi-Fi) and ping the robot controller.
+        - Make a small visible change - a printed message or a dashboard value.
+        - "Deploy it (team 3200): `py -3 -m robotpy deploy` on Windows, `python3 -m robotpy deploy` on a Mac or Linux. Deploy runs the tests first - fix any that fail."
+        - Enable the robot (Driver Station basics) and show the change running.
+        - Break the code on purpose, deploy, and find the error in the robot's console.
+    renews: permanent
+    visibility: public
+
   - id: prog-cone-drill-1-2
     tier: 1
     name: Cone drill 1-2
     safety: true
     description: >-
-      Drive one side of a robot (motor groups, an Xbox controller, reading a
-      joystick axis), then organize it into a drivetrain subsystem with tank drive.
+      Change real robot code, deploy it and drive: one side of a robot first (motor
+      groups, an Xbox controller, reading a joystick axis), then a drivetrain
+      subsystem with tank drive. Never driven a robot? Strategy's RC cone course
+      is a good warm-up.
     roles: [student]
     kind: check
-    requires: [prog-libraries-docs]
+    requires: [prog-libraries-docs, prog-debugging, prog-command-line, base-git, elec-battery-safety, prog-ds-basics, prog-deploy]
     parts:
       - {id: step1, name: "Step 1: drive one side of a robot", by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}}
       - {id: step2, name: "Step 2: drivetrain subsystem", by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}}
@@ -297,15 +351,19 @@ items:
 
   - id: prog-driver-station
     tier: 2
-    name: Driver Station and dashboard
-    description: Run the robot from the Driver Station app and use the dashboard to watch and tune it.
+    name: Dashboards and diagnostics
+    description: >-
+      Past the basics: put values on the dashboard and tune from it, read the
+      Driver Station's diagnostics and logs, and find out why a robot browned out
+      or lost communication.
     roles: [student]
     kind: check
     requires: [prog-cone-drill-1-2]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}}
     training:
-      - {type: doc, label: "WPILib: The Driver Station", url: "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html"}
+      - {type: doc, label: "WPILib: The Driver Station", url: "https://docs.wpilib.org/en/stable/docs/software/firstdriverstation/first-driver-station-introduction.html"}
       - {type: doc, label: "WPILib: Dashboards", url: "https://docs.wpilib.org/en/stable/docs/software/dashboards/index.html"}
+      - {type: doc, label: "WPILib: Driver Station log viewer", url: "https://docs.wpilib.org/en/stable/docs/software/firstdriverstation/first-driver-station-log-viewer.html"}
     bonus:
       - {label: "The Mother of All Demos (Douglas Engelbart, 1968) - the first mouse and GUI", url: "https://www.youtube.com/watch?v=yJDv-zdhzMY"}
     renews: season
