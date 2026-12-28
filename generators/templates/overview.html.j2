@@ -122,7 +122,7 @@
       <div class="row-meta">
         {% if r.meta %}
         {% if r.meta.supervision %}<span class="sup">{{ r.meta.supervision }} supervision</span>{% endif %}
-        {% if r.meta.hours %}<b>~{{ r.meta.hours }} hrs</b> &middot; {% endif %}verified by <b>{{ r.meta.verification }}</b>
+        {% if r.meta.hours %}{% if r.meta.hours_required %}at least <b>{{ r.meta.hours }} team hours</b>{% else %}<b>~{{ r.meta.hours }} hrs</b>{% endif %} &middot; {% endif %}verified by <b>{{ r.meta.verification }}</b>
         {% if r.meta.after_trees or r.meta.builds_on %}<br>after {% if r.meta.after_trees %}finishing <b>{{ r.meta.after_trees | join(", ") }}</b>{% if r.meta.builds_on %} and {% endif %}{% endif %}{% if r.meta.builds_on %}the <b>{{ r.meta.builds_on }}</b> skills each one builds on{% endif %}{% endif %}
         {% if r.meta.taught %}<br>must have taught someone to {{ ["", "Novice", "Journeyman", "Expert"][r.meta.taught] }}{% endif %}
         {% else %}{{ r.cards | length }} skill{{ 's' if r.cards | length != 1 }}{% endif %}
