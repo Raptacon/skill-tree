@@ -7,6 +7,9 @@ tree:
   name: Outreach
   kind: subteam
   requires: [base-choose-track]
+  # Total team hours (all seasons) before a pass in that tier; the members portal
+  # blocks on a tier set here. Novice uses the tiers.yml default, as a warning only.
+  tier_hours: {2: 60, 3: 150, 4: 300}
   authored_by:
     - {name: Chris Hirsch, github: ChrisHirsch}
   created_at: 2026-10-20
