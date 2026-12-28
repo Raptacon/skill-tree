@@ -12,7 +12,7 @@ tree:
   authored_by:
     - {name: Chris Hirsch, github: ChrisHirsch}
   created_at: 2026-10-20
-  updated_at: 2026-11-15
+  updated_at: 2026-12-27
   description: >-
     Know the game better than anyone, scout every team at an event, and drive
     our robot. Three tracks - Strategy, Scouting and Drive. Drive Team seats
@@ -32,7 +32,7 @@ items:
     roles: [student]
     kind: score
     pass_score: 100           # quizzes/game-2026.yml until the 2027 kickoff
-    verify: {method: signoff, claim: true, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
     training:
       - {type: doc, label: The 2026 Game Manual (REBUILT), url: "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf"}
     renews: season
