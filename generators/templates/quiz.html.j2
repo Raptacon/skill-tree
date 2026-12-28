@@ -102,8 +102,8 @@
         <div>{{ 'Now show this screen to a mentor. They watch you use the tool safely, then sign you off.' if safety else 'Now show this screen to a mentor, who signs you off.' }}</div>
         <div class="who">Your name: <input id="who" autocomplete="name" placeholder="First and last name"></div>
         <div class="stamp">Passed ${esc(when)}</div>
-        ${SIGNOFF ? `<div class="qrbox"><img src="{{ signoff_qr }}" alt="QR code for the sign-off form">
-          <div><b>Mentor:</b> scan to sign off <b>{{ item.name }}</b>,<br>or <a href="${esc(SIGNOFF)}" target="_blank" rel="noopener">open the sign-off form</a>.</div></div>` : ''}</div>`;
+        ${SIGNOFF ? `<div class="qrbox"><img src="{{ signoff_qr }}" alt="QR code for the sign-off page">
+          <div><b>Mentor:</b> scan to sign off <b>{{ item.name }}</b>,<br>or <a href="${esc(SIGNOFF)}" target="_blank" rel="noopener">open the sign-off page</a>.</div></div>` : ''}</div>`;
       window.scrollTo(0, 0);
       return;
     }

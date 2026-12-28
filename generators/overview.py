@@ -70,6 +70,7 @@ def v2_card(item, tree_id, home, ctx):
         "bonus": item.get("bonus", []),
         "quiz": common.quiz_pages().get(item["id"]),
         "signoff": common.signoff_link(item, ctx["trees"], ctx["team_doc"]),
+        "form": common.form_link(item, ctx["trees"], ctx["team_doc"]),
         "progress": common.portal_link(item, ctx["team_doc"]),
     }
 
@@ -145,8 +146,8 @@ def load_ctx():
         | {t: d["tree"]["name"] for t, d in trees.items()},
         "site_url": team["site_url"].rstrip("/"),
         "slides": team.get("slides", []),
-        "signoff_url": team.get("signoff_form_url"),
-        "signoff_qr": qr_data_uri(team["signoff_form_url"]) if team.get("signoff_form_url") else None,
+        "signoff_url": common.signoff_page(team),
+        "signoff_qr": qr_data_uri(common.signoff_page(team)) if common.signoff_page(team) else None,
         "team_doc": team,
         "portal_url": team.get("portal_url"),
         "core_ids": {i.get("ref") for i in trees.get("core-knowledge", {}).get("items", [])},
