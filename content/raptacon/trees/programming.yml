@@ -358,6 +358,7 @@ items:
     name: Vision
     description: Use the robot's cameras and vision pipeline to find targets and estimate position.
     roles: [student]
+    requires: [prog-sensors, prog-commands-v2]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: programming}, {role: lead-mentor}]}}
     training:
@@ -415,6 +416,7 @@ items:
     name: Software architecture
     description: Design a reusable abstraction, not just a single feature.
     roles: [student]
+    requires: [prog-robot-codebase, prog-shared-library]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: programming}, {role: lead-mentor}]}}
     training:
@@ -431,6 +433,7 @@ items:
     name: Teach
     description: Take a Novice from Hello World through the cone drill.
     roles: [student]
+    requires: [prog-robot-codebase]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: programming}, {role: lead-mentor}]}}
     renews: permanent

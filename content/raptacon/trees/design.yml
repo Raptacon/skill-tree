@@ -301,6 +301,7 @@ items:
     name: Running a design review
     description: Present a design for review, take the feedback, and follow up on every item.
     roles: [student]
+    requires: [des-frc-design]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: design}, {role: lead-mentor}]}}
     training:
@@ -317,6 +318,7 @@ items:
     name: Teach
     description: Take a Novice from Intro to CAD through the Gusset assessment.
     roles: [student]
+    requires: [des-complex-assembly]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: design}, {role: lead-mentor}]}}
     renews: permanent
@@ -338,6 +340,7 @@ items:
     name: Owns CAD standards
     description: Own the team's CAD and drawing conventions, and train others in them.
     roles: [student]
+    requires: [des-gdt-dfm, des-complex-assembly]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: design}, {role: lead-mentor}]}}
     renews: permanent

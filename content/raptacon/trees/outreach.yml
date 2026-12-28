@@ -40,6 +40,7 @@ items:
     name: Sponsor recognition
     description: Write sponsor thank-you notes and recognition posts, and keep sponsor logos current on team materials.
     roles: [student]
+    requires: [out-team-pitch]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: outreach}, {role: subteam-mentor, tree: outreach}]}}
     renews: permanent
@@ -51,6 +52,7 @@ items:
     name: Sponsor communications
     description: Lead sponsor outreach - asks, season updates and renewal thank-yous.
     roles: [student]
+    requires: [out-sponsor-recognition]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: outreach}, {role: lead-mentor}]}}
     renews: permanent
@@ -61,6 +63,7 @@ items:
     name: Award submission writing
     description: Co-write an award submission - the Impact Award essay or a Woodie Flowers nomination.
     roles: [student]
+    requires: [out-team-pitch]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: outreach}, {role: lead-mentor}]}}
     renews: permanent
@@ -72,6 +75,7 @@ items:
     name: Community outreach program
     description: Design and lead a community outreach or STEM demo program.
     roles: [student]
+    requires: [out-award-writing]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: outreach}, {role: lead-mentor}]}}
     renews: permanent

@@ -37,15 +37,21 @@ def build():
 
     homes = {i["id"]: tid for tid, d in trees.items() for i in d["items"] if "ref" not in i}
     appears = {}
+    placement = {}  # {item id: {tree id: the tier and/or section that tree's own entry gives}}
     for tid, doc in trees.items():
         for item in common.resolve_items(doc, own, include_hidden=True):
             appears.setdefault(item["id"], []).append(tid)
+        for entry in doc["items"]:
+            placement.setdefault(entry.get("ref", entry.get("id")), {})[tid] = {
+                k: entry[k] for k in ("tier", "section") if k in entry}
 
     items = {}
     for item_id, item in own.items():
         entry = {k: item[k] for k in ITEM_FIELDS if k in item}
         entry["home_tree"] = homes[item_id]
         entry["trees"] = appears.get(item_id, [homes[item_id]])
+        # where each tree places the item: a tree that reuses it gives it its own tier or section
+        entry["placement"] = {t: placement[item_id][t] for t in entry["trees"]}
         entry["roles"] = [{"role": r, "when": w} if w else {"role": r} for r, w in common.item_roles(item)]
         items[item_id] = entry
 
@@ -58,7 +64,7 @@ def build():
         "commit": commit(),
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "trees": [
-            {k: d["tree"][k] for k in ("id", "name", "kind", "parent_trees", "requires", "badge") if k in d["tree"]}
+            {k: d["tree"][k] for k in ("id", "name", "kind", "parent_trees", "requires", "tier_hours", "badge") if k in d["tree"]}
             for d in trees.values()
         ],
         "tiers": [{k: t[k] for k in t} for t in common.load_yaml("tiers.yml")["tiers"]],

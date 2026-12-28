@@ -76,7 +76,23 @@ def lint_signers():
     return problems
 
 
+def lint_prerequisites():
+    """Items above Novice (and side quests) with no `requires`: the
+    members portal blocks a pass until its prerequisites are done, so an item
+    with none is open to everyone in the tree."""
+    warnings = []
+    for tree_id, doc in common.load_v2_trees().items():
+        for item in doc["items"]:
+            if "ref" in item or item.get("requires"):
+                continue
+            if (item.get("tier") or 0) >= 2 or item.get("side_quest"):
+                warnings.append(f"warning: {tree_id}: {item['id']}: no `requires` - anyone in the tree can be signed off")
+    return warnings
+
+
 def main():
+    for w in lint_prerequisites():
+        print(w)
     signers = lint_signers()
     for p in signers:
         print(p)
