@@ -100,7 +100,18 @@ def lint_prerequisites():
     return warnings
 
 
+def lint_practicals():
+    """Items in a tier verified by practical test (tiers.yml) with no `practical`:
+    the signer has nothing written down to test against."""
+    tested = {t["id"] for t in common.load_yaml("tiers.yml")["tiers"] if t.get("verification") == "practical_test"}
+    return [f"warning: {tree_id}: {item['id']}: tier {item['tier']} is verified by a practical test, but it has no `practical`"
+            for tree_id, doc in common.load_v2_trees().items() for item in doc["items"]
+            if "ref" not in item and item.get("tier") in tested and not item.get("practical")]
+
+
 def main():
+    for w in lint_practicals():
+        print(w)
     for w in lint_prerequisites():
         print(w)
     signers = lint_signers()

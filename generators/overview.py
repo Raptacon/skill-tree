@@ -99,6 +99,8 @@ def build_v2(tree_id, ctx):
                 hours = overrides.get(tier_id, tier.get("min_hours_default"))
                 meta = tier_meta(tier, hours)
                 meta["after_trees"] = [ctx["tree_names"].get(t, t) for t in meta["after_trees"]]
+                lower = tiers.get(tier_id - 1)
+                meta["builds_on"] = lower["name"] if tier_id > 1 and lower else None
                 rows.append(row(tier["name"].lower(), tier["name"], tree_id, ctx, cards, meta))
         side = [v2_card(i, tree_id, home, ctx) for i in items if i.get("side_quest")]
         if side:
