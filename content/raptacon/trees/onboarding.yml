@@ -161,13 +161,25 @@ items:
     visibility: mentors
 
   # ---------------------------------------------------------------- FIRST
+  # These four check themselves off. A lead mentor copies each person's status
+  # from the FIRST Dashboard into the roster, and the onboarding sync
+  # (Sync_FirstStatus.gs) records the items from those columns:
+  #   Students_Active "FIRST Status": Registered, needs consent -> dashboard;
+  #     Complete -> dashboard + consent
+  #   Parents_Active "FIRST Consent": On record -> consent
+  #   MentorsVolunteers_Active "FIRST Consent": On record -> dashboard + consent;
+  #     "FIRST YPP": Meets requirements -> ypp; "FIRST Training": Complete -> training
+  # Any other value revokes. They have no verify.source.tab on purpose: a tab would
+  # make the roster checks (Skills_Checks.gs) a second writer for the same items.
   - id: onb-first-dashboard
     name: Registered in the FIRST Dashboard
-    description: Create/renew your FIRST account and join team 3200's roster.
+    description: >-
+      Create/renew your FIRST account and join team 3200's roster. A lead mentor
+      marks it on the team roster from the FIRST Dashboard.
     section: first
     roles: [student, mentor]
     kind: external
-    verify: {method: signoff, by: {role: lead-mentor}}
+    verify: {method: auto, by: {role: lead-mentor}}   # recorded by the onboarding sync - see the comment above
     renews: season
     visibility: team
     training:
@@ -178,13 +190,14 @@ items:
     description: >-
       Required by FIRST every season, in the FIRST Dashboard. A parent/guardian signs
       it for the student - students, remind your parent; parents, this one's yours.
-      Mentors sign their own.
+      Mentors sign their own. A lead mentor marks it on the team roster from the
+      FIRST Dashboard.
     section: first
     roles: [student, parent, mentor]
     actor: parent
     kind: external
     requires: [onb-first-dashboard]
-    verify: {method: signoff, by: {role: lead-mentor}}   # lead mentor sees consent status in the Dashboard
+    verify: {method: auto, by: {role: lead-mentor}}   # recorded by the onboarding sync - see the comment above
     renews: season
     visibility: team
 
@@ -193,12 +206,13 @@ items:
     description: >-
       FIRST's Youth Protection Program clearance, required for every mentor: agree to
       the Youth Protection Policy, complete the annual Youth Protection Training and
-      complete screening, all in the FIRST Dashboard.
+      complete screening, all in the FIRST Dashboard. A lead mentor marks it on the
+      team roster when the Dashboard shows it meets requirements.
     section: first
     roles: [mentor]
     kind: external
     requires: [onb-first-dashboard]
-    verify: {method: signoff, by: {role: lead-mentor}}
+    verify: {method: auto, by: {role: lead-mentor}}   # recorded by the onboarding sync - see the comment above
     renews: season          # the Youth Protection Training is annual
     visibility: mentors
     training:
@@ -210,12 +224,13 @@ items:
     description: >-
       FIRST's four introductory trainings for mentors - Welcome to FIRST, Youth
       Protection Training, Data Privacy for Mentors and Role of a Mentor - on the
-      FIRST training site. Once you have the Mentor Ready badge, you keep it.
+      FIRST training site. Once you have the Mentor Ready badge, you keep it. A lead
+      mentor marks it on the team roster from the FIRST Dashboard.
     section: first
     roles: [mentor]
     kind: external
     requires: [onb-first-dashboard]
-    verify: {method: signoff, by: {role: lead-mentor}}
+    verify: {method: auto, by: {role: lead-mentor}}   # recorded by the onboarding sync - see the comment above
     renews: permanent
     visibility: team
     training:
