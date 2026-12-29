@@ -9,6 +9,7 @@ sessions:
     length: 120
     summary: How the team works, staying safe online, the robot and this season's game - then pick your track.
     run_by: {any_of: [{role: lead-mentor}, {role: safety-officer}]}
+    subject_mentor: {role: mentor}
     prepare:
       - The handbook's Expectations and Working Together sections, on screen
       - The internet safety presentation
@@ -29,6 +30,7 @@ sessions:
     length: 60
     summary: How the team tracks work on its GitHub Projects board, after the kanban basics as homework.
     run_by: {any_of: [{role: subteam-lead}, {role: subteam-mentor}, {role: lead-mentor}]}
+    subject_mentor: {role: mentor}
     before: [base-welcome]
     assumes: [onb-github]
     prepare:
