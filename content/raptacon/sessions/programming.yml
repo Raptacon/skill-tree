@@ -10,7 +10,9 @@
 #   length          minutes (plan around a 2-hour meeting)
 #   summary         one line for the list of sessions
 #   run_by          who may lead (teach) it - a verify.by-style rule; may name
-#                   students (a subteam lead), since the subject mentor is there
+#                   students (a subteam lead), since the subject mentor is there.
+#                   A {passed: [item ids]} leaf (with optional role/tree) matches
+#                   anyone who has passed every listed item; only run_by takes it
 #   subject_mentor  the mentor accountable for the subject - a verify.by-style
 #                   rule that names mentor roles only
 #   before          sessions that come first (no cycles)

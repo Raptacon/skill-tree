@@ -56,6 +56,40 @@ def by_roles(by):
     return roles
 
 
+def by_passed(by):
+    """Every `passed` list a rule names, through any_of / all_of. A `{passed: [item ids]}`
+    leaf matches anyone who has passed every listed item (optionally narrowed by role/tree)."""
+    if isinstance(by, list):
+        return [p for b in by for p in by_passed(b)]
+    if not isinstance(by, dict):
+        return []
+    found = [by["passed"]] if "passed" in by else []
+    for key in ("any_of", "all_of"):
+        found += by_passed(by.get(key, []))
+    return found
+
+
+def strip_passed(by):
+    """The rule without its `passed` leaves, so by_roles sees only plain role rules."""
+    if isinstance(by, list):
+        return [strip_passed(b) for b in by if not (isinstance(b, dict) and "passed" in b)]
+    if not isinstance(by, dict) or "passed" in by:
+        return {}
+    return {k: strip_passed(v) if k in ("any_of", "all_of") else v for k, v in by.items()}
+
+
+def passed_leaf_roles(by):
+    """Roles that narrow a `passed` leaf, which may be any member role."""
+    if isinstance(by, list):
+        return [r for b in by for r in passed_leaf_roles(b)]
+    if not isinstance(by, dict):
+        return []
+    roles = [by["role"]] if "passed" in by and "role" in by else []
+    for key in ("any_of", "all_of"):
+        roles += passed_leaf_roles(by.get(key, []))
+    return roles
+
+
 def lint_signers():
     """Sign-off rules that name no signer, or a signer the portal refuses."""
     allowed = SIGNER_MEMBER_ROLES | {r["id"] for r in common.load_roles()["signoff_roles"]}
@@ -74,6 +108,8 @@ def lint_signers():
                 if by is None:
                     problems.append(f"{tree_id}: {item['id']}{where}: signoff with no `by` - nobody can sign it off")
                     continue
+                if by_passed(by):
+                    problems.append(f"{tree_id}: {item['id']}{where}: `passed` is only for a session's run_by")
                 roles = set(by_roles(by))
                 for role in sorted(roles):
                     if role not in allowed:
@@ -150,9 +186,20 @@ def lint_sessions():
             problems.append(f"{where}: unknown tree '{sn.get('tree')}'")
         problems += [f"{where}: '{r}' isn't a member role" for r in sn.get("for", []) if r not in member]
         # run_by is who may lead it, students included; subject_mentor is the accountable adult
-        roles = set(by_roles(sn.get("run_by")))
+        roles = set(by_roles(strip_passed(sn.get("run_by"))))
         problems += [f"{where}: run_by '{r}' isn't a sign-off role" for r in sorted(roles - allowed)]
+        problems += [f"{where}: run_by passed role '{r}' isn't a role" for r in
+                     sorted(set(passed_leaf_roles(sn.get("run_by"))) - allowed - member)]
+        for passed in by_passed(sn.get("run_by")):
+            if not isinstance(passed, list) or not passed:
+                problems.append(f"{where}: run_by `passed` needs a list of item ids")
+                continue
+            for p in passed:
+                if (items.get(p, {}).get("verify") or {}).get("method") != "signoff":
+                    problems.append(f"{where}: run_by passed '{p}' isn't a signed-off item")
         if "subject_mentor" in sn:
+            if by_passed(sn["subject_mentor"]):
+                problems.append(f"{where}: subject_mentor can't use `passed` - name mentor roles")
             mentors = set(by_roles(sn["subject_mentor"]))
             if not mentors:
                 problems.append(f"{where}: subject_mentor names no role")
