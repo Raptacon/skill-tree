@@ -109,8 +109,8 @@ def lint_practicals():
             if "ref" not in item and item.get("tier") in tested and not item.get("practical")]
 
 
-SESSION_FIELDS = {"id", "name", "tree", "for", "length", "summary", "run_by", "before", "assumes", "prepare",
-                  "plan", "signs_off", "self_report"}
+SESSION_FIELDS = {"id", "name", "tree", "for", "length", "summary", "run_by", "subject_mentor", "before", "assumes",
+                  "prepare", "plan", "signs_off", "self_report"}
 
 
 def session_items(entries):
@@ -126,7 +126,7 @@ def session_items(entries):
 
 def lint_sessions():
     """Sessions (content/<team>/sessions/*.yml) that name unknown things, run in a
-    loop, can't be run by a mentor, or sign off an item before its prerequisites."""
+    loop, have no subject mentor, or sign off an item before its prerequisites."""
     trees = common.load_v2_trees()
     items = common.own_items(trees)
     homes = {i["id"]: tid for tid, d in trees.items() for i in d["items"] if "ref" not in i}
@@ -143,15 +143,20 @@ def lint_sessions():
     for sid, sn in by_id.items():
         where = f"session {sid}"
         problems += [f"{where}: unknown field '{k}'" for k in sorted(set(sn) - SESSION_FIELDS)]
-        problems += [f"{where}: missing '{k}'" for k in ("name", "tree", "for", "length", "run_by", "plan", "signs_off")
+        problems += [f"{where}: missing '{k}'" for k in ("name", "tree", "for", "length", "run_by", "subject_mentor", "plan",
+                                                               "signs_off")
                      if k not in sn]
         if sn.get("tree") not in trees:
             problems.append(f"{where}: unknown tree '{sn.get('tree')}'")
         problems += [f"{where}: '{r}' isn't a member role" for r in sn.get("for", []) if r not in member]
+        # run_by is who may lead it, students included; subject_mentor is the accountable adult
         roles = set(by_roles(sn.get("run_by")))
         problems += [f"{where}: run_by '{r}' isn't a sign-off role" for r in sorted(roles - allowed)]
-        if not roles & MENTOR_SIGNERS:
-            problems.append(f"{where}: run_by names no mentor")
+        if "subject_mentor" in sn:
+            mentors = set(by_roles(sn["subject_mentor"]))
+            if not mentors:
+                problems.append(f"{where}: subject_mentor names no role")
+            problems += [f"{where}: subject_mentor '{r}' isn't a mentor role" for r in sorted(mentors - MENTOR_SIGNERS)]
         problems += [f"{where}: before '{b}' isn't a session" for b in sn.get("before", []) if b not in by_id]
         for step in sn.get("plan", []):
             problems += [f"{where}: plan training '{t}' isn't an item" for t in step.get("training", []) if t not in items]

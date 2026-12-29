@@ -9,7 +9,10 @@
 #   for             member roles it's meant for
 #   length          minutes (plan around a 2-hour meeting)
 #   summary         one line for the list of sessions
-#   run_by          who can run it - a verify.by-style rule a mentor can satisfy
+#   run_by          who may lead (teach) it - a verify.by-style rule; may name
+#                   students (a subteam lead), since the subject mentor is there
+#   subject_mentor  the mentor accountable for the subject - a verify.by-style
+#                   rule that names mentor roles only
 #   before          sessions that come first (no cycles)
 #   assumes         items done before any session (onboarding, safety test)
 #   prepare         what the person running it gets ready
@@ -28,6 +31,7 @@ sessions:
     length: 120
     summary: The terminal and git from the beginning, ending with a pull request on the skill tree.
     run_by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}
+    subject_mentor: {role: subteam-mentor, tree: programming}
     before: [base-welcome]
     assumes: [onb-github]
     prepare:
@@ -48,6 +52,7 @@ sessions:
     length: 60
     summary: Get around a computer without a mouse, in bash and in PowerShell.
     run_by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}
+    subject_mentor: {role: subteam-mentor, tree: programming}
     before: [prog-git-day]
     prepare:
       - A Mac or Linux laptop and a Windows laptop (the driver station)
@@ -64,6 +69,7 @@ sessions:
     length: 120
     summary: Python 3 from Hello World - variables, if/else and loops; functions as homework.
     run_by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}
+    subject_mentor: {role: subteam-mentor, tree: programming}
     before: [prog-terminal, base-kanban]
     prepare:
       - Laptops with Python 3 and an editor
@@ -82,6 +88,7 @@ sessions:
     length: 120
     summary: Classes and imports, a virtual environment, robot code in the simulator, and how robot.py is laid out.
     run_by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}
+    subject_mentor: {role: subteam-mentor, tree: programming}
     before: [prog-python-day]
     prepare:
       - "Homework 4 (functions) done"
@@ -100,6 +107,7 @@ sessions:
     length: 120
     summary: The robot's electrical parts, batteries, the Driver Station, and deploying code - everything before the Cone drill.
     run_by: {role: subteam-mentor, tree: programming}
+    subject_mentor: {role: subteam-mentor, tree: programming}
     before: [prog-classes-sim]
     assumes: [onb-safety-test]
     prepare:
@@ -120,6 +128,7 @@ sessions:
     length: 120
     summary: Drive one side of a robot - motor groups, an Xbox controller, reading a joystick axis.
     run_by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}
+    subject_mentor: {role: subteam-mentor, tree: programming}
     before: [prog-robot-readiness]
     prepare:
       - A drive base on blocks and a set of cones
@@ -137,6 +146,7 @@ sessions:
     length: 120
     summary: Turn step 1 into a drivetrain subsystem with tank drive, and drive the cones.
     run_by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}
+    subject_mentor: {role: subteam-mentor, tree: programming}
     before: [prog-cone-drill-1]
     prepare:
       - A drive base and a set of cones
