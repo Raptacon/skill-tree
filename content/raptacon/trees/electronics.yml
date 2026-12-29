@@ -41,7 +41,7 @@ items:
       Name each main part of the robot's electrical system, say what it does, and point to it on the robot.
     roles: [student]
     kind: check
-    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: electronics}, {role: subteam-mentor, tree: electronics}]}}
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: electronics}, {role: subteam-mentor, tree: electronics}, {role: subteam-mentor, tree: programming}]}}
     training:
       - {type: doc, label: "WPILib: Wiring the FRC control system", url: "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/how-to-wire-a-robot.html"}
     practical:
@@ -70,7 +70,7 @@ items:
     roles: [student]
     kind: check
     requires: [elec-robot-tour]
-    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: electronics}, {role: subteam-mentor, tree: electronics}]}}
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: electronics}, {role: subteam-mentor, tree: electronics}, {role: subteam-mentor, tree: programming}]}}
     training:
       - {type: doc, label: "WPILib: Robot battery basics", url: "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html"}
     practical:
