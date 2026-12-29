@@ -109,7 +109,102 @@ def lint_practicals():
             if "ref" not in item and item.get("tier") in tested and not item.get("practical")]
 
 
+SESSION_FIELDS = {"id", "name", "tree", "for", "length", "summary", "run_by", "before", "assumes", "prepare",
+                  "plan", "signs_off", "self_report"}
+
+
+def session_items(entries):
+    """signs_off / self_report entries -> (item id, label) pairs; an entry is an id or {item, part}."""
+    out = []
+    for e in entries or []:
+        if isinstance(e, dict):
+            out.append((e.get("item"), f"{e.get('item')} part {e.get('part')}"))
+        else:
+            out.append((e, e))
+    return out
+
+
+def lint_sessions():
+    """Sessions (content/<team>/sessions/*.yml) that name unknown things, run in a
+    loop, can't be run by a mentor, or sign off an item before its prerequisites."""
+    trees = common.load_v2_trees()
+    items = common.own_items(trees)
+    homes = {i["id"]: tid for tid, d in trees.items() for i in d["items"] if "ref" not in i}
+    member = {r["id"] for r in common.load_roles()["member_roles"]}
+    allowed = SIGNER_MEMBER_ROLES | {r["id"] for r in common.load_roles()["signoff_roles"]}
+    sessions = common.load_sessions()
+    by_id = {}
+    problems = []
+    for sn in sessions:
+        sid = sn.get("id")
+        if sid in by_id or sid in items:
+            problems.append(f"session {sid}: id already used by another session or an item")
+        by_id[sid] = sn
+    for sid, sn in by_id.items():
+        where = f"session {sid}"
+        problems += [f"{where}: unknown field '{k}'" for k in sorted(set(sn) - SESSION_FIELDS)]
+        problems += [f"{where}: missing '{k}'" for k in ("name", "tree", "for", "length", "run_by", "plan", "signs_off")
+                     if k not in sn]
+        if sn.get("tree") not in trees:
+            problems.append(f"{where}: unknown tree '{sn.get('tree')}'")
+        problems += [f"{where}: '{r}' isn't a member role" for r in sn.get("for", []) if r not in member]
+        roles = set(by_roles(sn.get("run_by")))
+        problems += [f"{where}: run_by '{r}' isn't a sign-off role" for r in sorted(roles - allowed)]
+        if not roles & MENTOR_SIGNERS:
+            problems.append(f"{where}: run_by names no mentor")
+        problems += [f"{where}: before '{b}' isn't a session" for b in sn.get("before", []) if b not in by_id]
+        for step in sn.get("plan", []):
+            problems += [f"{where}: plan training '{t}' isn't an item" for t in step.get("training", []) if t not in items]
+        for item_id, label in session_items(sn.get("signs_off")):
+            item = items.get(item_id)
+            if item is None:
+                problems.append(f"{where}: signs off unknown item '{label}'")
+            elif (item.get("verify") or {}).get("method") != "signoff":
+                problems.append(f"{where}: {label} isn't signed off - put it in self_report or assumes")
+        for item_id, label in session_items(sn.get("self_report")):
+            if (items.get(item_id, {}).get("verify") or {}).get("method") != "self":
+                problems.append(f"{where}: self_report {label} isn't a self-reported item")
+        problems += [f"{where}: assumes unknown item '{a}'" for a in sn.get("assumes", []) if a not in items]
+
+    def earlier(sid, seen=()):
+        """Every session that comes before `sid`, or None on a loop."""
+        out = set()
+        for b in by_id.get(sid, {}).get("before", []):
+            if b == sid or b in seen:
+                return None
+            sub = earlier(b, seen + (sid,))
+            if sub is None:
+                return None
+            out |= {b} | sub
+        return out
+
+    for sid, sn in by_id.items():
+        prior = earlier(sid)
+        if prior is None:
+            problems.append(f"session {sid}: `before` runs into a loop")
+            continue
+        covered = set()
+        for s_id in prior | {sid}:
+            s = by_id.get(s_id, {})
+            covered |= {i for i, _ in session_items(s.get("signs_off")) + session_items(s.get("self_report"))}
+            covered |= set(s.get("assumes", []))
+        for item_id, label in session_items(sn.get("signs_off")) + session_items(sn.get("self_report")):
+            item = items.get(item_id)
+            if item is None:
+                continue
+            needs = [r for r in item.get("requires") or [] if isinstance(r, str)]
+            needs += trees[homes[item_id]]["tree"].get("requires", [])
+            problems += [f"session {sid}: {label} needs {r}, which no earlier session or `assumes` covers"
+                         for r in needs if r not in covered]
+    return problems
+
+
 def main():
+    sessions = lint_sessions()
+    for p in sessions:
+        print(p)
+    if sessions:
+        sys.exit(f"{len(sessions)} session problem(s)")
     for w in lint_practicals():
         print(w)
     for w in lint_prerequisites():

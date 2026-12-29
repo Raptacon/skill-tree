@@ -69,6 +69,7 @@ def build():
         ],
         "tiers": [{k: t[k] for k in t} for t in common.load_yaml("tiers.yml")["tiers"]],
         "items": items,
+        "sessions": common.load_sessions(),
         "member_roles": [r["id"] for r in roles["member_roles"]],
         "conditions": [c["id"] for c in roles["conditions"]],
         "signoff_roles": [{k: r[k] for k in ("id", "name", "scoped") if k in r} for r in roles["signoff_roles"]],

@@ -78,6 +78,17 @@ def resolve_items(tree_doc, items_by_id, include_hidden=False):
     return resolved
 
 
+def load_sessions():
+    """[session] from <team>/sessions/*.yml, in file order (empty if there are none).
+    A session is a group meeting a mentor can run that ends in sign-offs; see
+    content/raptacon/sessions/programming.yml for the fields."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(DATA, "sessions", "*.yml"))):
+        with open(path) as f:
+            out += (yaml.safe_load(f) or {}).get("sessions", [])
+    return out
+
+
 def load_quizzes():
     """{quiz_id: quiz doc} from <team>/quizzes/*.yml (empty if there are none)."""
     out = {}

@@ -1,0 +1,41 @@
+# Baseline sessions every new member starts with, whatever their subteam. Fields
+# are documented in programming.yml.
+
+sessions:
+  - id: base-welcome
+    name: Welcome
+    tree: baseline
+    for: [student]
+    length: 120
+    summary: How the team works, staying safe online, the robot and this season's game - then pick your track.
+    run_by: {any_of: [{role: lead-mentor}, {role: safety-officer}]}
+    prepare:
+      - The handbook's Expectations and Working Together sections, on screen
+      - The internet safety presentation
+      - A robot to walk around, and this season's game manual
+      - A captain to lead the robot walkthrough
+    plan:
+      - {step: "How Raptacon works - the handbook's expectations, and gracious professionalism", minutes: 30, training: [base-culture]}
+      - {step: Internet safety presentation, minutes: 40, training: [onb-internet-safety]}
+      - {step: "The robot and the game - a captain's walkthrough", minutes: 40, training: [base-robot-game]}
+      - {step: "Choose your track - each person marks it in the portal", minutes: 10}
+    signs_off: [base-culture, onb-internet-safety, base-robot-game]
+    self_report: [base-choose-track]
+
+  - id: base-kanban
+    name: Kanban and our board
+    tree: baseline
+    for: [student]
+    length: 60
+    summary: How the team tracks work on its GitHub Projects board, after the kanban basics as homework.
+    run_by: {any_of: [{role: subteam-lead}, {role: subteam-mentor}, {role: lead-mentor}]}
+    before: [base-welcome]
+    assumes: [onb-github]
+    prepare:
+      - "Homework before: Intro to kanban (kanban-intro), checked off by each person"
+      - The Raptacon board open on a screen, with a few practice issues
+    plan:
+      - {step: "Quick check: what's a card, a column, a WIP limit?", minutes: 10, training: [kanban-intro]}
+      - {step: "Our board - make an issue, assign it, move it, link a PR", minutes: 50, training: [kanban-our-board]}
+    signs_off: [kanban-our-board]
+    self_report: [kanban-intro]

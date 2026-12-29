@@ -1,0 +1,147 @@
+# Programming's starter set: the sessions that take a new programmer from the
+# Welcome to the Cone drill (change real robot code, deploy it and drive).
+# Strategy's RC cone course is a good optional warm-up any time after Robot
+# readiness.
+#
+# Session fields (lint checks them):
+#   id, name        unique; ids don't reuse an item id
+#   tree            the subteam (or baseline) that owns it
+#   for             member roles it's meant for
+#   length          minutes (plan around a 2-hour meeting)
+#   summary         one line for the list of sessions
+#   run_by          who can run it - a verify.by-style rule a mentor can satisfy
+#   before          sessions that come first (no cycles)
+#   assumes         items done before any session (onboarding, safety test)
+#   prepare         what the person running it gets ready
+#   plan            steps: {step, minutes, training: [item ids whose Learn links help]}
+#   signs_off       items (or {item, part}) the signers there can pass at the end;
+#                   the members portal still checks prerequisites and signers
+#   self_report     items each person checks off themselves during the session
+# Every prerequisite of a session's items must come from this session, an
+# earlier one (through `before`), or `assumes`.
+
+sessions:
+  - id: prog-git-day
+    name: Git day
+    tree: programming
+    for: [student]
+    length: 120
+    summary: The terminal and git from the beginning, ending with a pull request on the skill tree.
+    run_by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}
+    before: [base-welcome]
+    assumes: [onb-github]
+    prepare:
+      - Laptops with git installed and each person's GitHub account linked
+      - Bibbidi-Bobbidi-Bash open (skills.raptacon.com/bash)
+    plan:
+      - {step: "What is version control? (the 6-minute video)", minutes: 10, training: [base-git]}
+      - {step: "Bibbidi-Bobbidi-Bash: Terminal, Beginner track", minutes: 30, training: [prog-command-line]}
+      - {step: "Bibbidi-Bobbidi-Bash: Git, Beginner track", minutes: 30, training: [base-git]}
+      - {step: "Clone the skill tree, branch, improve a skill's description, commit and push", minutes: 30, training: [base-git]}
+      - {step: "Open the pull request, answer a review comment, and add a .gitignore entry", minutes: 20, training: [prog-pull-requests]}
+    signs_off: [base-git, prog-pull-requests]
+
+  - id: prog-terminal
+    name: Terminal
+    tree: programming
+    for: [student]
+    length: 60
+    summary: Get around a computer without a mouse, in bash and in PowerShell.
+    run_by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}
+    before: [prog-git-day]
+    prepare:
+      - A Mac or Linux laptop and a Windows laptop (the driver station)
+    plan:
+      - {step: "Folders and files: pwd, ls, cd, mkdir, cp, mv, rm, cat, less", minutes: 20, training: [prog-command-line]}
+      - {step: "Pipes and redirects: grep a command's output, then save it to a file", minutes: 15}
+      - {step: The same folder and file steps in PowerShell, minutes: 25}
+    signs_off: [prog-command-line]
+
+  - id: prog-python-day
+    name: Python basics
+    tree: programming
+    for: [student]
+    length: 120
+    summary: Python 3 from Hello World - variables, if/else and loops; functions as homework.
+    run_by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}
+    before: [prog-terminal, base-kanban]
+    prepare:
+      - Laptops with Python 3 and an editor
+      - The Intro to Python homework repos
+    plan:
+      - {step: "Homework 1: variables and print()", minutes: 35, training: [prog-python-basics]}
+      - {step: "Homework 2: if/else", minutes: 35}
+      - {step: "Homework 3: loops", minutes: 40}
+      - {step: "Homework 4 (functions) goes home", minutes: 10}
+    signs_off: [prog-python-basics]
+
+  - id: prog-classes-sim
+    name: Classes, the sim and WPILib
+    tree: programming
+    for: [student]
+    length: 120
+    summary: Classes and imports, a virtual environment, robot code in the simulator, and how robot.py is laid out.
+    run_by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}
+    before: [prog-python-day]
+    prepare:
+      - "Homework 4 (functions) done"
+      - RobotPy installable on every laptop
+    plan:
+      - {step: "Homework 5: classes, objects and imports", minutes: 35, training: [prog-python-objects]}
+      - {step: "Make a virtual environment, install RobotPy, and run robot code in the simulator", minutes: 35, training: [prog-debugging]}
+      - {step: "Read an error message and fix a planted bug", minutes: 20, training: [prog-debugging]}
+      - {step: "What WPILib and RobotPy are, how robot.py is laid out, and finding things in the docs", minutes: 30, training: [prog-libraries-docs]}
+    signs_off: [prog-python-objects, prog-debugging, prog-libraries-docs]
+
+  - id: prog-robot-readiness
+    name: Robot readiness
+    tree: programming
+    for: [student]
+    length: 120
+    summary: The robot's electrical parts, batteries, the Driver Station, and deploying code - everything before the Cone drill.
+    run_by: {role: subteam-mentor, tree: programming}
+    before: [prog-classes-sim]
+    assumes: [onb-safety-test]
+    prepare:
+      - A robot on blocks, or a clear area
+      - Charged, labeled batteries and the battery cart
+      - Driver Station laptops with the robot code cloned
+    plan:
+      - {step: "Robot tour - name each part of the electrical system and point to it", minutes: 25, training: [elec-robot-tour]}
+      - {step: "Battery 101 - charge, check, label, carry, connect", minutes: 25, training: [elec-battery-safety]}
+      - {step: "Driver Station basics - status lights, 'Enabling!', disable, e-stop", minutes: 30, training: [prog-ds-basics]}
+      - {step: "Deploy a small change, then find a planted error in the console", minutes: 40, training: [prog-deploy]}
+    signs_off: [elec-robot-tour, elec-battery-safety, prog-ds-basics, prog-deploy]
+
+  - id: prog-cone-drill-1
+    name: "Cone drill, step 1"
+    tree: programming
+    for: [student]
+    length: 120
+    summary: Drive one side of a robot - motor groups, an Xbox controller, reading a joystick axis.
+    run_by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}
+    before: [prog-robot-readiness]
+    prepare:
+      - A drive base on blocks and a set of cones
+      - The Skills-Challenges repo cloned
+    plan:
+      - {step: "Read step 1's challenge and run its tests", minutes: 15, training: [prog-cone-drill-1-2]}
+      - {step: Write the code until the tests pass in the simulator, minutes: 60}
+      - {step: "Deploy, enable ('Enabling!') and drive one side", minutes: 45}
+    signs_off: [{item: prog-cone-drill-1-2, part: step1}]
+
+  - id: prog-cone-drill-2
+    name: "Cone drill, step 2"
+    tree: programming
+    for: [student]
+    length: 120
+    summary: Turn step 1 into a drivetrain subsystem with tank drive, and drive the cones.
+    run_by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}
+    before: [prog-cone-drill-1]
+    prepare:
+      - A drive base and a set of cones
+    plan:
+      - {step: "Read step 2's challenge and run its tests", minutes: 15, training: [prog-cone-drill-1-2]}
+      - {step: Build the drivetrain subsystem until the tests pass, minutes: 60}
+      - {step: Deploy and drive the cone course, minutes: 45}
+    signs_off: [{item: prog-cone-drill-1-2, part: step2}]
