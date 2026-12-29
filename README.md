@@ -94,6 +94,7 @@ Mentors and students are encouraged to add and improve skills.
 | `content/raptacon/team.yml` | Team name/number and when the season rolls over |
 | `content/raptacon/tiers.yml` | The Novice-Master ladder: hours, supervision and verification per tier |
 | `content/raptacon/hybrids.yml` | Hybrids: Journeyman in two trees, with suggested projects |
+| `content/raptacon/sessions/*.yml` | Group sessions a mentor can run, in order, and the skills each one signs off (fields in `programming.yml`) |
 
 ## Setup
 
