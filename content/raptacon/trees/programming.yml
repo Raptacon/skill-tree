@@ -285,13 +285,18 @@ items:
   - id: prog-autonomous
     tier: 2
     name: Autonomous routines
-    description: Time-based (open-loop) autonomous actions.
+    description: >-
+      Time-based (open-loop) autonomous routines - timed steps run in sequence,
+      in parallel and against a deadline, picked on a dashboard chooser. The
+      first of the autonomous skills: distance and angle, odometry, and path
+      following come at Expert.
     roles: [student]
     kind: check
     requires: [prog-commands-v2]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}}
     training:
       - {type: repo, label: "Cone drill step 4", url: "https://github.com/Raptacon/Skills-Challenges/tree/main/cone_drill_west_coast/challenge_step_4"}
+      - {type: doc, label: "WPILib: Command compositions", url: "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-compositions.html"}
     renews: permanent
     visibility: public
 
@@ -398,6 +403,56 @@ items:
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: programming}, {role: lead-mentor}]}}
     training:
       - {type: doc, label: "WPILib: Introduction to PID", url: "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html"}
+    renews: permanent
+    visibility: public
+
+  - id: prog-auto-closed-loop
+    tier: 3
+    name: Autonomous by distance and angle
+    description: >-
+      Drive a measured distance with the encoders and turn an exact angle with
+      the gyro, so an autonomous routine ends in the same place whatever the
+      battery level.
+    roles: [student]
+    kind: check
+    requires: [prog-autonomous, prog-pid]
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: programming}, {role: lead-mentor}]}}
+    training:
+      - {type: doc, label: "WPILib: Encoders - software", url: "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/encoders-software.html"}
+      - {type: doc, label: "WPILib: Gyroscopes - software", url: "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/gyros-software.html"}
+    renews: permanent
+    visibility: public
+
+  - id: prog-auto-odometry
+    tier: 3
+    name: Odometry
+    description: >-
+      Track where the robot is on the field from the encoders and the gyro,
+      show it on the dashboard's field, and reset it from a known starting
+      position.
+    roles: [student]
+    kind: check
+    requires: [prog-auto-closed-loop]
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: programming}, {role: lead-mentor}]}}
+    training:
+      - {type: doc, label: "WPILib: Differential drive odometry", url: "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/differential-drive-odometry.html"}
+      - {type: doc, label: "WPILib: The Field2d widget", url: "https://docs.wpilib.org/en/stable/docs/software/dashboards/glass/field2d-widget.html"}
+    renews: permanent
+    visibility: public
+
+  - id: prog-auto-paths
+    tier: 3
+    name: Path following
+    description: >-
+      Plan a path in PathPlanner and have the robot follow it using odometry -
+      in the simulator, then on a robot.
+    roles: [student]
+    kind: check
+    requires: [prog-auto-odometry]
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: programming}, {role: lead-mentor}]}}
+    training:
+      - {type: doc, label: PathPlanner, url: "https://pathplanner.dev/home.html"}
+      - {type: doc, label: "PathPlanner: Follow a single path", url: "https://pathplanner.dev/pplib-follow-a-single-path.html"}
     renews: permanent
     visibility: public
 
