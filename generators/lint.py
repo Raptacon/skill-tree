@@ -78,6 +78,18 @@ def strip_passed(by):
     return {k: strip_passed(v) if k in ("any_of", "all_of") else v for k, v in by.items()}
 
 
+def passed_leaves(by):
+    """Every `{passed: ...}` leaf in a rule, through any_of / all_of."""
+    if isinstance(by, list):
+        return [leaf for b in by for leaf in passed_leaves(b)]
+    if not isinstance(by, dict):
+        return []
+    leaves = [by] if "passed" in by else []
+    for key in ("any_of", "all_of"):
+        leaves += passed_leaves(by.get(key, []))
+    return leaves
+
+
 def passed_leaf_roles(by):
     """Roles that narrow a `passed` leaf, which may be any member role."""
     if isinstance(by, list):
@@ -188,6 +200,10 @@ def lint_sessions():
         # run_by is who may lead it, students included; subject_mentor is the accountable adult
         roles = set(by_roles(strip_passed(sn.get("run_by"))))
         problems += [f"{where}: run_by '{r}' isn't a sign-off role" for r in sorted(roles - allowed)]
+        problems += [f"{where}: run_by passed with a tree needs a role" for leaf in passed_leaves(sn.get("run_by"))
+                     if "tree" in leaf and "role" not in leaf]
+        problems += [f"{where}: run_by passed has unknown key '{k}'" for leaf in passed_leaves(sn.get("run_by"))
+                     for k in sorted(set(leaf) - {"passed", "role", "tree"})]
         problems += [f"{where}: run_by passed role '{r}' isn't a role" for r in
                      sorted(set(passed_leaf_roles(sn.get("run_by"))) - allowed - member)]
         for passed in by_passed(sn.get("run_by")):
