@@ -235,7 +235,15 @@ items:
     requires: [prog-cone-drill-1-2]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}}
     training:
+      - {type: repo, label: "Sensors practical", url: "https://github.com/Raptacon/Skills-Challenges/tree/main/practicals/sensors"}
       - {type: doc, label: "WPILib: Sensors", url: "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/index.html"}
+    practical:
+      summary: "The Sensors practical: a breakbeam and an encoder, in the simulator and then on labbot."
+      steps:
+        - "Pass the checks: python -m robotpy test in practicals/sensors/challenge."
+        - "Show it in the simulator: break the beam, turn the encoder, and watch the dashboard."
+        - "Show it on labbot: a hand through the beam counts once, and one wheel turn reads about 18.85 in."
+        - "Answer two or three of the mentor's questions."
     renews: permanent
     visibility: public
 
@@ -248,7 +256,15 @@ items:
     requires: [prog-cone-drill-1-2]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}}
     training:
+      - {type: repo, label: "Motors practical", url: "https://github.com/Raptacon/Skills-Challenges/tree/main/practicals/motors"}
       - {type: doc, label: "WPILib: Motors", url: "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/index.html"}
+    practical:
+      summary: "The Motors practical: a leader and a follower TalonFX, in the simulator and then on labbot."
+      steps:
+        - "Set and label the CAN IDs in Phoenix Tuner X, with a mentor."
+        - "Pass the checks: python -m robotpy test in practicals/motors/challenge."
+        - "Show it on labbot: A and B move the leader 5 turns and back, and the follower doesn't fight it."
+        - "Answer two or three of the mentor's questions."
     renews: permanent
     visibility: public
 
@@ -261,7 +277,15 @@ items:
     requires: [prog-cone-drill-1-2]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}}
     training:
+      - {type: repo, label: "Commands practical", url: "https://github.com/Raptacon/Skills-Challenges/tree/main/practicals/commands"}
       - {type: doc, label: "WPILib: Command-based programming", url: "https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html"}
+    practical:
+      summary: "The Commands practical: rebuild greenbot's TimedRobot as commands, triggers and composed autos."
+      steps:
+        - "Pass the checks: python -m robotpy test in practicals/commands/challenge."
+        - "Show it in the simulator: drive, slow mode, both autos from the chooser, and B stopping an auto."
+        - "Show it on greenbot, on blocks and then on the floor with a mentor."
+        - "Answer two or three of the mentor's questions."
     renews: permanent
     visibility: public
 
@@ -276,9 +300,17 @@ items:
     requires: [prog-commands-v2]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}}
     training:
+      - {type: repo, label: "Controls practical", url: "https://github.com/Raptacon/Skills-Challenges/tree/main/practicals/controls"}
       - {type: repo, label: "Cone drill step 3", url: "https://github.com/Raptacon/Skills-Challenges/tree/main/cone_drill_west_coast/challenge_step_3"}
       - {type: doc, label: "WPILib: Joysticks", url: "https://docs.wpilib.org/en/stable/docs/software/basic-programming/joystick.html"}
       - {type: doc, label: "WPILib: Binding commands to triggers", url: "https://docs.wpilib.org/en/stable/docs/software/commandbased/binding-commands-to-triggers.html"}
+    practical:
+      summary: "The Controls practical: arcade drive, a tank toggle, precision mode and operator nudges on greenbot."
+      steps:
+        - "Pass the checks: python -m robotpy test in practicals/controls/challenge."
+        - "Show it in the simulator with two controllers."
+        - "Show it on greenbot: drive in each mode, and have a second person nudge it with the D-pad."
+        - "Answer two or three of the mentor's questions."
     renews: permanent
     visibility: public
 
@@ -295,8 +327,16 @@ items:
     requires: [prog-commands-v2]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: programming}, {role: subteam-mentor, tree: programming}]}}
     training:
+      - {type: repo, label: "Autonomous practical", url: "https://github.com/Raptacon/Skills-Challenges/tree/main/practicals/autonomous"}
       - {type: repo, label: "Cone drill step 4", url: "https://github.com/Raptacon/Skills-Challenges/tree/main/cone_drill_west_coast/challenge_step_4"}
       - {type: doc, label: "WPILib: Command compositions", url: "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-compositions.html"}
+    practical:
+      summary: "The Autonomous practical: timed routines from sequence, parallel and deadline groups, on greenbot."
+      steps:
+        - "Pass the checks: python -m robotpy test in practicals/autonomous/challenge."
+        - Show each routine in the simulator from the Auto chooser.
+        - "On greenbot: measure the 180 degree turn, run both routines, and compare Two piece on a full and a tired battery."
+        - "Answer two or three of the mentor's questions."
     renews: permanent
     visibility: public
 
