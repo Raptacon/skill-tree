@@ -106,22 +106,20 @@ sessions:
     name: Robot readiness
     tree: programming
     for: [student]
-    length: 120
-    summary: The robot's electrical parts, batteries, the Driver Station, and deploying code - everything before the Cone drill.
+    length: 90
+    summary: The Driver Station and deploying code - everything before the Cone drill. The robot tour and Battery 101 come first, with electronics.
     run_by: {role: subteam-mentor, tree: programming}
     subject_mentor: {role: subteam-mentor, tree: programming}
-    before: [prog-classes-sim]
+    before: [prog-classes-sim, elec-robot-battery]
     assumes: [onb-safety-test]
     prepare:
       - A robot on blocks, or a clear area
-      - Charged, labeled batteries and the battery cart
+      - Charged, labeled batteries
       - Driver Station laptops with the robot code cloned
     plan:
-      - {step: "Robot tour - name each part of the electrical system and point to it", minutes: 25, training: [elec-robot-tour]}
-      - {step: "Battery 101 - charge, check, label, carry, connect", minutes: 25, training: [elec-battery-safety]}
-      - {step: "Driver Station basics - status lights, 'Enabling!', disable, e-stop", minutes: 30, training: [prog-ds-basics]}
-      - {step: "Deploy a small change, then find a planted error in the console", minutes: 40, training: [prog-deploy]}
-    signs_off: [elec-robot-tour, elec-battery-safety, prog-ds-basics, prog-deploy]
+      - {step: "Driver Station basics - status lights, 'Enabling!', disable, e-stop", minutes: 40, training: [prog-ds-basics]}
+      - {step: "Deploy a small change, then find a planted error in the console", minutes: 50, training: [prog-deploy]}
+    signs_off: [prog-ds-basics, prog-deploy]
 
   - id: prog-cone-drill-1
     name: "Cone drill, step 1"

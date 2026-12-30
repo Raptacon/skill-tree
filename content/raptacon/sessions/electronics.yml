@@ -1,0 +1,123 @@
+# Electronics' starter set: the sessions that take a new electronics member from
+# the Welcome to wiring labbot for programming's practicals. Fields are
+# documented in programming.yml. Electronics mentors run them; the robot tour and
+# Battery 101 are one session shared with programming. The tour and the control
+# system describe the roboRIO: recheck them when the robots move to Systemcore.
+
+sessions:
+  - id: elec-robot-battery
+    name: Robot and battery
+    tree: electronics
+    for: [student]
+    length: 60
+    summary: The robot's electrical parts and the battery - for electronics and programming together.
+    run_by: {any_of: [{role: subteam-mentor, tree: electronics}, {role: subteam-mentor, tree: programming}]}
+    subject_mentor: {role: subteam-mentor, tree: electronics}
+    before: [base-welcome]
+    prepare:
+      - A robot on blocks, or a clear area
+      - Charged, labeled batteries, the charger and the battery cart
+    plan:
+      - {step: "Robot tour - name each part of the electrical system, say what it does and point to it", minutes: 30, training: [elec-robot-tour]}
+      - {step: "Battery 101 - lead-acid vs. lithium, charge, check, label, carry, connect", minutes: 30, training: [elec-battery-safety]}
+    signs_off: [elec-robot-tour, elec-battery-safety]
+
+  - id: elec-electricity
+    name: Electricity, tools and wire
+    tree: electronics
+    for: [student]
+    length: 120
+    summary: Voltage, current, fuses and the multimeter, then choosing the right wire.
+    run_by: {role: subteam-mentor, tree: electronics}
+    subject_mentor: {role: subteam-mentor, tree: electronics}
+    before: [base-welcome]
+    prepare:
+      - A multimeter per pair, a robot battery, and a cable with a hidden break
+      - ESD wrist straps
+      - Samples of power, signal and CAN wire in several gauges
+    plan:
+      - {step: "Voltage, current, signals, fuses and insulation", minutes: 30, training: [elec-electric-know-how]}
+      - {step: "The multimeter: measure a battery, then find the broken wire with the continuity test", minutes: 30, training: [elec-electric-know-how]}
+      - {step: "ESD: ground yourself before touching a board", minutes: 10, training: [elec-electric-know-how]}
+      - {step: "Wire: power, signal and CAN; gauges and what each carries; our wire colors", minutes: 50, training: [elec-safe-wiring]}
+    signs_off: [elec-electric-know-how, elec-safe-wiring]
+
+  - id: elec-connectors-crimping
+    name: Connectors and crimping
+    tree: electronics
+    for: [student]
+    length: 120
+    summary: The ways we join wires, then crimp each of our connectors and pull-test it.
+    run_by: {role: subteam-mentor, tree: electronics}
+    subject_mentor: {role: subteam-mentor, tree: electronics}
+    before: [elec-electricity]
+    prepare:
+      - The crimpers for each connector, and wire strippers
+      - Anderson SB50 and Powerpole, ferrules, Molex, Wago and ring terminals
+      - Scrap wire for practice
+    plan:
+      - {step: "Connectors: crimp, clamp, solder, screw and ring terminals - where each is used", minutes: 30, training: [elec-connectors-overview]}
+      - {step: "Crimp each termination with the mentor watching, and pull-test every one", minutes: 75, training: [elec-crimping]}
+      - {step: "Practice: a good and a bad crimp side by side - how to tell", minutes: 15, training: [elec-crimping]}
+    signs_off: [elec-connectors-overview, elec-crimping]
+
+  - id: elec-control-system
+    name: The control system
+    tree: electronics
+    for: [student]
+    length: 120
+    summary: The robot controller, power distribution, motors and controllers, and the CAN bus - on labbot.
+    run_by: {role: subteam-mentor, tree: electronics}
+    subject_mentor: {role: subteam-mentor, tree: electronics}
+    before: [elec-robot-battery, elec-electricity]
+    prepare:
+      - Labbot, powered off, with its robot controller and power distribution
+      - "One of each motor we use (NEO, NEO 550, Vortex, Kraken X60 and X44)"
+      - CAN wire, a CAN hub and a SPARK MAX cable
+    plan:
+      - {step: "The robot controller, NAV module, power distribution and voltage regulators in detail", minutes: 35, training: [elec-controllers-overview]}
+      - {step: "The motors we use and the controllers that drive them", minutes: 30, training: [elec-motors-overview]}
+      - {step: "CAN: the daisy chain, the wires, hubs and cables - follow labbot's bus from end to end", minutes: 40, training: [elec-can-bus]}
+      - {step: "Questions and the sign-off", minutes: 15}
+    signs_off: [elec-controllers-overview, elec-motors-overview, elec-can-bus]
+
+  - id: elec-soldering-day
+    name: Soldering
+    tree: electronics
+    for: [student]
+    length: 120
+    summary: Solder safely and well - tin, join and heat-shrink - with a mentor in the room.
+    run_by: {role: subteam-mentor, tree: electronics}
+    subject_mentor: {role: subteam-mentor, tree: electronics}
+    before: [elec-electricity]
+    prepare:
+      - "A ventilated space: the mentor checks the airflow and the fume extractor before anyone heats an iron"
+      - Irons, stands, solder, flux, heat-shrink and a heat gun
+      - Safety glasses for everyone
+      - Samples of good and bad joints, and practice wire and connectors
+    plan:
+      - {step: "Safety: ventilation, hot irons, where to rest them, washing hands after", minutes: 15, training: [elec-soldering]}
+      - {step: "Principles of soldering, and the good and bad samples", minutes: 25, training: [elec-soldering]}
+      - {step: "Practice 1: wire on a connector, then heat-shrink", minutes: 40, training: [elec-soldering]}
+      - {step: "Practice 2: wire on wire, then heat-shrink", minutes: 40, training: [elec-soldering]}
+    signs_off: [elec-soldering]
+
+  - id: elec-labbot-day
+    name: Wire labbot with programming
+    tree: electronics
+    for: [student]
+    length: 120
+    summary: The milestone - wire labbot for the Sensors and Motors practicals, with programming setting the IDs and running their code.
+    run_by: {role: subteam-mentor, tree: electronics}
+    subject_mentor: {role: subteam-mentor, tree: electronics}
+    before: [elec-connectors-crimping, elec-control-system]
+    prepare:
+      - "Labbot, and the hardware in LABBOT.md for the Sensors and Motors practicals: a breakbeam, an encoder and two TalonFX"
+      - Wire, connectors, crimpers and the label maker
+      - A programming lead or mentor, with a laptop that has Phoenix Tuner X and the practicals' code
+    plan:
+      - {step: "The sensors and switches on the robot, and what each tells the code", minutes: 20, training: [elec-sensors-overview]}
+      - {step: "Wire the power and CAN for the two TalonFX, then the breakbeam and the encoder", minutes: 60, training: [elec-wire-labbot]}
+      - {step: "The mentor's check, power on, set and label the CAN IDs with programming", minutes: 20, training: [elec-wire-labbot]}
+      - {step: "Programming runs the Sensors and Motors code on it", minutes: 20, training: [elec-wire-labbot]}
+    signs_off: [elec-sensors-overview, elec-wire-labbot]
