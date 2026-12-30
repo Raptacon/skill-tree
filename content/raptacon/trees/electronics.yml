@@ -328,6 +328,33 @@ items:
     renews: permanent
     visibility: public
 
+  - id: elec-wire-labbot
+    tier: 2
+    branch: components
+    name: Wire labbot for a practical
+    description: >-
+      The first real job: wire labbot's hardware for one of programming's
+      practicals - power, CAN and a sensor - so their code runs on it. After
+      this you're a working member of the subteam.
+    roles: [student]
+    kind: check
+    requires: [elec-controllers-overview, elec-motors-overview, elec-sensors-overview, elec-can-bus, elec-crimping]
+    verify: {method: signoff, by: {role: subteam-mentor, tree: electronics}}
+    training:
+      - {type: repo, label: "Labbot wiring for the practicals", url: "https://github.com/Raptacon/Skills-Challenges/blob/main/practicals/LABBOT.md"}
+      - {type: doc, label: "WPILib: Wiring the FRC control system", url: "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/how-to-wire-a-robot.html"}
+    practical:
+      summary: "With a programming lead or mentor, wire labbot for the Sensors and Motors practicals (LABBOT.md)."
+      steps:
+        - "Power: two motor controllers on breakered channels of the power distribution, wire sized for the breaker, crimped and pull-tested."
+        - "CAN: the two TalonFX in the daisy chain between the robot controller and the power distribution, terminated at the end."
+        - "Sensors: the breakbeam on DIO 0 and the encoder on DIO 1 and 2."
+        - "IDs: set each motor's CAN ID with programming, and label it with its ID and firmware version on the label maker."
+        - "It works: programming's Sensors and Motors code runs on what you wired."
+        - "Tidy and safe: wires secured and strain-relieved, nothing bare, and the mentor's check before power goes on."
+    renews: permanent
+    visibility: public
+
   # ---------------------------------------------------------------- Expert
   - id: elec-motors-deep-dive
     tier: 3
