@@ -1,0 +1,91 @@
+# Strategy's starter set: the rules, scouting, and presenting at a strategy
+# meeting. Fields are documented in programming.yml. A strategy lead or mentor
+# runs them. Driving has its own sessions (drive.yml).
+
+sessions:
+  - id: strat-kickoff
+    name: Kickoff weekend
+    tree: strategy
+    for: [student, mentor]
+    length: 240
+    summary: Each season - watch the game reveal, read the Game Manual together, and start the season's strategy.
+    run_by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}
+    before: [base-welcome]
+    prepare:
+      - The kickoff stream on a big screen, and the Game Manual once its password is out
+      - Whiteboards, and the field drawings printed
+    plan:
+      - {step: "Watch the reveal and the field tour", minutes: 60}
+      - {step: "Read the Game Manual's match, scoring and robot rules in small groups, then share", minutes: 90, training: [strat-game-rules-test]}
+      - {step: "First strategy session: how do we score, and what must the robot do?", minutes: 90}
+    signs_off: []
+
+  - id: strat-rules-day
+    name: Rules day
+    tree: strategy
+    for: [student]
+    length: 120
+    summary: How a match runs, how points are scored, fouls and the rules that matter most - then the rules test.
+    run_by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}
+    subject_mentor: {role: subteam-mentor, tree: strategy}
+    before: [base-welcome]
+    prepare:
+      - "The Game Manual, and the season's rules test (the last season's before kickoff)"
+    plan:
+      - {step: "A match from start to finish: periods, scoring, ranking points", minutes: 40, training: [strat-game-rules-test]}
+      - {step: "Fouls and the rules drivers break most", minutes: 30, training: [strat-game-rules-test]}
+      - {step: "The rules test - every question right, with a why for each", minutes: 50, training: [strat-game-rules-test]}
+    signs_off: [strat-game-rules-test]
+
+  - id: strat-scouting-day
+    name: Scouting day
+    tree: strategy
+    for: [student]
+    length: 120
+    summary: Scoutradioz on recorded matches, then pit scouting practice.
+    run_by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}
+    subject_mentor: {role: subteam-mentor, tree: strategy}
+    before: [base-welcome]
+    prepare:
+      - Scoutradioz set up for practice, and recorded matches from last season
+      - The pit scouting question list, and our team and scouting handouts
+    plan:
+      - {step: "Scoutradioz: what each field means", minutes: 20, training: [strat-objective-scouting]}
+      - {step: "Scout recorded matches, then compare with a lead's data", minutes: 60, training: [strat-objective-scouting]}
+      - {step: "Pit scouting: practice the questions and the handouts on each other", minutes: 40, training: [strat-pit-scouting]}
+    signs_off: [strat-objective-scouting, strat-pit-scouting]
+
+  - id: strat-subjective-day
+    name: Subjective scouting
+    tree: strategy
+    for: [student]
+    length: 120
+    summary: The Scouting milestone - rate driver skill, defense and reliability on recorded qualification matches.
+    run_by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}
+    subject_mentor: {role: subteam-mentor, tree: strategy}
+    before: [strat-scouting-day]
+    prepare:
+      - Recorded qualification matches, and the team's rating scale
+    plan:
+      - {step: "What good driving, defense and reliability look like - with clips", minutes: 30, training: [strat-subjective-scouting]}
+      - {step: "Scout a set of matches: ratings and notes", minutes: 60, training: [strat-subjective-scouting]}
+      - {step: "Compare ratings with a lead's, and talk through the differences", minutes: 30, training: [strat-subjective-scouting]}
+    signs_off: [strat-subjective-scouting]
+
+  - id: strat-strategy-meeting
+    name: Strategy meeting
+    tree: strategy
+    for: [student]
+    length: 120
+    summary: The Strategy milestone - analyze another team from match video and present it.
+    run_by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}
+    subject_mentor: {role: subteam-mentor, tree: strategy}
+    before: [strat-rules-day]
+    prepare:
+      - "Homework before: each person picks a team and watches their matches"
+      - A screen for match video
+    plan:
+      - {step: "Each person presents a team's strategy, with video", minutes: 90, training: [strat-strategy-meetings]}
+      - {step: "What we learn or use from them", minutes: 30, training: [strat-strategy-meetings]}
+    signs_off: [strat-strategy-meetings]

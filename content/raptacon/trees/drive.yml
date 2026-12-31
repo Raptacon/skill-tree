@@ -1,0 +1,126 @@
+# Drive - driving the robot, open to anyone on the team: drivers, operators,
+# drive coaches, human players and technicians come from every subteam. Drive
+# Team seats are picked by tryout before build season; this tree gets you ready
+# to try out. It reuses the Strategy tree's game rules test, Electronics'
+# Battery 101 and Safety's robot handling, and works hand in hand with
+# Strategy. Who holds a seat is in the roster, not here. Fields as documented in
+# onboarding.yml; items use `tier` instead of `section`.
+
+tree:
+  id: drive
+  name: Drive
+  kind: specialization
+  parent_trees: [strategy]
+  authored_by:
+    - {name: Chris Hirsch, github: ChrisHirsch}
+  created_at: 2026-12-30
+  updated_at: 2026-12-30
+  badge:
+    name: Ready to Try Out
+    description: You know the rules, the robot and the batteries, you've driven the cone course - you can try out for the Drive Team.
+  description: >-
+    Drive our robot. Learn the game's rules, the robot inside out, batteries and
+    safe handling, then drive the RC and robot cone courses. Drive Team seats
+    (driver, operator, drive coach, human player, technician) are picked by
+    tryout before build season; this tree gets you ready to try out.
+
+items:
+  # ---------------------------------------------------------------- Novice
+  - {ref: strat-game-rules-test, tier: 1}
+  - {ref: elec-battery-safety, tier: 1}
+
+  - id: strat-rc-cone-course
+    tier: 1
+    name: RC cone course
+    description: Drive an RC car through the cone course three times. Your best time is recorded.
+    roles: [student]
+    kind: timed
+    runs: 3
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
+    training:
+      - {type: session, label: Cone course setup and a practice lap}
+    renews: season
+    visibility: public
+
+  - id: strat-drive-gate
+    tier: 1
+    name: Drive team gate
+    safety: true
+    description: >-
+      Pass the drive team gate quiz - the rules every season shares, field
+      safety, cards and how our drive team works. Together with last season's
+      game rules test, it's the way in to driving.
+    roles: [student]
+    kind: score
+    pass_score: 100
+    requires: [strat-game-rules-test]
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
+    training:
+      - {type: doc, label: The drive team checklist, url: "https://docs.google.com/document/d/1K9Gcvyovt-huFC-B3mxIss-pujtFLUHwXVgj2CyBPFY/edit"}
+    renews: season
+    visibility: public
+
+  - id: strat-robot-knowledge
+    tier: 1
+    name: Robot knowledge
+    description: >-
+      Explain every mechanism on the robot from the bottom up, what each control
+      does, and how to recover from the common failures (brownout, lost
+      connection, a jammed mechanism).
+    roles: [student]
+    kind: check
+    requires: [base-robot-game]
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
+    renews: season
+    visibility: public
+
+  # ---------------------------------------------------------------- Journeyman
+  - {ref: safe-robot-handling, tier: 2}
+
+  - id: strat-robot-cone-course
+    tier: 2
+    name: Robot cone course
+    safety: true
+    description: >-
+      Drive the robot through the cone course three times with a drive coach or
+      mentor watching. Your best time is recorded - this makes you eligible to
+      try out for the Drive Team.
+    roles: [student]
+    kind: timed
+    runs: 3
+    requires: [strat-rc-cone-course, strat-robot-knowledge, strat-drive-gate, elec-battery-safety]
+    verify:
+      method: signoff
+      by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}
+    practical:
+      summary: "Three timed runs on last season's robot or a swerve chassis, with a drive coach or mentor watching."
+      steps:
+        - "Before you drive: a charged, checked battery in, the robot on the floor with space around it, everyone in safety glasses."
+        - "Call 'Enabling!' and wait for the area to clear; know where the disable and e-stop are."
+        - "Drive the course three times: field-relative swerve, smooth and in control - a cone hit adds time."
+        - "Disable, then walk the coach through what you'd do on a brownout or a lost connection."
+    renews: season
+    visibility: public
+
+  # ---------------------------------------------------------------- Expert
+  - id: strat-drive-checklist
+    tier: 3
+    name: Season drive team checklist
+    description: >-
+      Update the drive team checklist for this season's robot and game - before
+      queueing, in queue, on the field, at the driver station and after the
+      round - and get the drive team using it every match.
+    roles: [student]
+    kind: check
+    requires: [strat-robot-cone-course, safe-robot-handling]
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}}
+    practical:
+      summary: Own the checklist the drive team runs every match.
+      steps:
+        - After kickoff, go through last season's checklist with the drive team and programming
+        - Add what this robot and game need (battery, code version, auto selection, game pieces)
+        - Run it in practice matches and fix what the drive team skips or trips on
+    training:
+      - {type: doc, label: The drive team checklist, url: "https://docs.google.com/document/d/1K9Gcvyovt-huFC-B3mxIss-pujtFLUHwXVgj2CyBPFY/edit"}
+    renews: season
+    visibility: public
