@@ -1,11 +1,15 @@
-# Marketing & Media - the team's image: annual theme, T-shirts, pit design,
-# promotional material, photos and video of every event, website and socials
-# (handbook 3.4). Fields as documented in onboarding.yml; items use `tier`
-# (tiers.yml: Novice 1 .. Master 4) instead of `section`.
+# Marketing & Outreach - the Marketing subteam (handbook 3.4, outreach in
+# 3.4g). Two tracks in one subteam; each item's `track` says which. Marketing
+# makes things: the theme, T-shirts, pit, posters, photos and video, the
+# website, socials and the sponsor packet. Outreach takes them out: sponsor
+# pitches and thank-yous, award submissions and community programs. The tracks
+# lean on each other through `requires` and `training`. Fields as documented in
+# onboarding.yml; items use `tier` (tiers.yml: Novice 1 .. Master 4) instead of
+# `section`.
 
 tree:
   id: marketing
-  name: Marketing & Media
+  name: Marketing & Outreach
   kind: subteam
   requires: [base-choose-track]
   # Total team hours (all seasons) before a pass in that tier; the members portal
@@ -14,16 +18,19 @@ tree:
   authored_by:
     - {name: Chris Hirsch, github: ChrisHirsch}
   created_at: 2026-10-20
-  updated_at: 2026-10-30
+  updated_at: 2026-12-31
   description: >-
-    Raptacon's image: our theme, T-shirts, pit, posters, photos and video of
-    every event, the website and our socials. Pictures and video we share only
-    include people who've signed a media release.
+    Raptacon's image and its place in the community. Two tracks: Marketing makes
+    things - our theme, T-shirts, pit, posters, photos and video, the website,
+    socials and the sponsor packet. Outreach takes them out - pitching and
+    thanking sponsors, award submissions and community programs. Pictures and
+    video we share only include people who've signed a media release.
 
 items:
   # ---------------------------------------------------------------- Novice
   - id: mkt-social-basics
     tier: 1
+    track: Marketing
     name: Social media basics
     description: >-
       Post on the team's accounts following our brand and voice guidelines -
@@ -38,6 +45,7 @@ items:
 
   - id: mkt-event-photography
     tier: 1
+    track: Marketing
     name: Event photography
     description: Take usable photos at meetings, events, the pit and matches with a phone or camera.
     roles: [student]
@@ -50,6 +58,7 @@ items:
 
   - id: mkt-headshots
     tier: 1
+    track: Marketing
     name: Team headshots
     description: >-
       Take professional-style headshots of teammates for the team roster:
@@ -75,9 +84,28 @@ items:
     renews: permanent
     visibility: public
 
+  - id: out-team-pitch
+    tier: 1
+    track: Outreach
+    name: Team pitch
+    description: Explain the team's history, mission and sponsors to a stranger in under a minute.
+    roles: [student]
+    kind: check
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}]}}
+    practical:
+      summary: Give the pitch to a Marketing lead or mentor (or a visitor at an event).
+      steps:
+        - Who we are - FRC Team 3200, our school, how long we've competed.
+        - What we do - build a robot each season, plus outreach in the community.
+        - Who makes it possible - name at least two sponsors.
+        - Finish with how to get involved or support the team.
+    renews: permanent
+    visibility: public
+
   # ---------------------------------------------------------------- Journeyman
   - id: mkt-content-calendar
     tier: 2
+    track: Marketing
     name: Content calendar
     description: Plan and run the social content calendar across a build season or a competition weekend.
     roles: [student]
@@ -89,6 +117,7 @@ items:
 
   - id: mkt-photo-video-shoot
     tier: 2
+    track: Marketing
     name: Running a photo/video shoot
     description: Plan and run a shoot at a competition or event - pit, matches, robot reveal.
     roles: [student]
@@ -100,17 +129,26 @@ items:
 
   - id: mkt-pit-display
     tier: 2
+    track: Marketing
     name: Pit display
     description: Design, build and maintain the competition pit display.
     roles: [student]
     requires: [mkt-social-basics]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}]}}
+    practical:
+      summary: Set up the pit display for an event (or a practice setup at the shop), with a lead or mentor checking.
+      steps:
+        - "Lay out the pit: the team banner, the theme, and room for the robot and the drive team."
+        - "Place every sponsor's logo by level - platinum and gold largest - and check each one is current."
+        - "Put out the team handouts and the scouting sheets Strategy hands to other teams."
+        - "Take it down and pack it so the next setup goes faster, with a list of what's missing or broken."
     renews: permanent
     visibility: public
 
   - id: mkt-shirt-brand-design
     tier: 2
+    track: Marketing
     name: T-shirt and brand design
     description: >-
       Design the season's T-shirt (or another team graphic) using the brand kit -
@@ -125,9 +163,78 @@ items:
     renews: permanent
     visibility: public
 
+  - id: mkt-sponsor-packet
+    tier: 2
+    track: Marketing
+    name: Sponsor packet
+    description: >-
+      Make or update the sponsor packet - a one-pager and a short deck that
+      Outreach takes to every pitch: who we are, what we've done, the asks, and
+      what sponsors get at each level.
+    roles: [student]
+    requires: [out-team-pitch]
+    kind: check
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}]}}
+    training:
+      - {type: repo, label: Raptacon brand kit, url: "https://github.com/Raptacon/brand-kit"}
+    practical:
+      summary: Update the sponsor packet for this season, with a lead or mentor reviewing.
+      steps:
+        - "Tell the team's story the way the team pitch does: who we are, what we build, our outreach."
+        - "Add this season: the robot, events and results, with photos from people with a media release."
+        - "List the sponsor levels (bronze, silver, gold, platinum) and what each gets: logo placement on the shirt, robot and pit, posts, and thanks at events."
+        - "Leave room for the ask - money, food or other in-kind support - so Outreach can fit it to each business."
+        - Use the brand kit throughout, and export the one-pager as a PDF.
+    renews: season
+    visibility: public
+
+  - id: out-sponsor-recognition
+    tier: 2
+    track: Outreach
+    name: Sponsor recognition
+    description: Write sponsor thank-you notes and recognition posts, and keep sponsor logos current on team materials.
+    roles: [student]
+    requires: [out-team-pitch, mkt-social-basics]
+    kind: check
+    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}]}}
+    practical:
+      summary: Thank a sponsor, with a lead or mentor checking.
+      steps:
+        - "Write a thank-you note to a sponsor: what their support made possible this season."
+        - Write a recognition post that tags the sponsor, and publish it on the team's accounts.
+        - "Check the sponsor's logo on the website, shirts, robot and pit display: current, and at the size their level gets."
+    renews: permanent
+    visibility: public
+
+  - id: out-sponsor-pitch
+    tier: 2
+    track: Outreach
+    name: Pitch a sponsor
+    description: >-
+      The Outreach milestone. Prepare and give a pitch to a business, with a
+      mentor there: who we are, the ask, and what the sponsor gets back.
+    roles: [student]
+    requires: [out-team-pitch]
+    kind: check
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}}
+    training:
+      - {type: session, label: Sponsor pitch prep}
+      - {type: doc, label: The sponsor packet (Marketing track)}
+    practical:
+      summary: Pitch a real business, with a mentor there.
+      steps:
+        - "Research the business: what they make or sell, who we're meeting, and whether they sponsor anyone else."
+        - "Know the ask - money, food or other in-kind support - and what the sponsor gets back at its level (bronze, silver, gold or platinum): logo placement on the shirt, robot and pit, posts, and thanks at events."
+        - Do a dry run with a mentor, using the sponsor packet.
+        - Give your part of the pitch, and answer the sponsor's questions.
+        - "Send a thank-you within two days, whatever the answer."
+    renews: permanent
+    visibility: public
+
   # ---------------------------------------------------------------- Expert
   - id: mkt-media-analytics
     tier: 3
+    track: Marketing
     name: Media strategy and analytics
     description: Set the team's social strategy and use engagement analytics to adjust it.
     roles: [student]
@@ -137,13 +244,50 @@ items:
     renews: permanent
     visibility: public
 
+  - id: out-sponsor-communications
+    tier: 3
+    track: Outreach
+    name: Sponsor communications
+    description: Lead sponsor outreach - asks, season updates and renewal thank-yous.
+    roles: [student]
+    requires: [out-sponsor-recognition, out-sponsor-pitch]
+    kind: check
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}}
+    renews: permanent
+    visibility: public
+
+  - id: out-award-writing
+    tier: 3
+    track: Outreach
+    name: Award submission writing
+    description: Co-write an award submission - the Impact Award essay or a Woodie Flowers nomination.
+    roles: [student]
+    requires: [out-team-pitch]
+    kind: check
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}}
+    renews: permanent
+    visibility: public
+
   # ---------------------------------------------------------------- Master
   - id: mkt-owns-brand
     tier: 4
+    track: Marketing
     name: Owns brand and media strategy
     description: Own the team's brand and media strategy season to season, and train new members in it.
     roles: [student]
     requires: [mkt-media-analytics, mkt-shirt-brand-design]
+    kind: check
+    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}}
+    renews: permanent
+    visibility: public
+
+  - id: out-outreach-program
+    tier: 4
+    track: Outreach
+    name: Community outreach program
+    description: Design and lead a community outreach or STEM demo program.
+    roles: [student]
+    requires: [out-award-writing]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}}
     renews: permanent
