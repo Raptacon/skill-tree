@@ -161,14 +161,15 @@ items:
     visibility: mentors
 
   # ---------------------------------------------------------------- FIRST
-  # These four check themselves off. A lead mentor copies each person's status
+  # These five check themselves off. A lead mentor copies each person's status
   # from the FIRST Dashboard into the roster, and the onboarding sync
   # (Sync_FirstStatus.gs) records the items from those columns:
   #   Students_Active "FIRST Status": Registered, needs consent -> dashboard;
   #     Complete -> dashboard + consent
   #   Parents_Active "FIRST Consent": On record -> consent
   #   MentorsVolunteers_Active "FIRST Consent": On record -> dashboard + consent;
-  #     "FIRST YPP": Meets requirements -> ypp; "FIRST Training": Complete -> training
+  #     "FIRST YPP": Meets requirements -> ypp; "FIRST Screening": Complete -> screening;
+  #     "FIRST Training": Complete -> training
   # Any other value revokes. They have no verify.source.tab on purpose: a tab would
   # make the roster checks (Skills_Checks.gs) a second writer for the same items.
   - id: onb-first-dashboard
@@ -202,12 +203,12 @@ items:
     visibility: team
 
   - id: onb-first-ypp
-    name: FIRST Youth Protection (YPP) clearance
+    name: Agreed to FIRST's Youth Protection Policy
     description: >-
-      FIRST's Youth Protection Program clearance, required for every mentor: agree to
-      the Youth Protection Policy, complete the annual Youth Protection Training and
-      complete screening, all in the FIRST Dashboard. A lead mentor marks it on the
-      team roster when the Dashboard shows it meets requirements.
+      Agree to FIRST's Youth Protection Policy for the season, in the FIRST
+      Dashboard - required for every mentor. Screening and the Youth Protection
+      Training are their own items. A lead mentor marks it on the team roster when
+      the Dashboard shows it meets requirements.
     section: first
     roles: [mentor]
     kind: external
@@ -217,7 +218,29 @@ items:
     visibility: mentors
     training:
       - {type: link, label: FIRST Dashboard, url: "https://my.firstinspires.org/"}
-    notes: FRC Mentor Guide (rev. July 2026) - all mentors and lead coaches need YPP clearance.
+    notes: >-
+      FRC Mentor Guide (rev. July 2026) - all mentors and lead coaches need YPP
+      clearance: the policy (this item), screening (onb-first-screening) and the
+      Youth Protection Training (in onb-first-mentor-training).
+
+  - id: onb-first-screening
+    name: Finished FIRST's screening vendor
+    description: >-
+      Required for every mentor: log into the FIRST Dashboard and go on to FIRST's
+      screening vendor to complete screening. A lead mentor marks it on the team
+      roster from the FIRST Dashboard.
+    section: first
+    roles: [mentor]
+    kind: external
+    requires: [onb-first-dashboard]
+    verify: {method: auto, by: {role: lead-mentor}}   # recorded by the onboarding sync - see the comment above
+    renews: season
+    visibility: mentors
+    training:
+      - {type: link, label: FIRST Dashboard, url: "https://my.firstinspires.org/"}
+    notes: >-
+      Chaperoning parents and volunteers register with the district instead (the
+      onb-ccsd-* items).
 
   - id: onb-first-mentor-training
     name: FIRST Mentor Ready training path
@@ -235,18 +258,6 @@ items:
     visibility: team
     training:
       - {type: link, label: FIRST training catalog, url: "https://training.firstinspires.org/catalog"}
-
-  - id: onb-background-check
-    name: FIRST mentor background check
-    section: first
-    roles: [mentor]
-    kind: check
-    verify: {method: auto, source: {tab: MentorsVolunteers_Active, where: "Background Check Status = Completed"}}
-    notes: >-
-      Chaperoning parents and volunteers register with the district instead (the
-      onb-ccsd-* items).
-    renews: season          # TODO confirm policy; FIRST rescreens every four years
-    visibility: mentors
 
   # ---------------------------------------------------------------- district
   # Registering with the district is by invitation: after a season or more with the
