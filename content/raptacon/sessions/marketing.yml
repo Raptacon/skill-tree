@@ -1,0 +1,78 @@
+# Marketing & Outreach's starter set: the Outreach track, from the team pitch
+# to pitching a real sponsor and thanking them. Fields are documented in
+# programming.yml. A marketing lead or mentor runs them; a mentor is at every
+# meeting with a business.
+
+sessions:
+  - id: out-team-pitch-day
+    name: Team pitch
+    tree: marketing
+    for: [student]
+    length: 60
+    summary: Everyone learns the one-minute team pitch, gives it to the group, then to a lead or mentor.
+    run_by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    before: [base-welcome]
+    prepare:
+      - The team's history and this season's sponsor list
+    plan:
+      - {step: "What goes in the pitch: who we are, what we do, who makes it possible, how to help", minutes: 15, training: [out-team-pitch]}
+      - {step: "Pitch in pairs, then to the group", minutes: 25, training: [out-team-pitch]}
+      - {step: "Each person gives it to a lead or mentor", minutes: 20, training: [out-team-pitch]}
+    signs_off: [out-team-pitch]
+
+  - id: out-pitch-prep
+    name: Sponsor pitch prep
+    tree: marketing
+    for: [student]
+    length: 120
+    summary: Before a pitch - research the business, fit the ask and the sponsor packet to them, and a dry run.
+    run_by: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    before: [out-team-pitch-day]
+    prepare:
+      - The business we're pitching, and who we're meeting
+      - The sponsor packet (one-pager and deck), and the sponsor levels
+    plan:
+      - {step: "Research the business: what they make or sell, who we're meeting, other teams or groups they sponsor", minutes: 30, training: [out-sponsor-pitch]}
+      - {step: "The ask (money, food or in-kind) and what they get at their level: logo on the shirt, robot and pit, posts, thanks at events", minutes: 30, training: [out-sponsor-pitch]}
+      - {step: "Fit the sponsor packet to them, and split the pitch into parts", minutes: 30, training: [out-sponsor-pitch]}
+      - {step: "Dry run with a mentor playing the sponsor, questions included", minutes: 30, training: [out-sponsor-pitch]}
+    signs_off: []
+
+  - id: out-sponsor-pitch-visit
+    name: The pitch
+    tree: marketing
+    for: [student, mentor]
+    length: 60
+    summary: The Outreach milestone - pitch the business, with a mentor there.
+    run_by: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    before: [out-pitch-prep]
+    prepare:
+      - The sponsor packet printed, and the deck on a laptop or tablet
+      - The meeting time and place confirmed with the business, and rides arranged
+    plan:
+      - {step: "Give the pitch, each student taking their part", minutes: 20, training: [out-sponsor-pitch]}
+      - {step: "Answer the sponsor's questions, and agree on next steps", minutes: 20, training: [out-sponsor-pitch]}
+      - {step: "Debrief: what went well, what to change, who sends the thank-you", minutes: 20, training: [out-sponsor-pitch]}
+    signs_off: [out-sponsor-pitch]
+
+  - id: out-thank-you-day
+    name: Thanking sponsors
+    tree: marketing
+    for: [student]
+    length: 90
+    summary: The team's social accounts, then a sponsor's thank-you note, recognition post and logo check.
+    run_by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    before: [out-team-pitch-day]
+    prepare:
+      - The team's social accounts, the brand and voice guidelines, and the media release list
+      - The sponsor list with each sponsor's level and current logo
+    plan:
+      - {step: "Our accounts: the brand and voice, tagging sponsors, crediting people, the media release rule", minutes: 30, training: [mkt-social-basics]}
+      - {step: "Write a thank-you note to a sponsor", minutes: 20, training: [out-sponsor-recognition]}
+      - {step: "Write and publish a recognition post that tags them", minutes: 20, training: [out-sponsor-recognition]}
+      - {step: "Check their logo on the website, shirts, robot and pit display", minutes: 20, training: [out-sponsor-recognition]}
+    signs_off: [mkt-social-basics, out-sponsor-recognition]
