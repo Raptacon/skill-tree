@@ -50,7 +50,7 @@ items:
       by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}
     training:
       - {type: session, label: Hand tools walkthrough with a Manufacturing co-lead}
-      - {type: video, label: Hand tools intro}          # TODO pick a video
+      - {type: video, label: Hand tools (UCI Media), url: "https://www.youtube.com/watch?v=4o0tqF0jDdo"}
     practical:
       summary: >-
         Done in front of a manufacturing co-lead with no help - putting every tool

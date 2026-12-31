@@ -29,9 +29,8 @@ season:
   starts: {month: 8, day: 1}     # TODO confirm - align with onboarding-system Rollover.gs
   label: "{start_year}-{end_year_short}"   # e.g. 2026-27
 
-# The six primary subteams (handbook section 3). `tree` is the tree id each one
-# trains in; Strategy and Marketing trees don't exist yet but their leads can
-# already sign off (e.g. Baseline shadowing).
+# The six primary subteams (handbook section 3). Each id is the tree the
+# subteam trains in; its leads and mentors sign off that tree.
 subteams:
   - {id: strategy, name: Strategy/Scouting/Drive}
   - {id: design, name: CAD/Design}
