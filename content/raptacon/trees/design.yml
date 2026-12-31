@@ -32,6 +32,7 @@ items:
     description: Onshape navigation and controls, planes, units and measurements, and the core definitions (sketch, part, feature, assembly).
     roles: [student]
     kind: check
+    requires: [onb-onshape]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: design}, {role: subteam-mentor, tree: design}]}}
     training:
       - {type: doc, label: "frcdesign.org course setup: new to CAD", url: "https://frcdesign.org/learning-course/course-setup/new-to-cad/"}
@@ -119,10 +120,11 @@ items:
         - Position features from the drawing's dimensions, not by eye.
         - Add the fillets and chamfers the drawing calls for.
         - Explain how you resolved anything the drawing left unclear.
+        - "Model the team's golden drawing: your part's mass, in the title block's material, matches the reference."
     renews: permanent
     visibility: public
     authored_by:
-      - {name: Rayl Morris, github: raylmorris}
+      - {github: raylmorris}
       - {name: Jamie, github: TODO}
 
   - id: des-gusset-assessment
@@ -155,6 +157,13 @@ items:
     kind: check
     requires: [des-gusset-assessment]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: design}, {role: subteam-mentor, tree: design}]}}
+    practical:
+      summary: "Use each tool in a practice part with a Design lead or mentor checking."
+      steps:
+        - "Drive a sketch from variables, then change a variable and watch it update."
+        - "Use (convert) edges from another part so the two stay linked."
+        - "Offset a profile to make a wall of even thickness."
+        - "Fix a broken sketch: find the over- or under-defined geometry and repair it."
     renews: permanent
     visibility: public
 
@@ -166,6 +175,13 @@ items:
     kind: check
     requires: [des-gusset-assessment]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: design}, {role: subteam-mentor, tree: design}]}}
+    practical:
+      summary: "Use each tool in a practice part with a Design lead or mentor checking."
+      steps:
+        - "Sweep a profile along a path, such as a bent tube or a wire guide."
+        - "Add draft to a face, and say when a part needs it."
+        - "Combine and subtract parts with Booleans."
+        - "Stiffen a plate or bracket with ribs."
     renews: permanent
     visibility: public
 
@@ -179,6 +195,13 @@ items:
     kind: check
     requires: [des-gusset-assessment]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: design}, {role: subteam-mentor, tree: design}]}}
+    practical:
+      summary: "Build a moving assembly with a Design lead or mentor checking."
+      steps:
+        - "Mate parts with revolute, slider and gear or belt relations so the assembly moves the way the real one does."
+        - "Pull a larger MKCad assembly in and mate it."
+        - "Pick a clearance fit and a press fit for a bearing and a shaft, and say why."
+        - "Add up a tolerance stack-up along one dimension, and check it still fits at the worst case."
     renews: permanent
     visibility: public
 
@@ -220,6 +243,13 @@ items:
     kind: check
     requires: [des-gusset-assessment]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: design}, {role: subteam-mentor, tree: design}]}}
+    practical:
+      summary: "Make a fab-ready drawing that Manufacturing can build from with a Design lead or mentor checking."
+      steps:
+        - "Make a drawing of one of your parts in the golden drawing's style: the views it needs, dimensions and tolerances, and the title block with the material."
+        - "Dimension it the way it'll be made: from the edges and holes Manufacturing measures from."
+        - "Generate the bill of materials from the assembly."
+        - "Hand it to Manufacturing, and fix whatever they had to ask about."
     renews: permanent
     visibility: public
 
@@ -239,6 +269,13 @@ items:
     verify: {method: signoff}
     training:
       - {type: doc, label: CSWA sample exam (practice parts)}   # TODO pick the practice parts we use
+    practical:
+      summary: "Three CSWA-style parts, one per part of this skill, each signed when its mass matches."
+      steps:
+        - "Basic: sketch, extrude and cut the part, change the given dimensions, and report the mass."
+        - "Intermediate: revolve, cut, pattern, holes and fillets, then the mass after the changes."
+        - "Advanced: offsets and harder geometry, then the mass after the changes."
+        - "Each mass matches the answer to within the given tolerance."
     renews: permanent
     visibility: public
 

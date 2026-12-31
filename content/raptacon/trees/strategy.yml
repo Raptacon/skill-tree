@@ -1,7 +1,7 @@
 # Strategy/Scouting/Drive - game strategy, scouting other teams, and driving
 # the robot (handbook 3.4a, 7.2). Three tracks in one subteam; each item's
 # `track` says which. Drive Team seats are picked by tryout, so this tree builds
-# readiness to try out - who holds a seat goes in assignments.yml, not here.
+# readiness to try out - who holds a seat is in the roster, not here.
 # Fields as documented in onboarding.yml; items use `tier` instead of `section`.
 
 tree:

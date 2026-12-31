@@ -1,0 +1,92 @@
+# Design's starter set: the sessions that take a new designer from an Onshape
+# account to the Gusset assessment, the Novice gate. Fields are documented in
+# programming.yml. Every session needs laptops with Onshape; the frcdesign.org
+# course is good homework between them.
+
+sessions:
+  - id: des-cad-sketching
+    name: Intro to CAD and sketching
+    tree: design
+    for: [student]
+    length: 120
+    summary: Onshape's controls, planes and units, then sketches that are fully defined.
+    run_by: {any_of: [{role: subteam-lead, tree: design}, {role: subteam-mentor, tree: design}]}
+    subject_mentor: {role: subteam-mentor, tree: design}
+    before: [base-welcome]
+    assumes: [onb-onshape]
+    prepare:
+      - Each person signed in to Onshape, in the team's workspace
+      - "frcdesign.org: the course setup page open"
+    plan:
+      - {step: "Onshape: navigating, the views, planes, units and measuring", minutes: 30, training: [des-cad-intro]}
+      - {step: "What a sketch, part, feature and assembly are", minutes: 15, training: [des-cad-intro]}
+      - {step: "Sketching: shapes several ways, constraints and dimensions until every line is black (fully defined)", minutes: 60, training: [des-sketching]}
+      - {step: "Homework: frcdesign.org 1A, Part Studio fundamentals", minutes: 15, training: [des-sketching]}
+    signs_off: [des-cad-intro, des-sketching]
+
+  - id: des-body-tools-day
+    name: Body tools
+    tree: design
+    for: [student]
+    length: 120
+    summary: Extrude, cut, revolve, patterns, fillets and mirror - then model a part from the golden drawing.
+    run_by: {any_of: [{role: subteam-lead, tree: design}, {role: subteam-mentor, tree: design}]}
+    subject_mentor: {role: subteam-mentor, tree: design}
+    before: [des-cad-sketching]
+    prepare:
+      - The team's golden drawing, printed, and its reference mass
+      - A practice drawing or two
+    plan:
+      - {step: "Extrude (and its types), cut, revolve, patterns, offset, fillet, chamfer and mirror", minutes: 50, training: [des-basic-body-tools]}
+      - {step: "Reading a drawing: the views, depth lines and positioning features", minutes: 20, training: [des-model-from-drawing]}
+      - {step: "Model the golden drawing's part, then check its mass against the reference", minutes: 50, training: [des-model-from-drawing]}
+    signs_off: [des-basic-body-tools, des-model-from-drawing]
+
+  - id: des-assemblies-day
+    name: Assemblies
+    tree: design
+    for: [student]
+    length: 120
+    summary: Simple mates on a Lego model, then FRC parts from MKCad and tubing with Tube Converter.
+    run_by: {any_of: [{role: subteam-lead, tree: design}, {role: subteam-mentor, tree: design}]}
+    subject_mentor: {role: subteam-mentor, tree: design}
+    before: [des-body-tools-day]
+    prepare:
+      - The Lego model's parts in Onshape
+      - MKCad and Julia's FeatureScripts added to the team's workspace
+    plan:
+      - {step: "Mates: fastened, revolute, slider - assemble the Lego model", minutes: 50, training: [des-basic-assembly]}
+      - {step: "FRC parts: pull standard parts from MKCad, and make tubing with Tube Converter", minutes: 70, training: [des-basic-assembly]}
+    signs_off: [des-basic-assembly]
+
+  - id: des-measure-part-day
+    name: Measure a real part
+    tree: design
+    for: [student]
+    length: 90
+    summary: Measure a part off a past robot with calipers, and reproduce it accurately in CAD.
+    run_by: {any_of: [{role: subteam-lead, tree: design}, {role: subteam-mentor, tree: design}]}
+    subject_mentor: {role: subteam-mentor, tree: design}
+    before: [des-body-tools-day, mfg-hand-tools-day]
+    prepare:
+      - Parts from past robots, and calipers for each pair
+    plan:
+      - {step: "Measure the part: every dimension that matters, twice", minutes: 30, training: [des-measure-real-part]}
+      - {step: "Model it, then compare the model with the part", minutes: 60, training: [des-measure-real-part]}
+    signs_off: [des-measure-real-part]
+
+  - id: des-gusset-day
+    name: Gusset assessment
+    tree: design
+    for: [student]
+    length: 120
+    summary: The Novice gate - design a gusset to spec on your own, then walk a lead through it.
+    run_by: {any_of: [{role: subteam-lead, tree: design}, {role: subteam-mentor, tree: design}]}
+    subject_mentor: {role: subteam-mentor, tree: design}
+    before: [des-assemblies-day]
+    prepare:
+      - A gusset spec for each person
+    plan:
+      - {step: "Design the gusset on your own: fully defined sketch, the right body tools, mated into the tubes it joins", minutes: 90, training: [des-gusset-assessment]}
+      - {step: "Walk a lead or mentor through your feature tree", minutes: 30, training: [des-gusset-assessment]}
+    signs_off: [des-gusset-assessment]

@@ -32,7 +32,7 @@ def main():
             team=team["team"], season=ctx["season"], quiz=q, item=item, count=len(questions), safety=q.get("kind", "safety") == "safety",
             data=json.dumps({"pass": q.get("pass", 100), "questions": questions}).replace("</", "<\\/"),
             signoff=signoff, signoff_qr=overview.qr_data_uri(signoff) if signoff else None,
-            authors=", ".join(a["name"] for a in q.get("authored_by", [])),
+            authors=", ".join(a.get("name") or "@" + a["github"] for a in q.get("authored_by", [])),
         )
 
 
