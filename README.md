@@ -12,8 +12,8 @@ Raptacon 3200's skill trees: what every team member needs to do and learn, from 
 | Commitment | Everyone | Hours milestones - 25, 50, 100, 250, 500 total hours from check-ins. Automatic, kept for good. |
 | Kanban | Students, mentors | GitHub account, how kanban works, using the team board |
 | Tool Certifications | Students, mentors | Hands-on sign-off for each shop tool before using it alone |
-| Subteam trees | Students | CAD/Design, Electronics, Fabrication/Manufacturing, Marketing & Media, Outreach, Programming, Strategy/Scouting/Drive - Novice to Master |
-| Specializations | Students | Elective paths from a parent tree: LEDs & the Raptacon Arcade, Networking |
+| Subteam trees | Students | CAD/Design, Electronics, Fabrication/Manufacturing, Marketing & Media, Outreach, Programming, Strategy/Scouting - Novice to Master |
+| Specializations | Students | Elective paths open to anyone: Drive, LEDs & the Raptacon Arcade, Networking, Safety |
 
 The [Tech Map](https://skills.raptacon.com/techmap.html) shows every tree and tier on one page.
 

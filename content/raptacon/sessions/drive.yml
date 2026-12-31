@@ -1,0 +1,43 @@
+# Drive's sessions: from knowing the robot to the robot cone course that makes
+# you eligible to try out. Fields are documented in programming.yml. Robot
+# handling is Safety's session and Battery 101 is the shared Robot and battery
+# session; the rules test is Strategy's Rules day.
+
+sessions:
+  - id: drive-robot-day
+    name: Know the robot
+    tree: drive
+    for: [student]
+    length: 120
+    summary: Every mechanism and control on the robot, the common failures, the drive team gate quiz, and the RC cone course.
+    run_by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}
+    subject_mentor: {role: subteam-mentor, tree: strategy}
+    before: [base-welcome, strat-rules-day]
+    prepare:
+      - Last season's robot, powered off, and its controller layout
+      - The RC car and the cone course
+    plan:
+      - {step: "The robot from the bottom up: each mechanism and the control that runs it", minutes: 40, training: [strat-robot-knowledge]}
+      - {step: "Brownouts, lost connections, a jam: what you see and what you do", minutes: 20, training: [strat-robot-knowledge]}
+      - {step: "The drive team gate quiz", minutes: 25, training: [strat-drive-gate]}
+      - {step: "RC cone course: three timed runs each", minutes: 35, training: [strat-rc-cone-course]}
+    signs_off: [strat-robot-knowledge, strat-drive-gate, strat-rc-cone-course]
+
+  - id: drive-cone-course-day
+    name: Robot cone course
+    tree: drive
+    for: [student]
+    length: 120
+    summary: The Drive milestone - three timed runs on last season's robot or a swerve chassis, with a mentor there.
+    run_by: {any_of: [{role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}
+    before: [drive-robot-day, elec-robot-battery, safe-robot-handling-day]
+    prepare:
+      - "Last season's robot or a swerve chassis, charged and checked batteries, and the cone course with space around it"
+      - Safety glasses for everyone, and the driver station laptop
+    plan:
+      - {step: "Battery in, the robot on the floor, 'Enabling!' - and where the disable and e-stop are", minutes: 15, training: [strat-robot-cone-course]}
+      - {step: "Practice laps", minutes: 40, training: [strat-robot-cone-course]}
+      - {step: "Three timed runs each, best time recorded", minutes: 50, training: [strat-robot-cone-course]}
+      - {step: "Each driver explains what they'd do on a brownout or a lost connection", minutes: 15, training: [strat-robot-cone-course]}
+    signs_off: [strat-robot-cone-course]
