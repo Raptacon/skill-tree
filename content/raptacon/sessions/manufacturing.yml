@@ -1,7 +1,10 @@
 # Manufacturing's starter set: the sessions that take a new member from the Shop
 # orientation to making a part from Design's drawing. Fields are documented in
-# programming.yml. Manufacturing mentors run them. Tool certifications renew
-# each season: the recertification night re-signs returning members.
+# programming.yml. Manufacturing mentors run them. Anyone who has passed the
+# milestone (mfg-first-part) and a session's own items can also run the hand
+# tool, fastener and materials sessions; the machine sessions stay with a
+# mentor. Tool certifications renew each season: the recertification night
+# re-signs returning members.
 
 sessions:
   - id: mfg-hand-tools-day
@@ -10,7 +13,7 @@ sessions:
     for: [student]
     length: 120
     summary: Read a drawing, measure and mark from it, cut, file and fasten - and put every tool back.
-    run_by: {role: subteam-mentor, tree: manufacturing}
+    run_by: {any_of: [{role: subteam-mentor, tree: manufacturing}, {passed: [mfg-first-part, mfg-read-drawings, mfg-measure-layout, tool-hand-tools]}]}
     subject_mentor: {role: subteam-mentor, tree: manufacturing}
     before: [base-shop-orientation]
     assumes: [onb-safety-test]
@@ -30,7 +33,7 @@ sessions:
     for: [student]
     length: 120
     summary: The cordless drill and impact driver, then the fasteners and rivets on our robot.
-    run_by: {role: subteam-mentor, tree: manufacturing}
+    run_by: {any_of: [{role: subteam-mentor, tree: manufacturing}, {passed: [mfg-first-part, tool-drill-driver, mfg-fasteners-rivets]}]}
     subject_mentor: {role: subteam-mentor, tree: manufacturing}
     before: [mfg-hand-tools-day]
     prepare:
@@ -48,7 +51,7 @@ sessions:
     for: [student]
     length: 120
     summary: Wood, polycarbonate, acrylic and aluminum; then hex shaft, bearings, collars and spacers.
-    run_by: {role: subteam-mentor, tree: manufacturing}
+    run_by: {any_of: [{role: subteam-mentor, tree: manufacturing}, {passed: [mfg-first-part, mfg-materials, mfg-shafts-bearings]}]}
     subject_mentor: {role: subteam-mentor, tree: manufacturing}
     before: [mfg-hand-tools-day]
     prepare:

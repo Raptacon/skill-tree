@@ -48,7 +48,7 @@ sessions:
     for: [student, mentor]
     length: 60
     summary: The shop's safety walkthrough - PPE, e-stops, the fire extinguisher, first aid and the shop rules - before anyone uses a tool.
-    run_by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}
+    run_by: {any_of: [{role: safety-officer}, {role: lead-mentor}, {passed: [safe-lead-orientation], role: safety-captain}]}
     subject_mentor: {any_of: [{role: safety-officer}, {role: lead-mentor}]}
     before: [base-welcome]
     assumes: [onb-safety-test]
