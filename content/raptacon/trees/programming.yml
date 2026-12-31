@@ -210,7 +210,7 @@ items:
     description: >-
       Change real robot code, deploy it and drive: one side of a robot first (motor
       groups, an Xbox controller, reading a joystick axis), then a drivetrain
-      subsystem with tank drive. Never driven a robot? Strategy's RC cone course
+      subsystem with tank drive. Never driven a robot? Drive's RC cone course
       is a good warm-up.
     roles: [student]
     kind: check

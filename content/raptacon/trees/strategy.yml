@@ -1,12 +1,12 @@
-# Strategy/Scouting/Drive - game strategy, scouting other teams, and driving
-# the robot (handbook 3.4a, 7.2). Three tracks in one subteam; each item's
-# `track` says which. Drive Team seats are picked by tryout, so this tree builds
-# readiness to try out - who holds a seat is in the roster, not here.
+# Strategy/Scouting - game strategy and scouting other teams (handbook 3.4a,
+# 7.2). Two tracks in one subteam; each item's `track` says which. Driving is
+# its own tree (drive.yml), open to every subteam: it reuses this tree's game
+# rules test, and the drive team checklist works hand in hand with strategy.
 # Fields as documented in onboarding.yml; items use `tier` instead of `section`.
 
 tree:
   id: strategy
-  name: Strategy/Scouting/Drive
+  name: Strategy/Scouting
   kind: subteam
   requires: [base-choose-track]
   # Total team hours (all seasons) before a pass in that tier; the members portal
@@ -15,12 +15,11 @@ tree:
   authored_by:
     - {name: Chris Hirsch, github: ChrisHirsch}
   created_at: 2026-10-20
-  updated_at: 2026-12-27
+  updated_at: 2026-12-30
   description: >-
-    Know the game better than anyone, scout every team at an event, and drive
-    our robot. Three tracks - Strategy, Scouting and Drive. Drive Team seats
-    (driver, operator, drive coach, human player, technician) are picked by
-    tryout before build season; this tree gets you ready to try out.
+    Know the game better than anyone and scout every team at an event. Two
+    tracks - Strategy and Scouting. Driving the robot is its own tree, Drive,
+    which uses this tree's game rules test.
 
 items:
   # ---------------------------------------------------------------- Novice
@@ -46,18 +45,18 @@ items:
     track: Scouting
     name: Objective scouting
     description: >-
-      Scout matches in the team's scouting system - accurate, consistent data
+      Scout matches in Scoutradioz, the team's scouting system - accurate, consistent data
       for every match you're assigned.
     roles: [student]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
     training:
       - {type: session, label: Scout training}
-      - {type: link, label: Scouting software}         # TBD - the system the team uses
+      - {type: link, label: Scoutradioz, url: "https://scoutradioz.com"}
     practical:
       summary: Scout real or recorded matches alongside a lead.
       steps:
-        - Scout three matches in the scouting system.
+        - Scout three matches in Scoutradioz.
         - Compare your data with the lead's for the same robots.
         - Your data matches closely enough that the lead would use it.
     renews: season
@@ -76,54 +75,6 @@ items:
     renews: season
     visibility: public
 
-  - id: strat-rc-cone-course
-    tier: 1
-    track: Drive
-    name: RC cone course
-    description: Drive an RC car through the cone course three times. Your best time is recorded.
-    roles: [student]
-    kind: timed
-    runs: 3
-    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
-    training:
-      - {type: session, label: Cone course setup and a practice lap}
-    renews: season
-    visibility: public
-
-  - id: strat-drive-gate
-    tier: 1
-    track: Drive
-    name: Drive team gate
-    safety: true
-    description: >-
-      Pass the drive team gate quiz - the rules every season shares, field
-      safety, cards and how our drive team works. Together with last season's
-      game rules test, it's the way in to driving.
-    roles: [student]
-    kind: score
-    pass_score: 100
-    requires: [strat-game-rules-test]
-    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
-    training:
-      - {type: doc, label: The drive team checklist, url: "https://docs.google.com/document/d/1K9Gcvyovt-huFC-B3mxIss-pujtFLUHwXVgj2CyBPFY/edit"}
-    renews: season
-    visibility: public
-
-  - id: strat-robot-knowledge
-    tier: 1
-    track: Drive
-    name: Robot knowledge
-    description: >-
-      Explain every mechanism on the robot from the bottom up, what each control
-      does, and how to recover from the common failures (brownout, lost
-      connection, a jammed mechanism).
-    roles: [student]
-    kind: check
-    requires: [base-robot-game]
-    verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
-    renews: season
-    visibility: public
-
   # ---------------------------------------------------------------- Journeyman
   - id: strat-subjective-scouting
     tier: 2
@@ -134,6 +85,13 @@ items:
     kind: check
     requires: [strat-objective-scouting]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
+    practical:
+      summary: "Scout real or recorded qualification matches alongside a lead."
+      steps:
+        - "Rate each robot's driver skill, defense and reliability on the team's scale."
+        - "Write notes a strategist can use: what it did well, what broke, how it played defense."
+        - "Compare your ratings with the lead's, and explain where they differ."
+        - "Scout a full set of matches without missing one."
     renews: season
     visibility: public
 
@@ -150,54 +108,17 @@ items:
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}]}}
     training:
       - {type: doc, label: The drive team checklist, url: "https://docs.google.com/document/d/1K9Gcvyovt-huFC-B3mxIss-pujtFLUHwXVgj2CyBPFY/edit"}
-    renews: season
-    visibility: public
-
-  - id: strat-robot-cone-course
-    tier: 2
-    track: Drive
-    name: Robot cone course
-    safety: true
-    description: >-
-      Drive the robot through the cone course three times with a drive coach or
-      mentor watching. Your best time is recorded - this makes you eligible to
-      try out for the Drive Team.
-    roles: [student]
-    kind: timed
-    runs: 3
-    requires: [strat-rc-cone-course, strat-robot-knowledge, strat-drive-gate]
-    verify:
-      method: signoff
-      by: {any_of: [{role: subteam-lead, tree: strategy}, {role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}
-    training:
-      - {type: repo, label: "The code that drives it: Skills-Challenges cone drill", url: "https://github.com/Raptacon/Skills-Challenges/tree/main/cone_drill_west_coast"}
+    practical:
+      summary: "Present at a strategy meeting, with a lead or mentor there."
+      steps:
+        - "Pick a team and watch their matches (or read about them on the forums)."
+        - "Work out their strategy: what they score, how, and what they do against defense."
+        - "Present it in a few minutes, with match video."
+        - "Answer the room's questions, and say what we could learn or use from them."
     renews: season
     visibility: public
 
   # ---------------------------------------------------------------- Expert
-  - id: strat-drive-checklist
-    tier: 3
-    track: Drive
-    name: Season drive team checklist
-    description: >-
-      Update the drive team checklist for this season's robot and game - before
-      queueing, in queue, on the field, at the driver station and after the
-      round - and get the drive team using it every match.
-    roles: [student]
-    kind: check
-    requires: [strat-robot-cone-course, safe-robot-handling]
-    verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}}
-    practical:
-      summary: Own the checklist the drive team runs every match.
-      steps:
-        - After kickoff, go through last season's checklist with the drive team and programming
-        - Add what this robot and game need (battery, code version, auto selection, game pieces)
-        - Run it in practice matches and fix what the drive team skips or trips on
-    training:
-      - {type: doc, label: The drive team checklist, url: "https://docs.google.com/document/d/1K9Gcvyovt-huFC-B3mxIss-pujtFLUHwXVgj2CyBPFY/edit"}
-    renews: season
-    visibility: public
-
   - id: strat-pick-list
     tier: 3
     track: Strategy
