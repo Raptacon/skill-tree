@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Write catalog.json: every item, tree, role and this season's sign-off
-assignments in one machine-readable file. The progress system in
-raptacon-onboarding-system reads it to build the sign-off form and to check
-that a sign-off came from someone allowed to give it (docs/adr/0002, 0006).
-Published at <site_url>/catalog.json. Names and GitHub usernames only."""
+"""Write catalog.json: every item, tree, session and role in one
+machine-readable file. The progress system in raptacon-onboarding-system reads
+it to build the sign-off form and to check a sign-off against the item's rule;
+who holds each role comes from the roster, not from here (docs/adr/0002, 0006).
+Published at <site_url>/catalog.json. It names no role holders."""
 
 import json
 import os
@@ -55,8 +55,6 @@ def build():
         entry["roles"] = [{"role": r, "when": w} if w else {"role": r} for r, w in common.item_roles(item)]
         items[item_id] = entry
 
-    assignments = common.load_yaml("assignments.yml").get("seasons", {}).get(season, [])
-
     return {
         "schema": 1,
         "team": team["team"],
@@ -73,11 +71,6 @@ def build():
         "member_roles": [r["id"] for r in roles["member_roles"]],
         "conditions": [c["id"] for c in roles["conditions"]],
         "signoff_roles": [{k: r[k] for k in ("id", "name", "scoped") if k in r} for r in roles["signoff_roles"]],
-        "assignments": [
-            {"role": a["role"], **({"tree": a["tree"]} if a.get("tree") else {}),
-             "people": [p for p in a.get("holders", []) if p.get("name") != "TODO"]}
-            for a in assignments
-        ],
     }
 
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Render a v2 tree (e.g. onboarding) as a printable checklist per role:
 what to do, how it gets checked off and who to ask. Driven by
-content/<team>/trees/<tree>.yml + roles.yml + assignments.yml + team.yml.
+content/<team>/trees/<tree>.yml + roles.yml + team.yml. Signers are named by
+role only; who holds a role is in the members portal.
 
     checklist.py onboarding                 # one page per role (overview.py writes the tree page)
     checklist.py onboarding parent,mentor   # one page for someone holding both roles
@@ -37,11 +38,6 @@ def describe_by(by, ctx):
     label = (role or {"name": by["role"]})["name"]
     if by.get("tree"):
         label = f"{ctx['tree_names'].get(by['tree'], by['tree'])} {label}"
-    people = ctx["holders"].get((by["role"], by.get("tree")), [])
-    if len(people) > 1:
-        label += "s"
-    if people:
-        label += " (" + ", ".join(p["name"] for p in people) + ")"
     return [label]
 
 
@@ -205,7 +201,6 @@ def load_ctx():
         "signoff_roles": {r["id"]: r for r in roles_doc["signoff_roles"]},
         "quizzes": common.quiz_pages(),
         "conditions": {c["id"]: c for c in roles_doc["conditions"]},
-        "holders": common.role_holders(season),
         "team_doc": team,
         "season": season,
         "team": team["team"],

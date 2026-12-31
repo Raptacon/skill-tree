@@ -3,7 +3,7 @@
 # into a matrix, then into a games console: patterns, text, pictures, Pong,
 # Snake, Breakout - played with robot code, Xbox controllers as input and the
 # matrix as the screen, on a cart in the queue and against other teams.
-# Based on Nazeer Zeerak's LED strip-to-matrix project: github.com/Raptacon/pingpongleds. Fields as documented in
+# Based on nazeermazeer's LED strip-to-matrix project: github.com/Raptacon/pingpongleds. Fields as documented in
 # onboarding.yml; items use `tier` instead of `section`.
 
 tree:
@@ -13,7 +13,7 @@ tree:
   parent_trees: [electronics, programming]
   requires: [elec-rsl-status-lights, prog-state-machines]
   authored_by:
-    - {name: Nazeer Zeerak, github: nazeermazeer}
+    - {github: nazeermazeer}
     - {name: Chris Hirsch, github: ChrisHirsch}
   created_at: 2026-10-21
   updated_at: 2026-10-30
@@ -84,7 +84,7 @@ items:
     renews: permanent
     visibility: public
     authored_by:
-      - {name: Nazeer Zeerak, github: nazeermazeer}
+      - {github: nazeermazeer}
 
   - id: leds-strip-effects
     tier: 1
@@ -128,7 +128,7 @@ items:
     renews: permanent
     visibility: public
     authored_by:
-      - {name: Nazeer Zeerak, github: nazeermazeer}
+      - {github: nazeermazeer}
 
   - id: leds-matrix-drawing
     tier: 2
@@ -206,7 +206,7 @@ items:
     renews: permanent
     visibility: public
     authored_by:
-      - {name: Nazeer Zeerak, github: nazeermazeer}
+      - {github: nazeermazeer}
 
   - id: leds-more-games
     tier: 3

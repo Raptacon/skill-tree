@@ -82,15 +82,14 @@ Mentors and students are encouraged to add and improve skills.
 - A tree can set `badge: {name, description}` (the rank for finishing it), `next: {tree, text}` (where to go after), `requires` (items that must come first) and, for specializations, `parent_trees`.
 
 - A tree can reuse another tree's item with `{ref: <item-id>}`; completing it once counts in both.
-- Trees and items carry `authored_by: [{name, github}]`, `created_at` and `updated_at`.
-- **No personal data in this repo.** People appear only as `{name, github}`. CI fails on emails, phone numbers and 8-digit IDs.
+- Trees and items carry `authored_by` (students `{github}`, adults `{name, github}`), `created_at` and `updated_at`.
+- **No personal data in this repo.** People appear only as author credits: students by GitHub username (`{github}`), adults optionally with a name (`{name, github}`). Who holds a role isn't here: it's in the roster. CI fails on emails, phone numbers and 8-digit IDs.
 
 ### Other content files
 
 | File | Holds |
 |---|---|
 | `content/raptacon/roles.yml` | Member roles (student, parent, mentor, volunteer, board), conditions (chaperone, CCSD volunteer, ...), sign-off roles |
-| `content/raptacon/assignments.yml` | Who holds each sign-off role this season, so checklists say who to ask |
 | `content/raptacon/team.yml` | Team name/number and when the season rolls over |
 | `content/raptacon/tiers.yml` | The Novice-Master ladder: hours, supervision and verification per tier |
 | `content/raptacon/hybrids.yml` | Hybrids: Journeyman in two trees, with suggested projects |

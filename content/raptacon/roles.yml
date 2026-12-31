@@ -86,7 +86,8 @@ signoff_roles:
     scoped: tree    # assigned per tree, e.g. {role: subteam-lead, tree: manufacturing}
     description: >-
       Student or mentor (co-)lead for a subteam/tree. Usually two co-leads per tree;
-      either one can sign off. Who holds it this season is in assignments.yml.
+      either one can sign off. Who holds it this season is in the roster's Roles
+      tab, and the members portal shows it to signed-in members.
   - id: captain
     name: Team Captain
     description: Student team captain.

@@ -164,16 +164,6 @@ def current_season(team, today=None):
     return team["season"]["label"].format(start_year=start_year, end_year_short=str(start_year + 1)[-2:])
 
 
-def role_holders(season):
-    """{(role_id, tree_id or None): [{name, github}]} for one season of assignments.yml,
-    skipping placeholder (TODO) names."""
-    holders = {}
-    for a in load_yaml("assignments.yml").get("seasons", {}).get(season, []):
-        people = [p for p in a.get("holders", []) if p.get("name") and p["name"] != "TODO"]
-        holders[(a["role"], a.get("tree"))] = people
-    return holders
-
-
 def item_roles(item):
     """[(role_id, condition_id or None)] - normalizes `roles:` entries."""
     return [(r, None) if isinstance(r, str) else (r["role"], r.get("when")) for r in item.get("roles", [])]
