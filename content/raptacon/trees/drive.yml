@@ -11,6 +11,8 @@ tree:
   name: Drive
   kind: specialization
   parent_trees: [strategy]
+  # Total team hours (all seasons) before a pass in that tier, as in strategy.yml.
+  tier_hours: {2: 60, 3: 150, 4: 300}
   authored_by:
     - {name: Chris Hirsch, github: ChrisHirsch}
   created_at: 2026-12-30
