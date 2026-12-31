@@ -1,0 +1,285 @@
+# Safety - the path to the team's student safety captain, open to anyone who
+# wants to learn it. Every member does the Novice tier in onboarding; the higher
+# tiers are what a safety captain does, from the FIRST Safety Manual (Rev. Sep
+# 2026, Appendix D 11.1-11.5: student safety captains, the Safety All Star, event
+# safety). The team handbook has no safety captain section, so this tree is the
+# team's written definition of the role. The captain walks it before holding
+# the `safety-captain` role; Chris assigns the role in the roster.
+#
+# Every item is a safety item, signed by the safety mentor or the lead mentor
+# (named, because the lead mentor's "pass anything" doesn't cover safety items).
+# Checks are oral and hands-on, with the safety mentor. Fields as documented in
+# onboarding.yml; items use `tier` instead of `section`.
+
+tree:
+  id: safety
+  name: Safety
+  kind: specialization
+  authored_by:
+    - {name: Chris Hirsch, github: ChrisHirsch}
+  created_at: 2026-12-30
+  updated_at: 2026-12-30
+  badge:
+    name: Safety Captain
+    description: You can run safety for the team - in the shop, in the pit and at an event - and teach the next safety captain.
+  description: >-
+    From the safety test everyone takes to running safety for the whole team.
+    The safety captain helps the team build a culture of safety: inspects the
+    shop and the pit, keeps the team's safety program and training log, writes
+    the event safety plan, and is the team's safety ambassador at events (FIRST
+    Safety Manual 11.2). Anyone can walk it; the safety captain has to.
+
+items:
+  # ---------------------------------------------------------------- Novice
+  - {ref: onb-first-safety-manual, tier: 1}
+  - {ref: onb-safety-test, tier: 1}
+  - {ref: onb-shop-orientation, tier: 1}
+  - {ref: onb-safety-glasses, tier: 1}
+  - {ref: base-first-aid, tier: 1}
+
+  # ---------------------------------------------------------------- Journeyman
+  - id: safe-manual-deep-dive
+    tier: 2
+    name: The Safety Manual in depth
+    safety: true
+    description: >-
+      Know the FIRST Safety Manual well enough to explain it and answer
+      questions about it: stored energy, hand tools, guards, electricity,
+      batteries, chemicals, soldering, PPE, your workspace and safety at events.
+    roles: [student]
+    kind: check
+    requires: [onb-first-safety-manual, onb-safety-test]
+    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
+    training:
+      - {type: doc, label: "FIRST Safety Manual", url: "https://info.firstinspires.org/hubfs/web/program/all/safety-manual.pdf"}
+    practical:
+      summary: "An oral check with the safety mentor: explain each in your own words, with an example from our shop."
+      steps:
+        - "Stored energy, mechanical guards and respect for electricity (3.1, 3.3, 3.4)."
+        - "Battery safety, chemical safety and soldering (3.5-3.7)."
+        - "PPE: eyes and face, hands, hearing, feet - and when gloves are the wrong choice (4)."
+        - "Safety in your workspace, and at FIRST events: the pit and the practice field (6, 7)."
+        - "What a safety captain does (11.2), and how teams are recognized for safety (11.3)."
+    renews: season
+    visibility: public
+
+  - id: safe-robot-handling
+    tier: 2
+    name: Lifting and moving the robot
+    safety: true
+    description: >-
+      Lift, carry and cart the robot safely, with a team: plan the lift, use
+      your legs, call it out, and move it to and from the field safely.
+    roles: [student]
+    kind: check
+    requires: [onb-shop-orientation]
+    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
+    training:
+      - {type: doc, label: "FIRST Safety Manual (section 5: robot lifting, handling and transportation)", url: "https://info.firstinspires.org/hubfs/web/program/all/safety-manual.pdf"}
+    practical:
+      summary: "Lead a lift and a cart move with the safety mentor watching."
+      steps:
+        - "Check the cart: wheels, brakes, nothing loose (5.2)."
+        - "Plan the lift: how many people, where each one holds, and the words you'll use (5.3)."
+        - "Lead the lift: robot disabled and powered off, lift with your legs, call each step."
+        - "Move it on the cart to a spot and back, the way you would to the field (5.4)."
+        - "After a match: what you check before anyone touches the robot (5.5)."
+    renews: season
+    visibility: public
+
+  - id: safe-shop-inspection
+    tier: 2
+    name: Inspect the shop
+    safety: true
+    description: >-
+      Walk the shop with FIRST's safety checklist, find what's unsafe, and
+      write a corrective and preventative action plan - then follow it up until
+      every item is fixed.
+    roles: [student]
+    kind: check
+    requires: [safe-manual-deep-dive]
+    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
+    training:
+      - {type: doc, label: "FIRST Safety Manual (Appendix A: Safety Checklist; Appendix B: Corrective and Preventative Action Plan)", url: "https://info.firstinspires.org/hubfs/web/program/all/safety-manual.pdf"}
+    practical:
+      summary: "One full inspection with the safety mentor, then the follow-up."
+      steps:
+        - "Walk the shop with the Appendix A checklist."
+        - "Write up each finding as a corrective and preventative action (Appendix B): what, why, who fixes it, by when."
+        - "Tell the people who own each fix, kindly."
+        - "Check back until every item is closed."
+    renews: season
+    visibility: public
+
+  - id: safe-sds
+    tier: 2
+    name: Safety Data Sheets and emergencies
+    safety: true
+    description: >-
+      Find the Safety Data Sheet for anything in the shop, read what it says to
+      do, and know the team's emergency procedures.
+    roles: [student]
+    kind: check
+    requires: [onb-shop-orientation, base-first-aid]
+    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
+    training:
+      - {type: doc, label: "FIRST Safety Manual (Appendix C: Safety Data Sheets)", url: "https://info.firstinspires.org/hubfs/web/program/all/safety-manual.pdf"}
+    practical:
+      summary: "Show the safety mentor each of these."
+      steps:
+        - "Where the shop's Safety Data Sheets are, and that every chemical has one."
+        - "Read one: the hazards, the PPE, and first aid if someone is exposed."
+        - "The emergency procedures: who calls for help, how, and where everyone goes."
+        - "Where the first aid kit, the AED, the eyewash and the fire extinguishers are."
+    renews: season
+    visibility: public
+
+  - id: safe-across-subteams
+    tier: 2
+    name: Safety in every subteam
+    safety: true
+    description: >-
+      Know the safety rules every subteam works by, so you can spot a problem
+      anywhere on the team: batteries, tools and machines, soldering and
+      pneumatics.
+    roles: [student]
+    kind: check
+    requires: [safe-manual-deep-dive, elec-battery-safety, tool-hand-tools]
+    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
+    practical:
+      summary: "Explain each to the safety mentor, and what you'd do if you saw it done wrong."
+      steps:
+        - "Batteries: charging, carrying, a damaged battery."
+        - "Tools and machines: who may use which, and why a mentor has to be there for some."
+        - "Soldering: ventilation, a hot iron, where it rests."
+        - "Pneumatics: stored air, venting to zero before anyone touches it."
+    renews: season
+    visibility: public
+
+  # ---------------------------------------------------------------- Expert
+  - id: safe-team-program
+    tier: 3
+    name: The team safety program
+    safety: true
+    description: >-
+      Keep the team's written safety program - its rules, its procedures and
+      the training log that shows who has been trained on what - and bring it to
+      events.
+    roles: [student]
+    kind: check
+    requires: [safe-shop-inspection, safe-sds, safe-across-subteams]
+    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
+    training:
+      - {type: doc, label: "FIRST Safety Manual (11.1 Key Objectives, 11.2 Student Safety Captains)", url: "https://info.firstinspires.org/hubfs/web/program/all/safety-manual.pdf"}
+    practical:
+      summary: "Write or update the team's safety program with the safety mentor."
+      steps:
+        - "The program covers the elements in the Safety Manual that apply to our team."
+        - "The training log shows who has been trained on what - the skill tree's safety items are a start."
+        - "Show it to the team: what changed and why."
+    renews: season
+    visibility: public
+
+  - id: safe-event-plan
+    tier: 3
+    name: An event safety plan
+    safety: true
+    description: >-
+      Write the team's safety plan for an event, so everyone knows what to do in
+      an emergency, and plan a safe load-in, pit and tear-down.
+    roles: [student]
+    kind: check
+    requires: [safe-robot-handling, safe-sds]
+    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
+    training:
+      - {type: doc, label: "FIRST Safety Manual (7 Safety at FIRST Events; 11.2, 11.4)", url: "https://info.firstinspires.org/hubfs/web/program/all/safety-manual.pdf"}
+    practical:
+      summary: "A plan for a real event, reviewed with the safety mentor."
+      steps:
+        - "A meeting spot, and the list of who's there, so everyone can be accounted for."
+        - "Load-in and tear-down: who moves what, and how."
+        - "The pit: the checklist, the first aid kit, battery charging, the 10-foot height limit."
+        - "Who to go to: a mentor first, then the event's Safety Managers; injuries go to the EMT."
+    renews: season
+    visibility: public
+
+  - id: safe-incidents
+    tier: 3
+    name: Incidents and near misses
+    safety: true
+    description: >-
+      When something goes wrong, or nearly does: make it safe, get help, tell a
+      mentor, and follow up so it doesn't happen again.
+    roles: [student]
+    kind: check
+    requires: [safe-shop-inspection]
+    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
+    practical:
+      summary: "Walk the safety mentor through a real or practice incident."
+      steps:
+        - "Make it safe and get help: who you call, and when."
+        - "Write it up: what happened, and what made it possible."
+        - "A corrective action, and who owns it."
+        - "Tell the team what changed, without blaming anyone."
+    renews: season
+    visibility: public
+
+  - id: safe-lead-orientation
+    tier: 3
+    name: Lead the shop orientation
+    safety: true
+    description: >-
+      Lead the Shop orientation for new members, with the safety mentor there:
+      PPE, the e-stops, the extinguisher, first aid and the shop rules.
+    roles: [student]
+    kind: check
+    requires: [safe-shop-inspection, safe-sds]
+    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
+    practical:
+      summary: "Lead one Shop orientation session with the safety mentor watching."
+      steps:
+        - "Cover every step in the session's plan."
+        - "Answer the new members' questions, and ask the mentor when you're not sure."
+        - "Check each person understood before they're signed off."
+    renews: season
+    visibility: public
+
+  # ---------------------------------------------------------------- Master
+  - id: safe-event-captain
+    tier: 4
+    name: Safety captain at an event
+    safety: true
+    description: >-
+      Be the team's safety captain at a FIRST event: the safety captains'
+      meeting, the event safety plan in use, the pit inspected every day, and
+      the Safety All Star cards turned in.
+    roles: [student]
+    kind: check
+    requires: [safe-event-plan, safe-team-program, safe-incidents]
+    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
+    training:
+      - {type: doc, label: "FIRST Safety Manual (11.2-11.5)", url: "https://info.firstinspires.org/hubfs/web/program/all/safety-manual.pdf"}
+    practical:
+      summary: "Signed by the safety mentor after an event."
+      steps:
+        - "Go to the safety captains' meeting, and pick up the Safety Captain button at Pit Admin."
+        - "Use the event safety plan: the team knows the meeting spot."
+        - "Inspect the pit every day, and fix what you find."
+        - "Keep everyone in safety glasses in the pit and around the field."
+        - "Talk to other teams' safety captains, and turn in the Safety All Star cards each day."
+    renews: season
+    visibility: public
+
+  - id: safe-teach
+    tier: 4
+    name: Train the next safety captain
+    safety: true
+    description: >-
+      Take a successor through the Journeyman tier of this tree, so the team
+      always has someone ready to be safety captain.
+    roles: [student]
+    kind: check
+    requires: [safe-lead-orientation, safe-team-program]
+    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
+    renews: permanent
+    visibility: public

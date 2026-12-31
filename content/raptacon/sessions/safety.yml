@@ -1,0 +1,60 @@
+# Safety sessions: the Journeyman tier of the Safety tree, for the safety
+# captain and anyone else walking it. Fields are documented in programming.yml.
+# The safety mentor runs them; the Expert and Master items are signed off as the
+# work happens (a written program, an event), not in a session.
+
+sessions:
+  - id: safe-manual-day
+    name: Safety Manual deep dive
+    tree: safety
+    for: [student]
+    length: 120
+    summary: The FIRST Safety Manual section by section, then the shop's Safety Data Sheets and emergency procedures.
+    run_by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: safety-officer}, {role: lead-mentor}]}
+    before: [base-shop-orientation]
+    assumes: [onb-first-safety-manual, onb-safety-test, base-first-aid]
+    prepare:
+      - The FIRST Safety Manual (Rev. Sep 2026), printed or on screen
+      - The shop's Safety Data Sheets binder, and one chemical to read
+    plan:
+      - {step: "Stored energy, guards, electricity, batteries, chemicals and soldering (manual section 3)", minutes: 35, training: [safe-manual-deep-dive]}
+      - {step: "PPE, the workspace and safety at events (4, 6, 7), and what a safety captain does (11.2)", minutes: 35, training: [safe-manual-deep-dive]}
+      - {step: "Safety Data Sheets: find them, read one", minutes: 20, training: [safe-sds]}
+      - {step: "Emergency procedures, and a walk to the first aid kit, AED, eyewash and extinguishers", minutes: 15, training: [safe-sds]}
+      - {step: "The oral check, one at a time", minutes: 15}
+    signs_off: [safe-manual-deep-dive, safe-sds]
+
+  - id: safe-inspection-walk
+    name: Shop inspection
+    tree: safety
+    for: [student]
+    length: 60
+    summary: Walk the shop with FIRST's safety checklist and write the corrective actions - once a month.
+    run_by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: safety-officer}, {role: lead-mentor}]}
+    before: [safe-manual-day]
+    prepare:
+      - The Safety Manual's Appendix A checklist and Appendix B action plan, printed
+    plan:
+      - {step: "Walk the shop with the checklist", minutes: 30, training: [safe-shop-inspection]}
+      - {step: "Write each finding as a corrective action: what, why, who, by when", minutes: 20, training: [safe-shop-inspection]}
+      - {step: "Check last month's actions: closed or not", minutes: 10, training: [safe-shop-inspection]}
+    signs_off: [safe-shop-inspection]
+
+  - id: safe-robot-handling-day
+    name: Robot handling
+    tree: safety
+    for: [student]
+    length: 60
+    summary: Lift, carry and cart the robot safely - with the drive team and anyone who moves the robot.
+    run_by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: safety-officer}, {role: lead-mentor}]}
+    before: [base-shop-orientation]
+    prepare:
+      - A robot, powered off, and its cart
+    plan:
+      - {step: "The cart check, and planning a lift: how many, where to hold, the words", minutes: 20, training: [safe-robot-handling]}
+      - {step: "Each person leads a lift and a cart move", minutes: 30, training: [safe-robot-handling]}
+      - {step: "After a match: what to check before anyone touches the robot", minutes: 10, training: [safe-robot-handling]}
+    signs_off: [safe-robot-handling]

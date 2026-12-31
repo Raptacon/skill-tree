@@ -185,7 +185,7 @@ items:
       round - and get the drive team using it every match.
     roles: [student]
     kind: check
-    requires: [strat-robot-cone-course]
+    requires: [strat-robot-cone-course, safe-robot-handling]
     verify: {method: signoff, by: {any_of: [{role: subteam-mentor, tree: strategy}, {role: lead-mentor}]}}
     practical:
       summary: Own the checklist the drive team runs every match.
