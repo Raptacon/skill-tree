@@ -1,7 +1,8 @@
-# Marketing & Outreach's starter set: the Outreach track, from the team pitch
-# to pitching a real sponsor and thanking them. Fields are documented in
-# programming.yml. A marketing lead or mentor runs them; a mentor is at every
-# meeting with a business.
+# Marketing & Outreach's starter set. Outreach: from the team pitch to
+# pitching a real sponsor and thanking them. Marketing: photos, headshots, the
+# sponsor packet, the content calendar and the pit display. Fields are
+# documented in programming.yml. A marketing lead or mentor runs them; a mentor
+# is at every meeting with a business.
 
 sessions:
   - id: out-team-pitch-day
@@ -76,3 +77,91 @@ sessions:
       - {step: "Write and publish a recognition post that tags them", minutes: 20, training: [out-sponsor-recognition]}
       - {step: "Check their logo on the website, shirts, robot and pit display", minutes: 20, training: [out-sponsor-recognition]}
     signs_off: [mkt-social-basics, out-sponsor-recognition]
+
+  - id: mkt-photo-day
+    name: Event photography
+    tree: marketing
+    for: [student]
+    length: 90
+    summary: Shoot a team meeting - light, framing, the media release list - then pick the best shots together.
+    run_by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    before: [base-welcome]
+    prepare:
+      - The media release list, and a camera or phones
+    plan:
+      - {step: "Light, framing and getting close; who we can photograph (media release \"yes\" only)", minutes: 20, training: [mkt-event-photography]}
+      - {step: "Shoot the meeting: people working, the robot, the shop", minutes: 40, training: [mkt-event-photography]}
+      - {step: "Pick the best shots together, and put them in the shared folder", minutes: 30, training: [mkt-event-photography]}
+    signs_off: [mkt-event-photography]
+
+  - id: mkt-headshot-day
+    name: Team headshots
+    tree: marketing
+    for: [student]
+    length: 60
+    summary: Set up the backdrop and light, and shoot teammates' roster headshots.
+    run_by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    before: [mkt-photo-day]
+    prepare:
+      - The backdrop, light and camera, and the media release list
+      - Teammates scheduled to sit for headshots
+    plan:
+      - {step: "Set up the backdrop and light; frame a test shot", minutes: 15, training: [mkt-headshots]}
+      - {step: "Shoot five teammates, the same framing for each", minutes: 30, training: [mkt-headshots]}
+      - {step: "Pick, export, name and upload the files", minutes: 15, training: [mkt-headshots]}
+    signs_off: [mkt-headshots]
+
+  - id: mkt-sponsor-packet-day
+    name: The sponsor packet
+    tree: marketing
+    for: [student]
+    length: 120
+    summary: Update the one-pager and deck that Outreach takes to every pitch.
+    run_by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    before: [out-team-pitch-day, mkt-photo-day]
+    prepare:
+      - The current sponsor packet, the brand kit, and this season's photos
+      - The sponsor levels and what each gets
+    plan:
+      - {step: "The team's story, the way the team pitch tells it", minutes: 20, training: [mkt-sponsor-packet]}
+      - {step: "This season: the robot, events and results, with photos", minutes: 40, training: [mkt-sponsor-packet]}
+      - {step: "The sponsor levels, what each gets, and room for the ask", minutes: 30, training: [mkt-sponsor-packet]}
+      - {step: "Review it with a lead or mentor, and export the one-pager as a PDF", minutes: 30, training: [mkt-sponsor-packet]}
+    signs_off: [mkt-sponsor-packet]
+
+  - id: mkt-content-calendar-day
+    name: Content calendar
+    tree: marketing
+    for: [student]
+    length: 90
+    summary: Plan two weeks of posts. The sign-off comes after the two weeks run.
+    run_by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    before: [out-thank-you-day]
+    prepare:
+      - The team's calendar of meetings and events, and last month's posts and their reach
+    plan:
+      - {step: "What we post and why: build progress, people, sponsors, events", minutes: 20, training: [mkt-content-calendar]}
+      - {step: "Plan two weeks: dates, platforms, who makes each post and who checks it", minutes: 50, training: [mkt-content-calendar]}
+      - {step: "How to read reach and engagement at the end", minutes: 20, training: [mkt-content-calendar]}
+    signs_off: []
+
+  - id: mkt-pit-display-day
+    name: Pit display
+    tree: marketing
+    for: [student]
+    length: 120
+    summary: Before the first event - set up the pit display at the shop, sponsor logos by level, then pack it.
+    run_by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: subteam-mentor, tree: marketing}, {role: lead-mentor}]}
+    before: [out-thank-you-day]
+    prepare:
+      - The pit display, banner and handouts, and the current sponsor logos
+    plan:
+      - {step: "Lay out the pit: banner, theme, room for the robot and drive team", minutes: 45, training: [mkt-pit-display]}
+      - {step: "Sponsor logos by level, each one current", minutes: 30, training: [mkt-pit-display]}
+      - {step: "Handouts and scouting sheets out; take it down and pack it, with a list of what's missing", minutes: 45, training: [mkt-pit-display]}
+    signs_off: [mkt-pit-display]
