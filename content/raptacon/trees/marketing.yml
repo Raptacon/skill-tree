@@ -112,6 +112,13 @@ items:
     requires: [mkt-social-basics]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}]}}
+    practical:
+      summary: Plan and run two weeks of posts, with a lead or mentor reviewing the plan first.
+      steps:
+        - "Plan two weeks of posts in the team's calendar: build progress, people (media release \"yes\" only), sponsors and events."
+        - Give each post a date, a platform, who makes it and who checks it.
+        - Post on schedule, and fill any gap the same day.
+        - "At the end, look at what got the most reach and engagement, and say what you'd change for the next two weeks."
     renews: permanent
     visibility: public
 
@@ -124,6 +131,14 @@ items:
     kind: check
     requires: [mkt-event-photography]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}]}}
+    practical:
+      summary: Plan and run a shoot at a competition or team event, with a lead or mentor there.
+      steps:
+        - "Write a shot list: the pit, matches, the drive team, the robot, sponsors' logos, the crowd."
+        - "Charge and pack the gear - batteries, cards, a backup phone - and check the media release list."
+        - Give each shooter a part of the shot list and a time, and check in with them during the day.
+        - "Pick the best shots and clips the same day, and put them in the team's shared folder with who took each."
+        - Post a highlight the same day, through the content calendar.
     renews: permanent
     visibility: public
 
@@ -160,6 +175,14 @@ items:
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}]}}
     training:
       - {type: repo, label: Raptacon brand kit, url: "https://github.com/Raptacon/brand-kit"}
+    practical:
+      summary: Design the season's shirt and get it to the printer, with a lead or mentor approving it.
+      steps:
+        - "Draft two or three designs with the brand kit: the logo, Raptacon Green and the team fonts, and the season's theme."
+        - Place sponsor logos by level, the same way as the pit display and the sponsor packet.
+        - Show the designs to the team and pick one.
+        - "Make a print-ready file: vector art, the printer's colors and sizes, and every logo current."
+        - "Get the size counts, and send it to the printer by the deadline (two weeks before Thanksgiving)."
     renews: permanent
     visibility: public
 
