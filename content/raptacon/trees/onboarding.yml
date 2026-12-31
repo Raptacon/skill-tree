@@ -415,7 +415,7 @@ items:
     requires: [onb-safety-test]
     training:
       - {type: doc, label: "FIRST Safety Manual", url: "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf?hsLang=en"}
-    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}}
+    verify: {method: signoff, by: {any_of: [{role: safety-officer}, {role: lead-mentor}, {role: safety-captain}]}}
     renews: season
     visibility: public
 

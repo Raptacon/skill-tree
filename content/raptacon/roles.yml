@@ -77,7 +77,10 @@ signoff_roles:
     description: Can sign off any onboarding item and authorize other verifiers.
   - id: safety-captain
     name: Safety Captain
-    description: Student safety captain - leads the team's safety culture and FIRST Safety Award effort, and signs off safety basics.
+    description: >-
+      Student safety captain - leads the team's safety program and is its safety
+      captain at events (FIRST Safety Manual 11.2). Walks the Safety tree first;
+      signs off first aid basics and the shop orientation.
   - id: safety-officer
     name: Safety Mentor
     description: Signs off safety tests and shop orientation.
