@@ -113,6 +113,13 @@ items:
     kind: check
     requires: [mfg-fasteners-rivets]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
+    practical:
+      summary: "Tap holes in scrap with a lead or mentor watching."
+      steps:
+        - "Pick the tap drill for a #10-32 and a 1/4-20 tap from the chart."
+        - "Drill both holes square, on the drill press."
+        - "Tap them with cutting fluid, backing out every turn or two to break the chip."
+        - "Run a bolt into each: it goes in by hand, straight, with no wobble."
     renews: permanent
     visibility: public
 
@@ -128,6 +135,13 @@ items:
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
     training:
       - {type: doc, label: "frcdesign.org: Power transmissions", url: "https://frcdesign.org/learning-course/stage1/1b/introduction/"}
+    practical:
+      summary: "Build a planetary gearbox with a lead or mentor watching."
+      steps:
+        - "Work out the ratio of a two-stage gearbox from its stages."
+        - "Assemble a MAXPlanetary or VersaPlanetary in the right stage order, greased."
+        - "Mount it on a motor and spin it by hand: smooth, no binding, no clicking."
+        - "Explain what a higher ratio does to speed and torque."
     renews: permanent
     visibility: public
 
@@ -165,6 +179,13 @@ items:
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
     training:
       - {type: doc, label: "frcdesign.org: Power transmissions", url: "https://frcdesign.org/learning-course/stage1/1b/introduction/"}
+    practical:
+      summary: "Build a belt run with a lead or mentor watching."
+      steps:
+        - "Pick the belt for two pulleys at a given center-to-center distance (a belt calculator, or Design's model)."
+        - "Line the pulleys up on their shafts so the belt runs straight."
+        - "Tension the belt - snug, no skipping teeth - and spin it by hand to check it."
+        - "Explain when the team uses a belt instead of chain."
     renews: permanent
     visibility: public
 
@@ -180,6 +201,13 @@ items:
     requires: [mfg-fasteners-rivets]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
+    practical:
+      summary: "Plumb a pneumatic system with a lead or mentor watching. Air stays off until the mentor checks it."
+      steps:
+        - "Mount a cylinder, a tank and the regulator so they can't move."
+        - "Cut tubing square and run it with push-to-connect fittings, with no kinks."
+        - "With the mentor, pressurize it and leak-check every fitting with soapy water."
+        - "Vent it to zero before touching anything, and say why."
     renews: permanent
     visibility: public
 
@@ -191,6 +219,13 @@ items:
     requires: [mfg-materials, mfg-read-drawings]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
+    practical:
+      summary: "Print one of Design's parts with a lead or mentor watching."
+      steps:
+        - "Choose the orientation for strength and the fewest supports, and say why."
+        - "Set the supports, infill and material in the slicer."
+        - "Start the print, watch the first layer, and clean the part when it's done."
+        - "Check the part against the drawing: holes and key dimensions."
     renews: permanent
     visibility: public
     part_of_hybrid: dfm
@@ -203,6 +238,13 @@ items:
     kind: check
     requires: [mfg-read-drawings]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
+    practical:
+      summary: "Check one of Design's models with the designer."
+      steps:
+        - "Find the parts that touch or overlap, and the moving parts that hit through their travel."
+        - "Check the fits: bearings, shafts and bolts in their holes."
+        - "Check there's room for tools, bolts and wires where they have to go."
+        - "Report what you found back to Design."
     renews: permanent
     visibility: public
     part_of_hybrid: dfm
@@ -215,6 +257,13 @@ items:
     kind: check
     requires: [mfg-measure-layout]
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
+    practical:
+      summary: "Measure a built part with a lead or mentor watching."
+      steps:
+        - "Measure the part's key dimensions with calipers."
+        - "Compare them with the drawing, and list what's different."
+        - "Get the differences into Design's model, or to the designer."
+        - "Explain what caused each difference."
     renews: permanent
     visibility: public
     part_of_hybrid: dfm
@@ -227,6 +276,13 @@ items:
     requires: [mfg-fasteners-rivets, elec-robot-tour]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
+    practical:
+      summary: "Mount electronics on a robot or labbot, with Electronics."
+      steps:
+        - "Mount a motor and a motor controller so they can't shift."
+        - "Mount the power distribution where Electronics can reach its wires and breakers."
+        - "Keep wires clear of moving parts and sharp edges, with space for strain relief."
+        - "Show Electronics, and change it if they can't wire it."
     renews: permanent
     visibility: public
     part_of_hybrid: fab-assembly
@@ -239,9 +295,40 @@ items:
     requires: [mfg-component-mounting]
     kind: check
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: manufacturing}, {role: subteam-mentor, tree: manufacturing}]}}
+    practical:
+      summary: "Mount sensors on a mechanism with a lead or mentor watching."
+      steps:
+        - "Mount an encoder so it lines up with its shaft and can't slip."
+        - "Mount a limit switch where the mechanism hits it every time, without crushing it."
+        - "Mount a breakbeam so a game piece blocks it and nothing else does."
+        - "Show the readings work with programming."
     renews: permanent
     visibility: public
     part_of_hybrid: mechatronics
+
+  - id: mfg-first-part
+    tier: 2
+    name: Make a part from a drawing
+    description: >-
+      The first real job: make a part from Design's drawing, start to finish -
+      the team's golden drawing, or a real robot part's - and check it against
+      the drawing. After this you're a working member of the subteam.
+    roles: [student]
+    requires: [tool-hand-tools, tool-drill-driver, tool-sander, tool-drill-press, tool-band-saw, mfg-read-drawings, mfg-measure-layout, mfg-materials, mfg-fasteners-rivets]
+    kind: check
+    verify: {method: signoff, by: {role: subteam-mentor, tree: manufacturing}}
+    practical:
+      summary: "From the drawing to the part, with a mentor checking at the end."
+      steps:
+        - "Read the drawing: the views, dimensions and tolerances, and the material in the title block."
+        - "Pick the stock, then measure and mark the part from the drawing."
+        - "Cut it out on the band saw and finish the edges on the sander."
+        - "Drill the holes on the drill press, and deburr everything."
+        - "Check every dimension against the drawing, and say which are in tolerance."
+        - "Fasten it where it goes, or to the part it mates with."
+        - "Put every tool back and clean up."
+    renews: permanent
+    visibility: public
 
   # ---------------------------------------------------------------- Expert
   - {ref: tool-cnc-router, tier: 3}
