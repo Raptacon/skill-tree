@@ -1,0 +1,148 @@
+# Family & Volunteers - the jobs parents, volunteers and board members do for
+# the team, from bringing a Saturday lunch to coordinating one area. Built to
+# be frictionless: pitching in is checked off yourself, taking on more is
+# "do it, then tell a coordinator", and coordinators (the lead mentors and
+# board members) confirm. Sections, not tiers: nothing here is gated on hours
+# or the student ladder. `coordinators` (below) is the lead mentors and every
+# board office. Item ids are the job keys the sign-up forms'
+# volunteer-interest options use. Fields as documented in onboarding.yml.
+
+tree:
+  id: family
+  name: Family & Volunteers
+  kind: family
+  authored_by:
+    - {name: Chris Hirsch, github: ChrisHirsch}
+  created_at: 2026-12-31
+  updated_at: 2026-12-31
+  description: >-
+    Every way a family or volunteer can help the team, and how to do each one.
+    Pick what fits your time: pitch in once, take on more, or coordinate an
+    area. Check off what you've done yourself; a coordinator confirms the
+    bigger jobs.
+
+sections:
+  - {id: pitch-in, name: Pitch In}
+  - {id: take-on-more, name: Take On More}
+  - {id: coordinate, name: Coordinate}
+
+items:
+  # ---------------------------------------------------------------- pitch in
+  - {ref: onb-saturday-food, section: pitch-in}
+
+  - id: fam-work-day
+    name: Build-space work day
+    description: Help on a work day at the build space - cleaning, organizing, building shelves or carts, small repairs.
+    section: pitch-in
+    roles: [parent, volunteer, board]
+    kind: check
+    verify: {method: self}
+    renews: season
+    visibility: team
+
+  - id: fam-event-volunteer
+    name: Volunteer at a FIRST event
+    description: >-
+      Sign up through FIRST's volunteer system for a role at an event we attend
+      - queuer, field reset, pit admin and more. FIRST trains you for the role.
+    section: pitch-in
+    roles: [parent, volunteer, mentor, board]
+    kind: check
+    verify: {method: self}
+    training:
+      - {type: link, label: FIRST volunteer roles and sign-up, url: "https://www.firstinspires.org/volunteer"}
+    renews: season
+    visibility: team
+
+  - id: fam-sell
+    name: Sell for the team
+    description: >-
+      Staff a team sales table - the homecoming parade in the fall, product
+      sales, the team store. Handle cash and card with a second adult, and hand
+      the takings to the coordinator the same day.
+    section: pitch-in
+    roles: [parent, volunteer, board]
+    kind: check
+    verify: {method: self}
+    renews: season
+    visibility: team
+
+  - id: fam-photos
+    name: Photos at events
+    description: >-
+      Take photos at meetings, events and matches and add them to the team's
+      shared folder for Marketing. Only of people whose media release is "yes".
+    section: pitch-in
+    roles: [parent, volunteer, board]
+    kind: check
+    verify: {method: self}
+    renews: season
+    visibility: team
+
+  - id: fam-admin
+    name: Paperwork and admin
+    description: Help with forms, records, mailings or the sign-up sheets.
+    section: pitch-in
+    roles: [parent, volunteer, board]
+    kind: check
+    verify: {method: self}
+    renews: season
+    visibility: team
+
+  # ---------------------------------------------------------------- take on more
+  - id: fam-driver
+    name: Driver
+    description: >-
+      Drive students to an event under the school district's rules, or tow the
+      robot trailer. Do it, then tell a coordinator so they can confirm.
+    section: take-on-more
+    roles: [parent, volunteer, mentor, board]
+    kind: check
+    verify: {method: signoff, claim: true, by: &coordinators {any_of: [{role: lead-mentor}, {role: board-president}, {role: board-president-elect}, {role: board-treasurer}, {role: board-secretary}, {role: board-at-large}]}}
+    renews: season
+    visibility: team
+
+  - id: fam-chaperone
+    name: Chaperone an overnight trip
+    description: >-
+      Chaperone students on an overnight trip. Needs the school district's
+      volunteer clearance and FIRST's Youth Protection Policy; CPR is
+      recommended. Do it, then tell a coordinator so they can confirm.
+    section: take-on-more
+    roles: [parent, volunteer, mentor, board]
+    kind: check
+    verify: {method: signoff, claim: true, by: *coordinators}
+    renews: season
+    visibility: team
+
+  - id: fam-sponsor-intro
+    name: Introduce a sponsor
+    description: >-
+      Introduce the team to a business you know, or to your employer's
+      matching-gift or volunteer-grant program. Outreach takes it from there
+      with a sponsor pitch. Do it, then tell a coordinator so they can confirm.
+    section: take-on-more
+    roles: [parent, volunteer, mentor, board]
+    kind: check
+    verify: {method: signoff, claim: true, by: *coordinators}
+    renews: season
+    visibility: team
+
+  # ---------------------------------------------------------------- coordinate
+  - id: fam-coordinator
+    name: Coordinate an area
+    description: >-
+      Run one area for the season with the lead mentors and the board - the
+      sign-ups, the reminders, and handing it on at the end of the season.
+    section: coordinate
+    roles: [parent, volunteer, mentor, board]
+    kind: check
+    required: false
+    verify: {method: signoff, by: *coordinators}
+    parts:
+      - {id: food, name: "Food - Saturday lunches and event meals", by: *coordinators}
+      - {id: travel, name: "Travel and logistics - hotels, flights, drivers and chaperones", by: *coordinators}
+      - {id: fundraising, name: "Fundraising and sales - the parade, product sales, the team store", by: *coordinators}
+      - {id: volunteers, name: "Volunteers - work days and event volunteer sign-ups", by: *coordinators}
+    renews: season
+    visibility: team
