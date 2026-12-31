@@ -536,6 +536,16 @@ items:
     verify:
       method: signoff       # v1: food coordinator records from SignUpGenius
       by: {role: food-coordinator}
+    practical:
+      summary: "Bring lunch for a Saturday build session; the food coordinator records it."
+      steps:
+        - "Pick your Saturdays on the team's SignUpGenius."
+        - "Get the headcount and the allergy and dietary list from the food coordinator a few days before."
+        - "Bring enough for everyone, with a labeled option for each allergy or diet on the list."
+        - "Keep hot food hot and cold food cold, and bring plates, napkins and utensils."
+        - "Students help set up and clean up; take the leftovers home or label them for the fridge."
+        - "If it's home-made, bring the recipe for the team's recipe book."
+        - "Keep the receipt, and ask the food coordinator about reimbursement or a donation receipt."
     renews: season
     visibility: team
 

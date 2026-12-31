@@ -54,7 +54,7 @@ items:
     renews: permanent
     visibility: public
     training:
-      - {type: video, label: Event photography basics}   # TODO pick a video
+      - {type: doc, label: Photographing in a dim school gym (phone and camera), url: "https://blog.imagecoast.com/how-to-photograph-indoor-sports-dim-school-gym/"}
 
   - id: mkt-headshots
     tier: 1
@@ -71,7 +71,7 @@ items:
     verify: {method: signoff, by: {any_of: [{role: subteam-lead, tree: marketing}, {role: subteam-mentor, tree: marketing}]}}
     training:
       - {type: session, label: Headshot setup with a Marketing lead}
-      - {type: video, label: Portrait lighting and framing}   # TODO pick a video
+      - {type: video, label: The easiest one-light headshot setup (SLR Lounge), url: "https://www.youtube.com/watch?v=jMfATp_fHmA"}
     practical:
       summary: Shoot five teammates with a Marketing lead watching.
       steps:
