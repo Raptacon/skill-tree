@@ -16,15 +16,6 @@ import common
 import overview
 
 
-def signers(by, ctx):
-    """Names of the people who can sign off, from assignments.yml."""
-    if not by:
-        return []
-    if "any_of" in by or "all_of" in by:
-        return [n for sub in by.get("any_of", by.get("all_of")) for n in signers(sub, ctx)]
-    return [p["name"] for p in ctx["holders"].get((by.get("role"), by.get("tree")), [])]
-
-
 def detail_link(item, tree_id):
     """The skill's full details on this tree's checklist (Learn, Test, who signs off)."""
     roles = {r for r, _ in common.item_roles(item)}
@@ -46,17 +37,17 @@ def main():
     for name, key, value in checklist.groups(doc, items):
         group_items = [i for i in items if i.get(key) == value]
         if group_items:
-            people = []
+            who = []   # the roles that sign this group's skills, as the checklists word them
             for i in group_items:
-                for person in signers(i.get("verify", {}).get("by"), ctx):
-                    if person not in people:
-                        people.append(person)
+                for label in checklist.describe_by(i.get("verify", {}).get("by"), ctx):
+                    if label not in who:
+                        who.append(label)
             home = ctx["home"].get(group_items[0]["id"]) if key == "section" else None
             groups.append({
                 "name": name,
                 "link": f"{home}.html" if home and home != tree_id else None,
                 "skills": [{"name": i["name"], "link": detail_link(i, tree_id)} for i in group_items],
-                "who": people,
+                "who": who,
             })
 
     team = common.load_team()

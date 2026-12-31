@@ -151,8 +151,14 @@ class AuthoredBy(BaseModel):
     """
 
     model_config = ConfigDict(extra="forbid")
-    name: str
-    github: str
+    name: str | None = None    # adults only; students are credited by GitHub username
+    github: str | None = None
+
+    @model_validator(mode="after")
+    def check_someone(self):
+        if not self.name and not self.github:
+            raise ValueError("an author needs a github username (or, for an adult, a name)")
+        return self
 
 
 class Tree_Branches(BaseModel):

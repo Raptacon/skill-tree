@@ -124,7 +124,7 @@ items:
     renews: permanent
     visibility: public
     authored_by:
-      - {name: Rayl Morris, github: raylmorris}
+      - {github: raylmorris}
       - {name: Jamie, github: TODO}
 
   - id: des-gusset-assessment

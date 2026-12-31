@@ -52,7 +52,7 @@
       <div class="group">
         <h2>{% if g.link %}<a href="{{ g.link }}">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}</h2>
         {% for s in g.skills %}<div class="skill">{% if s.link %}<a href="{{ s.link }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</div>{% endfor %}
-        <div class="who">{% if g.who %}Ask: {{ g.who | join(", ") }}{% else %}Ask {{ "an" if g.name[0] in "AEIOU" else "a" }} {{ g.name }} lead or mentor{% endif %}</div>
+        <div class="who">{% if g.who %}Ask: {{ g.who | join(", ") }}{% else %}Ask a lead or mentor{% endif %}</div>
       </div>
       {% endfor %}
     </div>
