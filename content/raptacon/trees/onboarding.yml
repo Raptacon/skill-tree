@@ -496,6 +496,23 @@ items:
     renews: permanent
     visibility: team
 
+  - id: onb-onshape
+    name: Onshape account in the team's workspace
+    description: >-
+      A free Onshape education account, added to Raptacon's team workspace so you
+      can open and edit the robot's CAD. A captain or mentor sets it up with you.
+      Design needs it before Intro to CAD; anyone else who works from the CAD can
+      get one too.
+    section: connected
+    roles: [student, mentor]
+    kind: check
+    required: false
+    verify: {method: signoff, by: {any_of: [{role: captain}, {role: subteam-mentor, tree: design}, {role: lead-mentor}]}}
+    training:
+      - {type: link, label: "Onshape for education", url: "https://www.onshape.com/en/education/"}
+    renews: permanent
+    visibility: team
+
   # ---------------------------------------------------------------- started
   - id: onb-presence-hours
     name: First 10 hours at the shop
