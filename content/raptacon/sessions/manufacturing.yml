@@ -1,0 +1,130 @@
+# Manufacturing's starter set: the sessions that take a new member from the Shop
+# orientation to making a part from Design's drawing. Fields are documented in
+# programming.yml. Manufacturing mentors run them. Tool certifications renew
+# each season: the recertification night re-signs returning members.
+
+sessions:
+  - id: mfg-hand-tools-day
+    name: Hand tools
+    tree: manufacturing
+    for: [student]
+    length: 120
+    summary: Read a drawing, measure and mark from it, cut, file and fasten - and put every tool back.
+    run_by: {role: subteam-mentor, tree: manufacturing}
+    subject_mentor: {role: subteam-mentor, tree: manufacturing}
+    before: [base-shop-orientation]
+    assumes: [onb-safety-test]
+    prepare:
+      - A simple drawing for each person, and scrap stock
+      - Tape, rules, calipers, squares, a center punch, hacksaws, files, screwdrivers, hex keys and wrenches
+    plan:
+      - {step: "Reading a drawing: views, dimensions, tolerances and the title block", minutes: 25, training: [mfg-read-drawings]}
+      - {step: "Measuring and layout: tape, rule, calipers and squares - mark the part from the drawing", minutes: 30, training: [mfg-measure-layout]}
+      - {step: "Hand Tools: center-punch, clamp and cut, file and deburr, fasten two parts", minutes: 50, training: [tool-hand-tools]}
+      - {step: "Put every tool back where it lives - part of the test", minutes: 15, training: [tool-hand-tools]}
+    signs_off: [mfg-read-drawings, mfg-measure-layout, tool-hand-tools]
+
+  - id: mfg-drills-fasteners
+    name: Drills, drivers and fasteners
+    tree: manufacturing
+    for: [student]
+    length: 120
+    summary: The cordless drill and impact driver, then the fasteners and rivets on our robot.
+    run_by: {role: subteam-mentor, tree: manufacturing}
+    subject_mentor: {role: subteam-mentor, tree: manufacturing}
+    before: [mfg-hand-tools-day]
+    prepare:
+      - Cordless drills, impact drivers, bits and scrap to drill
+      - "Bolts (#10-32, 1/4-20, metric), nuts, nylocks, washers, a rivet gun and pop rivets"
+    plan:
+      - {step: "Drills and drivers: which to use, bits, clutch, speed and drilling straight", minutes: 50, training: [tool-drill-driver]}
+      - {step: "Fasteners: bolt sizes, nuts and nylocks, washers - which goes where", minutes: 35, training: [mfg-fasteners-rivets]}
+      - {step: "Pop rivets: drill, set and drill one out", minutes: 35, training: [mfg-fasteners-rivets]}
+    signs_off: [tool-drill-driver, mfg-fasteners-rivets]
+
+  - id: mfg-materials-shafts
+    name: Materials and shafts
+    tree: manufacturing
+    for: [student]
+    length: 120
+    summary: Wood, polycarbonate, acrylic and aluminum; then hex shaft, bearings, collars and spacers.
+    run_by: {role: subteam-mentor, tree: manufacturing}
+    subject_mentor: {role: subteam-mentor, tree: manufacturing}
+    before: [mfg-hand-tools-day]
+    prepare:
+      - Samples of each material
+      - Hex shaft, bearings, shaft collars, spacers and retaining clips, and a past robot's shaft to take apart
+    plan:
+      - {step: "Materials: what each is for, and how to cut, drill and finish it", minutes: 50, training: [mfg-materials]}
+      - {step: "Shafts, bearings and spacers: take a shaft stack apart and put it back in the right order", minutes: 70, training: [mfg-shafts-bearings]}
+    signs_off: [mfg-materials, mfg-shafts-bearings]
+
+  - id: mfg-first-machines
+    name: First machines
+    tree: manufacturing
+    for: [student]
+    length: 120
+    summary: The sander, then the drill press - the first machine certifications, with a mentor.
+    run_by: {role: subteam-mentor, tree: manufacturing}
+    subject_mentor: {role: subteam-mentor, tree: manufacturing}
+    before: [mfg-drills-fasteners]
+    prepare:
+      - The belt and disc sander with its dust collection, and the drill press
+      - Scrap aluminum and wood, and clamps
+    plan:
+      - {step: "Belt and disc sander: shaping and deburring, aluminum and wood kept apart", minutes: 50, training: [tool-sander]}
+      - {step: "Drill press: clamping, speeds, and accurate holes", minutes: 70, training: [tool-drill-press]}
+    signs_off: [tool-sander, tool-drill-press]
+
+  - id: mfg-saws
+    name: Saws
+    tree: manufacturing
+    for: [student]
+    length: 120
+    summary: The band saw, then the chop saw - straight and curved cuts, and stock to length.
+    run_by: {role: subteam-mentor, tree: manufacturing}
+    subject_mentor: {role: subteam-mentor, tree: manufacturing}
+    before: [mfg-first-machines]
+    prepare:
+      - The band saw and the chop saw, with hearing protection
+      - Scrap plate, tube and bar stock
+    plan:
+      - {step: "Band saw: straight and curved cuts", minutes: 60, training: [tool-band-saw]}
+      - {step: "Chop saw: tube and bar to length, hearing protection on", minutes: 60, training: [tool-chop-saw]}
+    signs_off: [tool-band-saw, tool-chop-saw]
+
+  - id: mfg-make-a-part
+    name: Make a part
+    tree: manufacturing
+    for: [student]
+    length: 120
+    summary: The milestone - make a part from Design's drawing, start to finish, and check it against the drawing.
+    run_by: {role: subteam-mentor, tree: manufacturing}
+    subject_mentor: {role: subteam-mentor, tree: manufacturing}
+    before: [mfg-materials-shafts, mfg-saws]
+    prepare:
+      - The team's golden drawing (or a real robot part's drawing), printed, one per person
+      - Stock for the part, and the part it mates with
+    plan:
+      - {step: "Read the drawing and plan the order: cut, sand, drill, deburr", minutes: 15, training: [mfg-first-part]}
+      - {step: "Make the part", minutes: 75, training: [mfg-first-part]}
+      - {step: "Check every dimension against the drawing, fasten it on, and clean up", minutes: 30, training: [mfg-first-part]}
+    signs_off: [mfg-first-part]
+
+  - id: mfg-recertification
+    name: Recertification night
+    tree: manufacturing
+    for: [student]
+    length: 120
+    summary: The start of each season - returning members re-sign the tool certifications they had, one station per tool.
+    run_by: {role: subteam-mentor, tree: manufacturing}
+    subject_mentor: {role: subteam-mentor, tree: manufacturing}
+    before: [base-shop-orientation]
+    assumes: [onb-safety-test, mfg-cnc-intro]
+    prepare:
+      - A station per tool, each with its certification checklist and scrap to work on
+      - A mentor at every mentor-signed machine
+    plan:
+      - {step: "Hand Tools and Drills & Drivers first: the other tools need them", minutes: 30, training: [tool-hand-tools, tool-drill-driver]}
+      - {step: "Each person works through the machines they were certified on last season", minutes: 90}
+    signs_off: [tool-hand-tools, tool-drill-driver, tool-dremel, tool-sander, tool-jigsaw, tool-drill-press, tool-band-saw, tool-chop-saw, tool-lathe, tool-mill, tool-cnc-router]

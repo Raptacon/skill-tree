@@ -41,3 +41,23 @@ sessions:
       - {step: "Our board - make an issue, assign it, move it, link a PR", minutes: 50, training: [kanban-our-board]}
     signs_off: [kanban-our-board]
     self_report: [kanban-intro]
+
+  - id: base-shop-orientation
+    name: Shop orientation
+    tree: baseline
+    for: [student, mentor]
+    length: 60
+    summary: The shop's safety walkthrough - PPE, e-stops, the fire extinguisher, first aid and the shop rules - before anyone uses a tool.
+    run_by: {any_of: [{role: safety-officer}, {role: lead-mentor}]}
+    subject_mentor: {any_of: [{role: safety-officer}, {role: lead-mentor}]}
+    before: [base-welcome]
+    assumes: [onb-safety-test]
+    prepare:
+      - Safety glasses, hearing protection and gloves to show and try on
+      - The shop rules posted, and the FIRST Safety Manual
+    plan:
+      - {step: "PPE: safety glasses always, hearing protection, gloves and when not to wear them", minutes: 15, training: [onb-shop-orientation]}
+      - {step: "Hair, loose clothing, jewelry and closed-toe shoes", minutes: 10, training: [onb-shop-orientation]}
+      - {step: "Walk the shop: every e-stop, the fire extinguisher, the first aid kit and the eyewash", minutes: 20, training: [onb-shop-orientation]}
+      - {step: "The shop rules, and who to tell when something goes wrong", minutes: 15, training: [onb-shop-orientation]}
+    signs_off: [onb-shop-orientation]
